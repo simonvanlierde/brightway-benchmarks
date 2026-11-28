@@ -1,4 +1,5 @@
 import copy
+import importlib
 import json
 import math
 import platform
@@ -400,25 +401,40 @@ def test_apple_silicon_skips_the_pypardiso_install_and_timing(
     ],
 )
 def test_umfpack_build_on_macos_explains_missing_swig(
-    system: str, error: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, *, hint: bool
+    system: str,
+    error: str,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    *,
+    hint: bool,
 ):
     def run(args: list[str], *_: object, **__: object) -> subprocess.CompletedProcess[str]:
         if args[-1] == "scikit-umfpack":
             return subprocess.CompletedProcess(args, 1, "", f"{error}\n" + "uv build log\n" * 6)
         if "-I" in args:
             return subprocess.CompletedProcess(args, 0, json.dumps(ARM_FP), "")
+        if "-m" in args:
+            result = {"seconds": [1.0], "solver": "superlu", "versions": {}, "missing": None}
+            return subprocess.CompletedProcess(args, 0, json.dumps(result), "")
         return subprocess.CompletedProcess(args, 0, "bw2calc==3.1.0", "")
 
     monkeypatch.setattr(compare, "_run", run)
     monkeypatch.setattr(platform, "system", lambda: system)
-    env = compare.comparisons(system, {})["solvers"].baseline.env
-    built = compare.build(env, tmp_path / "env", CUTOFF)
+    solvers = compare.comparisons(system, {})["solvers"]
+    arm = next(arm for arm in solvers.candidates if arm.name == "umfpack")
+    built = compare.build(arm.env, tmp_path / "env", CUTOFF)
     assert built.failed is None
-    reason = built.left_out["scikit-umfpack"]
+    timed = compare.time_arm(arm, built, solvers.case, solvers.params, 1, tmp_path)
+    reason = timed["missing"]
     assert "uv build log" in reason
-    assert ("brew install suite-sparse swig" in reason) == hint
-    if hint:
-        assert "swig" in reason.lower().split("brew")[0]
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    shown = importlib.import_module("export_ratios").reason(
+        {"arms": {"umfpack": timed}}, {"missing": "candidate missing", "candidate": "umfpack"}
+    )
+    command = "brew install suite-sparse swig"
+    assert (command in shown) == hint
+    assert capsys.readouterr().err.count(command) == int(hint)
 
 
 def test_an_arm_missing_on_this_system_is_recorded_not_timed(monkeypatch: pytest.MonkeyPatch):

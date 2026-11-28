@@ -265,14 +265,15 @@ def _build_uv(env: Env, folder: Path, cutoff: str) -> Built:
     for extra in env.optional:  # one at a time, so one that cannot build here leaves the others
         proc = _run(["uv", "pip", "install", "--quiet", "--python", str(py), extra], folder, env=cut)
         if proc.returncode:
-            reason = _tail(proc)
+            summary = f"{extra} did not install"
             if (
                 extra == "scikit-umfpack"
                 and platform.system() == "Darwin"
                 and "Program 'swig' not found or not executable" in (proc.stderr or proc.stdout)
             ):
-                reason = f"SWIG is unavailable. Run `brew install suite-sparse swig` and retry. {reason}"
-            built.left_out[extra] = reason
+                summary = "scikit-umfpack needs SWIG. Run `brew install suite-sparse swig` and retry"
+                print(f"compare: {summary}", file=sys.stderr)
+            built.left_out[extra] = f"{summary}: {_tail(proc)}"
     proc = _run(["uv", "pip", "freeze", "--python", str(py)], folder)
     if proc.returncode or not proc.stdout.strip():  # the lock would name no environment
         return Built(failed=f"uv pip freeze: {_tail(proc)}")
@@ -347,9 +348,7 @@ def time_arm(arm: Arm, built: Built, case: str, params: dict, repeats: int, work
     elif out["missing"] is None and out["solver"] != arm.solver:
         wanted = "scikit-umfpack" if arm.solver == "umfpack" else arm.solver
         why = built.left_out.get(wanted, "")
-        out["missing"] = f"bw2calc used {out['solver']}, not {arm.solver}" + (
-            f": {wanted} did not install: {why}" if why else ""
-        )
+        out["missing"] = f"bw2calc used {out['solver']}, not {arm.solver}" + (f": {why}" if why else "")
     return out
 
 

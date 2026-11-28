@@ -1,6 +1,6 @@
 """``bwbench compare``: interleaved ratios between environments on this machine, as one result file.
 
-    bwbench compare [COMPARISON ...] -o FILE      # solvers when none is named; `all` for every one
+    bwbench compare [COMPARISON ...] -o FILE      # solvers when none is named; `all` for the standard comparisons
     bwbench validate FILE ...
 
 Each comparison times one catalogue case in two or more environments (arms). Each arm's
@@ -12,6 +12,8 @@ or more before the run started, one cutoff for uv and pixi alike. The comparison
 
 - ``solvers``: UMFPACK and PyPardiso against SuperLU in one environment, by hiding the others,
   and on macOS Apple Accelerate's sparse LU, patched into bw2calc (``bwbench.solvers``).
+- ``solvers-ecoinvent`` (opt-in): first score and second demand on the synthetic ecoinvent profile,
+  with whole-process peak RSS on macOS and Linux.
 - ``install-path``: bw2calc from conda-forge (pixi) against PyPI (uv).
 - ``python``: Python 3.12, 3.14 and 3.15 against 3.13.
 - ``bw2calc-release``, ``bw2data-release``: the latest release against the one before, on
@@ -43,13 +45,14 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from importlib import metadata
 from pathlib import Path
 
 from bwbench.fingerprint import fingerprint
 from bwbench.ratios import (
+    ECOINVENT_SOLVER_CASES,
     FORMAT,
     RESAMPLES,
     USER_FOLDER,
@@ -172,6 +175,20 @@ def comparisons(system: str, latest: dict[str, str]) -> dict[str, Comparison]:
                 (Arm("latest", Env("uv", "3.13", (f"{pkg}=={latest[pkg]}", *extra))),),
             )
     return out
+
+
+def select_comparisons(ids: list[str], available: dict[str, Comparison]) -> list[Comparison]:
+    """Expand the large solver run only when named. Each timing gets its own ratio and bootstrap seed."""
+    chosen = dict(available) if "all" in ids else {}
+    for name in ids:
+        if name == "solvers-ecoinvent":
+            for cid, case in ECOINVENT_SOLVER_CASES.items():
+                chosen[cid] = replace(
+                    available["solvers"], id=cid, case=case, params={"size": "ecoinvent", "cls": "LCA"}
+                )
+        elif name != "all":
+            chosen[name] = available[name]
+    return list(chosen.values())
 
 
 def _run(args: list[str], cwd: Path, **kw: object) -> subprocess.CompletedProcess[str]:
@@ -379,10 +396,13 @@ def measure(c: Comparison, built: dict[Env, Built], rounds: int, repeats: int, s
                 continue
             out = time_arm(arm, built[arm.env], c.case, c.params, repeats, work)
             if out["missing"] is not None:
+                e.pop("peak_rss_bytes", None)
                 e |= {"missing": out["missing"], "seconds": [], "solver": None, "versions": {}}
                 continue
             e |= {"solver": out["solver"], "versions": out["versions"]}
             e["seconds"].append(statistics.median(out["seconds"]))
+            if "peak_rss_bytes" in out:
+                e["peak_rss_bytes"] = max(e.get("peak_rss_bytes", 0), out["peak_rss_bytes"])
         print(f"compare: {c.id}: round {i} of {rounds}", file=sys.stderr)
     return {
         "id": c.id,
@@ -425,7 +445,7 @@ def compare(ids: list[str], out: Path, rounds: int, repeats: int, tier: str, mac
     wants_release = {"all", "bw2calc-release", "bw2data-release"} & set(ids) and system in {"Darwin", "Windows"}
     latest = {p: latest_release(p, work, cutoff) for p in ("bw2calc", "bw2data")} if wants_release else {}
     available = comparisons(system, latest)
-    chosen = list(available.values()) if "all" in ids else [available[i] for i in ids]
+    chosen = select_comparisons(ids, available)
     built: dict[Env, Built] = {}
     for c in chosen:
         for a in (c.baseline, *c.candidates):
@@ -510,7 +530,7 @@ def parser() -> argparse.ArgumentParser:
         epilog=__doc__.rstrip().split("\n\n")[-1],
     )
     sub = p.add_subparsers(dest="command", required=True)
-    ids = ["all", "solvers", "install-path", "python", "bw2calc-release", "bw2data-release"]
+    ids = ["all", "solvers", "solvers-ecoinvent", "install-path", "python", "bw2calc-release", "bw2data-release"]
     c = sub.add_parser(
         "compare",
         help="measure ratios on this machine",
@@ -523,7 +543,8 @@ def parser() -> argparse.ArgumentParser:
         nargs="*",
         choices=ids,
         metavar="COMPARISON",
-        help=f"one or more of {', '.join(ids)} (default: solvers)",
+        help=f"one or more of {', '.join(ids)} (default: solvers). "
+        "Name solvers-ecoinvent explicitly for the first-score and second-demand cases, even with all.",
     )
     c.add_argument("-o", "--output", type=Path, required=True, help="the result file to write")
     c.add_argument("--rounds", type=int, default=20, help="interleaved rounds (default: 20)")

@@ -234,6 +234,80 @@ def test_compare_defaults_to_the_solvers():
     assert compare.parse(["compare", "all", "-o", "x.json"]).ids == ["all"]
 
 
+def test_large_solver_run_is_opt_in_and_each_case_has_its_own_ratios(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    standard = compare.comparisons("Linux", {})
+    assert {c.id for c in compare.select_comparisons(["all"], standard)} == set(standard)
+    cli = compare.parse(["compare", "solvers-ecoinvent", "-o", "ratios.json"])
+    chosen = compare.select_comparisons(["all", *cli.ids, "solvers"], standard)
+    assert len(chosen) == len(standard) + 2
+    monkeypatch.setattr(
+        compare, "build", lambda *_: compare.Built(python=Path("python"), fingerprint=ARM_FP | {"os": "Linux"})
+    )
+    by_arm: dict[str, int] = {}
+
+    def timed(arm: compare.Arm, *_: object) -> dict:
+        by_arm[arm.name] = by_arm.get(arm.name, 0) + 1
+        if arm.name == "umfpack" and by_arm[arm.name] == 2:
+            return {"missing": "the second round failed"}
+        return {
+            "seconds": [1],
+            "solver": arm.solver,
+            "versions": {},
+            "missing": None,
+            "peak_rss_bytes": 1000 // by_arm[arm.name],
+        }
+
+    monkeypatch.setattr(compare, "time_arm", timed)
+    monkeypatch.setattr(platform, "system", lambda: "Linux")
+    out = tmp_path / "ratios.json"
+    doc = compare.compare(cli.ids, out, 2, 1, "contributed", "test", tmp_path)
+    first, second = doc["comparisons"]
+    assert [(c["id"], c["case"], c["params"]) for c in (first, second)] == [
+        ("solvers-ecoinvent-first-score", compare.FIRST_SCORE[0], {"size": "ecoinvent", "cls": "LCA"}),
+        ("solvers-ecoinvent-new-demand", "bench_lca.NewDemand.time_redo_lci", {"size": "ecoinvent", "cls": "LCA"}),
+    ]
+    assert first["arms"]["superlu"]["peak_rss_bytes"] == 1000
+    assert second["arms"]["superlu"]["peak_rss_bytes"] == 333
+    assert "peak_rss_bytes" not in first["arms"]["umfpack"]
+    assert "peak_rss_bytes" not in first["arms"]["accelerate"]
+    assert problems(json.loads(out.read_text())) == []
+    assert any("expected" in p for p in broken(doc, lambda d: d["comparisons"][0]["params"].update(size="smoke")))
+    assert any(
+        "missing peak RSS" in p
+        for p in broken(doc, lambda d: d["comparisons"][0]["arms"]["superlu"].pop("peak_rss_bytes"))
+    )
+    first["arms"]["umfpack"]["peak_rss_bytes"] = 1
+    assert any("peak RSS on a missing arm" in p for p in problems(doc))
+    first["arms"]["umfpack"]["peak_rss_bytes"] = 0
+    assert any("less than the minimum" in p for p in problems(doc))
+
+
+def test_large_worker_frees_one_set_of_factors_before_preparing_the_next(monkeypatch: pytest.MonkeyPatch):
+    import weakref  # noqa: PLC0415
+
+    from bwbench import timecase  # noqa: PLC0415
+    from bwbench.bench import bench  # noqa: PLC0415
+
+    class Factors:
+        pass
+
+    previous = None
+
+    @bench(rtol=0)
+    def second_demand(size: str):
+        nonlocal previous
+        assert previous is None or previous() is None
+        factors = Factors()
+        previous = weakref.ref(factors)
+        return lambda: bool(factors), True
+
+    monkeypatch.setattr(timecase, "find", lambda _: second_demand)
+    monkeypatch.setattr(timecase, "_cache_ecoinvent", lambda: None)
+    monkeypatch.setattr(sys, "platform", "darwin")
+    monkeypatch.setattr("bwbench.peak_rss_bytes", lambda: 98765)
+    assert timecase.run(second_demand.name, {"size": "ecoinvent"}, 2)["peak_rss_bytes"] == 98765
+
+
 def test_release_comparisons_only_on_macos_and_windows():
     assert "bw2calc-release" not in compare.comparisons("Linux", {})
     mac = compare.comparisons("Darwin", {"bw2calc": "3.1.0", "bw2data": "4.8"})

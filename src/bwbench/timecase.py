@@ -9,7 +9,8 @@ asv. ``$BWBENCH_HIDE`` names modules (comma-separated) to hide before Brightway 
 so bw2calc cannot pick that solver. Prints one JSON object: ``seconds`` (the timed calls),
 ``solver`` (what bw2calc used, the patched one included, or null when the case never imported it or the release does
 not say), ``versions``, and ``missing`` (why the case does not
-apply here, or null). Exits non-zero when the case fails or its check does.
+apply here, or null). Ecoinvent-sized cases also report whole-worker peak RSS in bytes on macOS and Linux.
+Exits non-zero when the case fails or its check does.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import subprocess
 import sys
 import time
 from importlib import import_module, metadata
@@ -80,11 +82,23 @@ def versions() -> dict[str, str]:
     return out
 
 
+def _cache_ecoinvent() -> None:
+    """Build the synthetic input in a separate process on a cache miss, outside every arm's peak RSS."""
+    from bwbench.profiles import ECOINVENT  # noqa: PLC0415
+    from bwbench.synth import cache_folder  # noqa: PLC0415
+
+    if not cache_folder("ecoinvent", ECOINVENT, seed=0, uncertain=False).exists():
+        subprocess.run([sys.executable, "-c", "from bwbench.synth import packages; packages('ecoinvent')"], check=True)
+
+
 def run(case: str, params: dict, repeats: int) -> dict:
     """Time CASE with PARAMS: one untimed call, then REPEATS timed ones."""
     import bwbench  # noqa: PLC0415 - pins the BLAS threads before numpy loads
 
     bwbench.point_pypardiso_at_mkl()
+    large = params.get("size") == "ecoinvent"
+    if large:
+        _cache_ecoinvent()
     seconds = []
     try:
         b = find(case)
@@ -97,11 +111,15 @@ def run(case: str, params: dict, repeats: int) -> dict:
                 prepared.verify(result)
             finally:
                 prepared.teardown()
+                del prepared  # release cached LU factors before the next setup allocates its own
             if i:
                 seconds.append(elapsed)
     except NotImplementedError as e:  # NotApplicable too: the case does not apply to this release or solver
         return {"seconds": [], "solver": solver(), "versions": versions(), "missing": str(e) or type(e).__name__}
-    return {"seconds": seconds, "solver": solver(), "versions": versions(), "missing": None}
+    out = {"seconds": seconds, "solver": solver(), "versions": versions(), "missing": None}
+    if large and sys.platform in {"darwin", "linux"}:
+        out["peak_rss_bytes"] = bwbench.peak_rss_bytes()
+    return out
 
 
 def main(argv: list[str]) -> None:

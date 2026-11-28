@@ -40,7 +40,7 @@
       "additionalProperties": false,
       "required": ["id", "case", "params", "baseline", "arms", "ratios"],
       "properties": {
-        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Which comparison: solvers, install-path, python, bw2calc-release, bw2data-release (bwbench.compare.comparisons)."},
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "The comparison ID. The opt-in solvers-ecoinvent run has separate IDs for first-score and new-demand."},
         "case": {"type": "string", "pattern": "^bench_\\w+\\.\\w+\\.time_\\w+$", "description": "The benchmark timed, by its key in benchmarks/descriptions.toml."},
         "params": {"type": "object", "additionalProperties": {"type": ["string", "integer"], "$ref": "#/$defs/text"}, "description": "The case's parameters, such as {\"size\": \"smoke\", \"cls\": \"LCA\"}."},
         "baseline": {"type": "string", "$ref": "#/$defs/text", "description": "The arm every ratio divides by."},
@@ -59,6 +59,7 @@
         "solver": {"type": ["string", "null"], "$ref": "#/$defs/text", "description": "The solver bw2calc used: superlu, umfpack or pypardiso; null when the arm is missing (an arm whose case never imported bw2calc, or whose bw2calc does not say, is missing)."},
         "versions": {"type": "object", "additionalProperties": {"type": "string", "$ref": "#/$defs/text"}, "description": "Installed versions of the packages that matter here (bw2calc, bw2data, numpy, scipy, the solvers); empty when the arm is missing."},
         "fingerprint": {"type": ["object", "null"], "description": "The arm's environment (src/bwbench/fingerprint.py), its lock the resolved set. Null only when the environment could not be built."},
+        "peak_rss_bytes": {"type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "Largest whole-worker peak resident set over all rounds, in bytes, including setup, warm-up, timed calls and verification. Synthetic input generation runs in a separate process. Omitted for missing arms and when the worker does not report memory."},
         "seconds": {
           "type": "array",
           "items": {"type": "number", "exclusiveMinimum": 0},

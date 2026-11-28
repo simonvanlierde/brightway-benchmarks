@@ -80,6 +80,13 @@ export interface RatioComparisons {
          * Why there is no ratio here.
          */
         missing: string | null;
+        /**
+         * Largest whole-worker peak resident set in bytes across rounds, including setup, warm-up and score checks. Available sides only.
+         */
+        peak_rss_bytes?: {
+          baseline?: number;
+          candidate?: number;
+        };
         seconds: {
           baseline: number;
           candidate: number;

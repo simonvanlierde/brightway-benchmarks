@@ -32,6 +32,10 @@ from bwbench.fingerprint import problems as fingerprint_problems
 
 FORMAT = "bwbench-ratios/1"
 SCHEMA = Path(__file__).with_name("ratios.schema.json")
+ECOINVENT_SOLVER_CASES = {
+    "solvers-ecoinvent-first-score": "bench_lca.SingleScore.time_first_score",
+    "solvers-ecoinvent-new-demand": "bench_lca.NewDemand.time_redo_lci",
+}
 RESAMPLES = 10_000
 LEVEL = 0.95
 RTOL = 1e-6  # a stored ratio against the one recomputed from the stored seconds (JSON keeps 17 digits)
@@ -167,12 +171,23 @@ def _created_problems(created: str) -> list[str]:
 def _comparison_problems(c: dict, rounds: int, seed: int, resamples: int) -> list[str]:
     """What is wrong with comparison C beyond its shape."""
     found, where, arms = [], f"comparisons/{c['id']}", c["arms"]
+    expected_case = ECOINVENT_SOLVER_CASES.get(c["id"])
+    if expected_case and (c["case"] != expected_case or c["params"] != {"size": "ecoinvent", "cls": "LCA"}):
+        found.append(f"{where}: expected {expected_case} on the ecoinvent profile with LCA")
     for name, arm in arms.items():
         if arm["missing"] is not None:
+            if "peak_rss_bytes" in arm:
+                found.append(f"{where}/arms/{name}: peak RSS on a missing arm")
             continue
         found += [
             f"{where}/arms/{name}/fingerprint: {p}" for p in fingerprint_problems(arm["fingerprint"], need_lock=True)
         ]
+        if (
+            expected_case
+            and (arm["fingerprint"] or {}).get("os") in ("Darwin", "Linux")
+            and "peak_rss_bytes" not in arm
+        ):
+            found.append(f"{where}/arms/{name}: missing peak RSS")
         if len(arm["seconds"]) != rounds:
             found.append(f"{where}/arms/{name}: {len(arm['seconds'])} times for {rounds} rounds")
     if c["baseline"] not in arms:

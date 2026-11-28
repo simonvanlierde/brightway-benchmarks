@@ -172,6 +172,14 @@ def test_refuses_results_that_name_a_user_folder(repo: Path, env: dict[str, str]
     assert "results" not in git(repo, env, "branch")
 
 
+def test_refuses_energy_results(repo: Path, env: dict[str, str]):
+    write(repo, "bw2calc/m/abc-env.json", json.dumps({"results": {"bench_lca.track_energy_score": [1.5]}}))
+    run = commit_results(repo, env)
+    assert run.returncode == 1
+    assert "track_energy_" in run.stderr
+    assert "results" not in git(repo, env, "branch")
+
+
 def test_files_it_does_not_publish_are_not_checked(repo: Path, env: dict[str, str]):
     write(repo, "bw2calc/m/a.json")
     write(repo, "bw2calc/m/run.log", f"ran on {HOST}")

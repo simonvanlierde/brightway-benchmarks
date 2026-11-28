@@ -11,7 +11,8 @@
 # bwbench-run records are copied, and no symlinks. The RO-Crate is
 # written again over the merged branch.
 # It refuses a result file that is new, or changed after the merge, without an environment
-# fingerprint (scripts/fingerprints.py), a run that timed no case (scripts/merge_results.py), and
+# fingerprint (scripts/fingerprints.py), a run that timed no case (scripts/merge_results.py),
+# energy results (track_energy_, which stay local), and
 # results that name this host, because they
 # become public once pushed: asv.sh's
 # default (box-<slot>) never does, but a BWBENCH_MACHINE set by hand or results from before
@@ -62,6 +63,15 @@ if [ ${#me} -ge 3 ]; then
         echo "$leaked" | sort -u >&2
         exit 1
     fi
+fi
+
+# Energy stays local (docs/decisions/0008-energy-stays-local.md): asv.sh writes it under
+# .asv/energy/, so a track_energy_ value here was copied or written by hand.
+leaked=$(grep -rlaF "${kept[@]}" track_energy_ results || true)
+if [ -n "$leaked" ]; then
+    echo "results-commit: these hold track_energy_ results, which stay under .asv/energy/:" >&2
+    echo "$leaked" | sort -u >&2
+    exit 1
 fi
 
 # A fresh folder outside the repo: code in the box can write to .asv/, and could plant a

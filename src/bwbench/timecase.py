@@ -18,7 +18,6 @@ from __future__ import annotations
 import contextlib
 import json
 import os
-import subprocess
 import sys
 import time
 from importlib import import_module, metadata
@@ -82,23 +81,11 @@ def versions() -> dict[str, str]:
     return out
 
 
-def _cache_ecoinvent() -> None:
-    """Build the synthetic input in a separate process on a cache miss, outside every arm's peak RSS."""
-    from bwbench.profiles import ECOINVENT  # noqa: PLC0415
-    from bwbench.synth import cache_folder  # noqa: PLC0415
-
-    if not cache_folder("ecoinvent", ECOINVENT, seed=0, uncertain=False).exists():
-        subprocess.run([sys.executable, "-c", "from bwbench.synth import packages; packages('ecoinvent')"], check=True)
-
-
 def run(case: str, params: dict, repeats: int) -> dict:
     """Time CASE with PARAMS: one untimed call, then REPEATS timed ones."""
     import bwbench  # noqa: PLC0415 - pins the BLAS threads before numpy loads
 
     bwbench.point_pypardiso_at_mkl()
-    large = params.get("size") == "ecoinvent"
-    if large:
-        _cache_ecoinvent()
     seconds = []
     try:
         b = find(case)
@@ -117,7 +104,7 @@ def run(case: str, params: dict, repeats: int) -> dict:
     except NotImplementedError as e:  # NotApplicable too: the case does not apply to this release or solver
         return {"seconds": [], "solver": solver(), "versions": versions(), "missing": str(e) or type(e).__name__}
     out = {"seconds": seconds, "solver": solver(), "versions": versions(), "missing": None}
-    if large and sys.platform in {"darwin", "linux"}:
+    if params.get("size") == "ecoinvent" and sys.platform in {"darwin", "linux"}:
         out["peak_rss_bytes"] = bwbench.peak_rss_bytes()
     return out
 

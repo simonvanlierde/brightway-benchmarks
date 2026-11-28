@@ -431,6 +431,18 @@ def ratio(base: dict, cand: dict, name: str, seed: int) -> dict:
     }
 
 
+def prepare_ecoinvent(built: Built, work: Path) -> Built:
+    """Generate the shared solver input before any worker measures peak RSS, using the benchmark's cache."""
+    if built.failed or built.python is None:
+        return built
+    proc = _run(
+        [str(built.python), "-c", "from bwbench.synth import packages; packages('ecoinvent')"],
+        work,
+        env=os.environ | {"PYTHONPATH": str(work / STAGE)},
+    )
+    return replace(built, failed=f"preparing synthetic ecoinvent: {_tail(proc)}") if proc.returncode else built
+
+
 def compare(ids: list[str], out: Path, rounds: int, repeats: int, tier: str, machine: str | None, work: Path) -> dict:
     """Build the arms of the comparisons IDS, measure them and write the result file to OUT.
 
@@ -475,8 +487,15 @@ def compare(ids: list[str], out: Path, rounds: int, repeats: int, tier: str, mac
         "comparisons": [],
     }
     out.parent.mkdir(parents=True, exist_ok=True)
+    prepared: dict[Env, Built] = {}
     for c in chosen:
-        doc["comparisons"].append(measure(c, built, rounds, repeats, seed, work))
+        envs = built
+        if c.id in ECOINVENT_SOLVER_CASES:
+            env = c.baseline.env  # every solver arm uses this environment
+            if env not in prepared:
+                prepared[env] = prepare_ecoinvent(built[env], work)
+            envs = prepared
+        doc["comparisons"].append(measure(c, envs, rounds, repeats, seed, work))
         tmp = out.with_name(f"{out.name}.tmp")
         tmp.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         tmp.replace(out)  # atomic: a reader never sees half a file

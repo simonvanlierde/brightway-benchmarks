@@ -243,6 +243,8 @@ def test_large_solver_run_is_opt_in_and_each_case_has_its_own_ratios(monkeypatch
     monkeypatch.setattr(
         compare, "build", lambda *_: compare.Built(python=Path("python"), fingerprint=ARM_FP | {"os": "Linux"})
     )
+    prepares = []
+    monkeypatch.setattr(compare, "prepare_ecoinvent", lambda built, _work: prepares.append(built) or built)
     by_arm: dict[str, int] = {}
 
     def timed(arm: compare.Arm, *_: object) -> dict:
@@ -262,6 +264,7 @@ def test_large_solver_run_is_opt_in_and_each_case_has_its_own_ratios(monkeypatch
     out = tmp_path / "ratios.json"
     doc = compare.compare(cli.ids, out, 2, 1, "contributed", "test", tmp_path)
     first, second = doc["comparisons"]
+    assert len(prepares) == 1
     assert [(c["id"], c["case"], c["params"]) for c in (first, second)] == [
         ("solvers-ecoinvent-first-score", compare.FIRST_SCORE[0], {"size": "ecoinvent", "cls": "LCA"}),
         ("solvers-ecoinvent-new-demand", "bench_lca.NewDemand.time_redo_lci", {"size": "ecoinvent", "cls": "LCA"}),
@@ -276,10 +279,31 @@ def test_large_solver_run_is_opt_in_and_each_case_has_its_own_ratios(monkeypatch
         "missing peak RSS" in p
         for p in broken(doc, lambda d: d["comparisons"][0]["arms"]["superlu"].pop("peak_rss_bytes"))
     )
+    assert any(
+        "peak RSS is unavailable" in p
+        for p in broken(doc, lambda d: d["comparisons"][0]["arms"]["superlu"]["fingerprint"].update(os="Windows"))
+    )
     first["arms"]["umfpack"]["peak_rss_bytes"] = 1
     assert any("peak RSS on a missing arm" in p for p in problems(doc))
     first["arms"]["umfpack"]["peak_rss_bytes"] = 0
     assert any("less than the minimum" in p for p in problems(doc))
+
+
+def test_failed_input_preparation_only_skips_the_large_cases(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    import subprocess  # noqa: PLC0415
+
+    monkeypatch.setattr(platform, "system", lambda: "Linux")
+    monkeypatch.setattr(compare, "build", lambda *_: compare.Built(python=Path("python"), fingerprint=ARM_FP))
+    monkeypatch.setattr(compare, "_run", lambda *_args, **_kw: subprocess.CompletedProcess([], -1, "", "timed out"))
+    timed, _ = fake_time_arm({"superlu": 1, "umfpack": 0.5, "pypardiso": 0.25})
+    monkeypatch.setattr(compare, "time_arm", timed)
+    doc = compare.compare(
+        ["solvers-ecoinvent", "solvers"], tmp_path / "out.json", 2, 1, "contributed", "test", tmp_path
+    )
+    first, second, smoke = doc["comparisons"]
+    assert all(c["arms"]["superlu"]["missing"] == "preparing synthetic ecoinvent: timed out" for c in (first, second))
+    assert smoke["arms"]["superlu"]["missing"] is None
+    assert problems(doc) == []
 
 
 def test_large_worker_frees_one_set_of_factors_before_preparing_the_next(monkeypatch: pytest.MonkeyPatch):
@@ -302,7 +326,6 @@ def test_large_worker_frees_one_set_of_factors_before_preparing_the_next(monkeyp
         return lambda: bool(factors), True
 
     monkeypatch.setattr(timecase, "find", lambda _: second_demand)
-    monkeypatch.setattr(timecase, "_cache_ecoinvent", lambda: None)
     monkeypatch.setattr(sys, "platform", "darwin")
     monkeypatch.setattr("bwbench.peak_rss_bytes", lambda: 98765)
     assert timecase.run(second_demand.name, {"size": "ecoinvent"}, 2)["peak_rss_bytes"] == 98765

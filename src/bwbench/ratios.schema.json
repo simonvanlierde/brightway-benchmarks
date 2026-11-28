@@ -56,7 +56,7 @@
         "installer": {"enum": ["uv", "pixi"], "description": "uv from PyPI, or pixi from conda-forge."},
         "python": {"type": "string", "$ref": "#/$defs/text", "description": "The Python minor version asked for, such as '3.13'."},
         "requirements": {"type": "array", "items": {"type": "string", "$ref": "#/$defs/text"}, "description": "What was asked for, before resolution."},
-        "solver": {"type": ["string", "null"], "$ref": "#/$defs/text", "description": "The solver bw2calc used: superlu, umfpack or pypardiso; null when the arm is missing (an arm whose case never imported bw2calc, or whose bw2calc does not say, is missing)."},
+        "solver": {"type": ["string", "null"], "$ref": "#/$defs/text", "description": "The solver bw2calc used: superlu, umfpack, pypardiso or the patched accelerate; null when the arm is missing (an arm whose case never imported bw2calc, or whose bw2calc does not say, is missing)."},
         "versions": {"type": "object", "additionalProperties": {"type": "string", "$ref": "#/$defs/text"}, "description": "Installed versions of the packages that matter here (bw2calc, bw2data, numpy, scipy, the solvers); empty when the arm is missing."},
         "fingerprint": {"type": ["object", "null"], "description": "The arm's environment (src/bwbench/fingerprint.py), its lock the resolved set. Null only when the environment could not be built."},
         "peak_rss_bytes": {"type": "integer", "minimum": 1, "maximum": 9007199254740991, "description": "Largest whole-worker peak resident set over all rounds, in bytes, including setup, warm-up, timed calls and verification. Synthetic input generation runs in a separate process. Omitted for missing arms and when the worker does not report memory."},

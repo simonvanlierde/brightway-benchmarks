@@ -168,6 +168,23 @@ def _created_problems(created: str) -> list[str]:
     return []
 
 
+def _arm_problems(where: str, arm: dict, rounds: int, *, large_solver: bool) -> list[str]:
+    """Check per-round timing, memory and environment evidence for one arm."""
+    has_peak = "peak_rss_bytes" in arm
+    if arm["missing"] is not None:
+        return [f"{where}: peak RSS on a missing arm"] if has_peak else []
+    found = [f"{where}/fingerprint: {p}" for p in fingerprint_problems(arm["fingerprint"], need_lock=True)]
+    if len(arm["seconds"]) != rounds:
+        found.append(f"{where}: {len(arm['seconds'])} times for {rounds} rounds")
+    if large_solver:
+        os_name = (arm["fingerprint"] or {}).get("os")
+        if os_name in ("Darwin", "Linux") and not has_peak:
+            found.append(f"{where}: missing peak RSS")
+        elif os_name not in ("Darwin", "Linux") and has_peak:
+            found.append(f"{where}: peak RSS is unavailable on {os_name!r}")
+    return found
+
+
 def _comparison_problems(c: dict, rounds: int, seed: int, resamples: int) -> list[str]:
     """What is wrong with comparison C beyond its shape."""
     found, where, arms = [], f"comparisons/{c['id']}", c["arms"]
@@ -175,21 +192,7 @@ def _comparison_problems(c: dict, rounds: int, seed: int, resamples: int) -> lis
     if expected_case and (c["case"] != expected_case or c["params"] != {"size": "ecoinvent", "cls": "LCA"}):
         found.append(f"{where}: expected {expected_case} on the ecoinvent profile with LCA")
     for name, arm in arms.items():
-        if arm["missing"] is not None:
-            if "peak_rss_bytes" in arm:
-                found.append(f"{where}/arms/{name}: peak RSS on a missing arm")
-            continue
-        found += [
-            f"{where}/arms/{name}/fingerprint: {p}" for p in fingerprint_problems(arm["fingerprint"], need_lock=True)
-        ]
-        if (
-            expected_case
-            and (arm["fingerprint"] or {}).get("os") in ("Darwin", "Linux")
-            and "peak_rss_bytes" not in arm
-        ):
-            found.append(f"{where}/arms/{name}: missing peak RSS")
-        if len(arm["seconds"]) != rounds:
-            found.append(f"{where}/arms/{name}: {len(arm['seconds'])} times for {rounds} rounds")
+        found += _arm_problems(f"{where}/arms/{name}", arm, rounds, large_solver=expected_case is not None)
     if c["baseline"] not in arms:
         return [*found, f"{where}: baseline {c['baseline']!r} is not an arm"]
     per = Counter(r["candidate"] for r in c["ratios"])

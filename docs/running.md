@@ -286,10 +286,11 @@ hosted measurements for that option.
 The run installs bw2calc and its solvers from PyPI into new virtual environments in a
 temporary folder, and runs them on your machine, outside any container. You need
 [uv](https://docs.astral.sh/uv/) and [git](https://git-scm.com/). On macOS, run
-`brew install suite-sparse swig` first, or the UMFPACK arm is recorded as missing. The Accelerate
-arm compiles a small C file against Apple's SDK, so it needs macOS 15.5 or newer and the Xcode
-Command Line Tools (`xcode-select --install`); without them it is missing too. PyPardiso
-installs only on x86_64; elsewhere its arm is missing too, which is a result, not an error.
+`brew install suite-sparse swig` first, then check that `command -v swig` finds it in the shell
+where you will run the benchmark. The Accelerate arm builds a small C file. It needs macOS 15.5
+or newer and the Xcode Command Line Tools (`xcode-select --install`). Check the SDK version
+with `xcrun --sdk macosx --show-sdk-version`. With native Python on Apple Silicon the benchmark skips PyPardiso
+because its MKL wheels are unavailable there.
 
 1. Plug a laptop in, set its performance power mode and close other work.
 2. Run the solvers comparison. At 20 rounds it takes about a minute, plus the downloads on
@@ -299,9 +300,17 @@ installs only on x86_64; elsewhere its arm is missing too, which is a result, no
    uvx --from git+https://github.com/simonvanlierde/brightway-benchmarks bwbench compare --machine "Apple M3 Pro" -o result.json
    ```
 
-   Set `--machine` to a label for the machine, such as its CPU model, never its host name.
-   The label needs ASCII letters or digits, which name its folder. Without it, the CPU model is used. Add `install-path` to the command to time conda-forge
-   against PyPI too; that needs [pixi](https://pixi.sh).
+   To include the larger synthetic workload, pass both comparisons. It times the first score
+   and a second demand on a reused factorization, and takes longer than the smoke run.
+
+   ```sh
+   uvx --from git+https://github.com/simonvanlierde/brightway-benchmarks \
+     bwbench compare solvers solvers-ecoinvent -o result.json
+   ```
+
+   `--machine` sets the public label and defaults to the CPU model. Use ASCII letters or digits
+   for the folder name. Add `install-path` to compare conda-forge with PyPI, which needs
+   [pixi](https://pixi.sh).
 3. Fork this repository, then copy the file to
    `ratios/contributed/<machine>/<date>.json`. `<machine>` is your label in lower case with
    dashes (`apple-m3-pro`), and `<date>` is the day in the file's `created` field

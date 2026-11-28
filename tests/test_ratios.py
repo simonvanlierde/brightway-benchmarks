@@ -170,6 +170,9 @@ def ratio_of(doc: dict, name: str = "umfpack") -> dict:
         (lambda d: d.update(extra=1), "Additional properties"),
         (lambda d: d.update(created="yesterday"), "is not a 'date-time'"),
         (lambda d: ratio_of(d).update(ratio=ratio_of(d)["ratio"] * 1.01), "but the seconds give"),
+        (lambda d: ratio_of(d)["seconds"].update(candidate=27), "seconds/candidate: 27, but the round median"),
+        (lambda d: ratio_of(d)["seconds"].update(baseline=0), "seconds/baseline: 0, but the round median"),
+        (lambda d: d["comparisons"][0]["arms"]["umfpack"].update(solver="superlu"), "does not match the arm"),
         (lambda d: ratio_of(d).update(ci95=[0.1, 0.2]), "outside its interval"),
         (lambda d: ratio_of(d).update(ci95=ratio_of(d)["ci95"][::-1]), "low above high"),
         (lambda d: ratio_of(d).update(ci95=[ratio_of(d)["ci95"][0] * 0.99, ratio_of(d)["ci95"][1]]), "the seed gives"),
@@ -282,6 +285,10 @@ def test_large_solver_run_is_opt_in_and_each_case_has_its_own_ratios(monkeypatch
     assert any(
         "peak RSS is unavailable" in p
         for p in broken(doc, lambda d: d["comparisons"][0]["arms"]["superlu"]["fingerprint"].update(os="Windows"))
+    )
+    assert any(
+        "does not match the arm" in p
+        for p in broken(doc, lambda d: d["comparisons"][1]["arms"]["superlu"].update(solver="accelerate"))
     )
     first["arms"]["umfpack"]["peak_rss_bytes"] = 1
     assert any("peak RSS on a missing arm" in p for p in problems(doc))

@@ -163,6 +163,11 @@ host with `uv` (not through `scripts/box.sh`, which requires a readable counter 
 `BWBENCH_ENERGY=1 scripts/asv.sh bw2calc show ...` or `BWBENCH_ENERGY=1 scripts/asv.sh bw2calc compare ...`.
 The case skips if ASV cannot open the counter and fails if a reading is voided during the call.
 
+Energy results stay local: they never go into the published `results` history or on the site, and
+`just results-commit` refuses a file that holds a `track_energy_` value. Decision record
+[0008](decisions/0008-energy-stays-local.md) gives the reasons and what publishing energy would
+need.
+
 ## Memory
 
 The box has 2 GB and no swap by default. A job over the limit is killed: under asv as a failed

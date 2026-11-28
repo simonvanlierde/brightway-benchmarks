@@ -3,6 +3,7 @@ import json
 import math
 import platform
 import random
+import subprocess
 import sys
 import tomllib
 from collections.abc import Callable
@@ -371,6 +372,55 @@ def test_the_accelerate_arm_runs_on_macos_and_is_missing_elsewhere():
         assert (arm.name, arm.missing) == ("accelerate", "Apple Accelerate is macOS only")
 
 
+@pytest.mark.parametrize(
+    ("system", "arch", "skip"),
+    [("Darwin", "arm64", True), ("Darwin", "x86_64", False), ("Linux", "aarch64", False), ("Windows", "AMD64", False)],
+)
+def test_apple_silicon_skips_the_pypardiso_install_and_timing(
+    system: str, arch: str, monkeypatch: pytest.MonkeyPatch, *, skip: bool
+):
+    monkeypatch.setattr(platform, "machine", lambda: arch)
+    solvers = compare.comparisons(system, {})["solvers"]
+    pardiso = next(arm for arm in solvers.candidates if arm.name == "pypardiso")
+    assert all(arm.env == solvers.baseline.env for arm in solvers.candidates)
+    assert solvers.baseline.env.optional == (("scikit-umfpack",) if skip else ("scikit-umfpack", "pypardiso"))
+    if skip:
+        assert pardiso.missing is not None
+        assert "MKL" in pardiso.missing
+    else:
+        assert pardiso.missing is None
+
+
+@pytest.mark.parametrize(
+    ("system", "error", "hint"),
+    [
+        ("Darwin", "Program 'swig' not found or not executable", True),
+        ("Darwin", "No matching distribution found", False),
+        ("Linux", "Program 'swig' not found or not executable", False),
+    ],
+)
+def test_umfpack_build_on_macos_explains_missing_swig(
+    system: str, error: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, *, hint: bool
+):
+    def run(args: list[str], *_: object, **__: object) -> subprocess.CompletedProcess[str]:
+        if args[-1] == "scikit-umfpack":
+            return subprocess.CompletedProcess(args, 1, "", f"{error}\n" + "uv build log\n" * 6)
+        if "-I" in args:
+            return subprocess.CompletedProcess(args, 0, json.dumps(ARM_FP), "")
+        return subprocess.CompletedProcess(args, 0, "bw2calc==3.1.0", "")
+
+    monkeypatch.setattr(compare, "_run", run)
+    monkeypatch.setattr(platform, "system", lambda: system)
+    env = compare.comparisons(system, {})["solvers"].baseline.env
+    built = compare.build(env, tmp_path / "env", CUTOFF)
+    assert built.failed is None
+    reason = built.left_out["scikit-umfpack"]
+    assert "uv build log" in reason
+    assert ("brew install suite-sparse swig" in reason) == hint
+    if hint:
+        assert "swig" in reason.lower().split("brew")[0]
+
+
 def test_an_arm_missing_on_this_system_is_recorded_not_timed(monkeypatch: pytest.MonkeyPatch):
     doc, calls = result(monkeypatch)
     assert "accelerate" not in calls
@@ -453,7 +503,9 @@ def test_both_install_paths_resolve_with_the_same_cutoff(fake_uv: Path):
 
 def test_each_comparison_is_saved_as_it_finishes(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     """A job killed in a later comparison keeps the ones before it, in a valid file."""
-    time_arm, _ = fake_time_arm({"superlu": 1.0, "umfpack": 0.5, "pypardiso": 0.25, "pypi": 1.0, "conda-forge": 1.1})
+    monkeypatch.setattr(platform, "system", lambda: "Darwin")
+    monkeypatch.setattr(platform, "machine", lambda: "arm64")
+    time_arm, calls = fake_time_arm({"superlu": 1.0, "umfpack": 0.5, "accelerate": 0.25})
     monkeypatch.setattr(compare, "time_arm", time_arm)
     monkeypatch.setattr(compare, "build", lambda *_: compare.Built(python=Path("python"), fingerprint=ARM_FP))
     real = compare.measure
@@ -469,6 +521,8 @@ def test_each_comparison_is_saved_as_it_finishes(monkeypatch: pytest.MonkeyPatch
         compare.compare(["solvers", "install-path"], out, 3, 1, "contributed", "test machine", tmp_path)
     doc = json.loads(out.read_text())
     assert [c["id"] for c in doc["comparisons"]] == ["solvers"]
+    assert "pypardiso" not in calls
+    assert "MKL" in doc["comparisons"][0]["arms"]["pypardiso"]["missing"]
     assert problems(doc) == []
     assert list(tmp_path.glob("*.tmp")) == []
 

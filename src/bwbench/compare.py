@@ -125,7 +125,9 @@ class Built:
 def comparisons(system: str, latest: dict[str, str]) -> dict[str, Comparison]:
     """Every comparison that runs on SYSTEM (``platform.system()``); LATEST maps a package to its newest release."""
     uv = Env("uv", "3.13", ("bw2calc",))
-    solvers = Env("uv", "3.13", ("bw2calc",), optional=("scikit-umfpack", "pypardiso"))
+    apple_silicon = system == "Darwin" and platform.machine() == "arm64"
+    optional = ("scikit-umfpack",) if apple_silicon else ("scikit-umfpack", "pypardiso")
+    solvers = Env("uv", "3.13", ("bw2calc",), optional=optional)
     out = {
         "solvers": Comparison(
             "solvers",
@@ -133,7 +135,13 @@ def comparisons(system: str, latest: dict[str, str]) -> dict[str, Comparison]:
             Arm("superlu", solvers),
             (
                 Arm("umfpack", solvers, hide=("pypardiso",), solver="umfpack"),
-                Arm("pypardiso", solvers, hide=(), solver="pypardiso"),
+                Arm(
+                    "pypardiso",
+                    solvers,
+                    hide=(),
+                    solver="pypardiso",
+                    missing="PyPardiso requires Intel MKL, which has no Apple Silicon build" if apple_silicon else None,
+                ),
                 Arm(
                     "accelerate",
                     solvers,
@@ -257,7 +265,14 @@ def _build_uv(env: Env, folder: Path, cutoff: str) -> Built:
     for extra in env.optional:  # one at a time, so one that cannot build here leaves the others
         proc = _run(["uv", "pip", "install", "--quiet", "--python", str(py), extra], folder, env=cut)
         if proc.returncode:
-            built.left_out[extra] = _tail(proc)
+            reason = _tail(proc)
+            if (
+                extra == "scikit-umfpack"
+                and platform.system() == "Darwin"
+                and "Program 'swig' not found or not executable" in (proc.stderr or proc.stdout)
+            ):
+                reason = f"SWIG is unavailable. Run `brew install suite-sparse swig` and retry. {reason}"
+            built.left_out[extra] = reason
     proc = _run(["uv", "pip", "freeze", "--python", str(py)], folder)
     if proc.returncode or not proc.stdout.strip():  # the lock would name no environment
         return Built(failed=f"uv pip freeze: {_tail(proc)}")

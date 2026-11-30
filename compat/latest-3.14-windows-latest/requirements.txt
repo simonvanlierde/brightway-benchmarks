@@ -13,7 +13,7 @@ bw-simapro-csv==0.5
 bw-temporalis==1.4.0
 bw-timex==1.4.1
 bw2analyzer==0.11.8
-bw2calc==4.0.0
+bw2calc==4.1.0
 bw2data==4.8
 bw2io==0.9.17
 bw2parameters==1.1.0
@@ -49,7 +49,7 @@ jsonschema-specifications==2025.9.1
 jupyterlab-widgets==3.0.17
 kiwisolver==1.5.1
 loguru==0.8.0
-lxml==6.2.0
+lxml==6.2.1
 markdown-it-py==4.3.0
 matplotlib==3.11.2
 matplotlib-inline==0.2.2
@@ -126,4 +126,4 @@ win32-setctime==1.2.1
 wrapt==2.5.2
 xarray==2026.9.0
 xlrd==2.0.2
-xlsxwriter==3.3.4
+xlsxwriter==3.3.5

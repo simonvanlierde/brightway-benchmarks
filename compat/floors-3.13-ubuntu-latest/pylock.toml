@@ -123,9 +123,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/32/6b/61fafac04ca2c19
 
 [[packages]]
 name = "bw2calc"
-version = "4.0.0"
-sdist = { url = "https://files.pythonhosted.org/packages/1e/9f/a513a0064de15a58d2e23668fd4af7e1d35e689a15853c159a85c674ab11/bw2calc-4.0.0.tar.gz", upload-time = 2026-11-27T07:33:01Z, size = 119392, hashes = { sha256 = "5dbfaaeaa6214d344fe1159a7d2ace406b1dfb68177965b636c593f9c206edf3" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/25/72/434e0457b114e37fe266d5dd04df0562737d2c83bd3003c01d7af9dd1796/bw2calc-4.0.0-py3-none-any.whl", upload-time = 2026-11-27T07:33:00Z, size = 69648, hashes = { sha256 = "11cae38421fb9f54c661f587cf96697ee7e12004668fd34eafe990a4651f95e4" } }]
+version = "4.1.0"
+sdist = { url = "https://files.pythonhosted.org/packages/04/ae/d4bd021f0702c06769ecc36dbfd8d87f4b855d3bc70acfda1520d42763a4/bw2calc-4.1.0.tar.gz", upload-time = 2026-11-30T13:17:46Z, size = 145607, hashes = { sha256 = "06b550ae31bbfc7a70bcb561bfd7e8be56682dd532567e83664a0f13312d4c64" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/3c/43/9cd8e48b442cd3ec0f8203e613bcf30ea1f2d87476014b3f3b9744f77405/bw2calc-4.1.0-py3-none-any.whl", upload-time = 2026-11-30T13:17:44Z, size = 82003, hashes = { sha256 = "fa06fd0205a6a6cc08e52846042d2208e0f43dbdd67e8a4514237255f6b427d0" } }]
 
 [[packages]]
 name = "bw2data"

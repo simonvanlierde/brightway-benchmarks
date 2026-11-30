@@ -262,13 +262,29 @@ def _energy() -> _Meter | None:
         return None
 
 
+# coretemp's temp1 is "Package id 0" on a single-socket Intel CPU. Docker does not hide hwmon.
+_HWMON = Path("/sys/class/hwmon")
+
+
+def _package_temp() -> float | None:
+    """The CPU package's temperature in °C, or None without a readable coretemp sensor."""
+    for folder in _HWMON.glob("hwmon*"):
+        try:
+            if (folder / "name").read_text().strip() == "coretemp":
+                return int((folder / "temp1_input").read_text()) / 1000
+        except (OSError, ValueError):
+            return None
+    return None
+
+
 def _log_usage(state: _State, cls: type, args: tuple) -> None:
     """Append one JSON line per timed sample: wall and CPU time, context switches and page faults.
 
     Only when ``BWBENCH_ROUNDLOG`` names the log file. Only time_ calls fill ``results``, so only
     time_ samples are logged. The span runs from the end of setup to teardown, so it includes
     asv's timer. With ``BWBENCH_ENERGY=1`` the line also holds ``energy_j``, the whole CPU
-    package's energy over that span. ``scripts/noise_summary.py`` and ``scripts/energy_summary.py``
+    package's energy over that span, and ``temp_c``, the package temperature at its end, where
+    a coretemp sensor can be read. ``scripts/noise_summary.py`` and ``scripts/energy_summary.py``
     read the log.
     """
     meter = state.energy
@@ -281,6 +297,8 @@ def _log_usage(state: _State, cls: type, args: tuple) -> None:
     usage = _usage()
     wall, cpu, nivcsw, nvcsw, minflt, majflt = (b - a for a, b in zip(state.usage, usage, strict=True))
     energy = {} if joules is None else {"energy_j": joules}
+    if energy and (temp := _package_temp()) is not None:
+        energy["temp_c"] = temp
     log.parent.mkdir(parents=True, exist_ok=True)
     env = os.environ.get("ASV_ENV_NAME") or Path(sys.prefix).name
     with log.open("a") as f:

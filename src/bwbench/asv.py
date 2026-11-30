@@ -184,7 +184,8 @@ def _usage() -> tuple[float, float, float, int, int, int, int]:
 
     In order: wall, CPU of all threads, CPU of child processes it waited for, involuntary and
     voluntary switches, minor and major faults. Child CPU counts work done in subprocesses (a
-    library search that forks `ldconfig` or `gcc`), which the process's own CPU leaves out.
+    library search that forks `ldconfig` or `gcc`), which the process's own CPU leaves out. A child
+    counts in the sample that waits for it.
 
     Voluntary switches and page faults show waits that are not preemption: a lock, I/O, a page read in.
     """

@@ -31,6 +31,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The round log records `child_cpu`, the CPU of child processes, and `noise_summary.py` counts it
+  as busy time. PyPardiso's MKL search forks `ldconfig` and `gcc` in every call, which read as
+  13% idle before.
 - The box image installs its Debian packages from a dated snapshot.debian.org archive, each pinned
   to the version the current image holds, so a rebuild gets the same SuiteSparse and SWIG.
 

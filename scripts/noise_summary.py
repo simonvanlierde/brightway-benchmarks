@@ -9,10 +9,12 @@ change we want to see need more samples, or a quieter machine.
 
 If the folder holds ``rounds.jsonl`` (``BWBENCH_ROUNDLOG``), a second table gives each case's
 lowest CPU time over wall time and most involuntary context switches per second, and counts
-the samples that were preempted: in a CPU-bound case on one thread, a sample whose CPU time
-is under ``PREEMPTED`` (95%) of its wall time spent the rest waiting for its core, so another
-process slowed it, not the code. A case that waits on disk (bw2data's write) always counts
-as preempted; read its context switches instead.
+the samples that were preempted. CPU time here is the process's own plus that of the child
+processes it waited for, such as a library search that forks ``ldconfig``. In a CPU-bound case
+on one thread, a sample whose CPU time is under ``PREEMPTED`` (95%) of its wall time spent the
+rest waiting for its core, so another process slowed it, not the code. A child running beside
+the process on another core adds CPU time and can hide such a wait. A case that waits on disk
+(bw2data's write) always counts as preempted; read its context switches instead.
 """
 
 import itertools
@@ -22,7 +24,7 @@ from pathlib import Path
 
 import numpy as np
 
-PREEMPTED = 0.95  # CPU time / wall time below this marks a preempted sample
+PREEMPTED = 0.95  # own plus child CPU time / wall time below this marks a preempted sample
 
 
 def rows(folder: Path) -> list[tuple[str, str, int, float, float, float]]:
@@ -54,7 +56,7 @@ def rows(folder: Path) -> list[tuple[str, str, int, float, float, float]]:
 
 
 def usage_rows(log: Path) -> list[tuple[str, str, int, float, float, int]]:
-    """(case, environment, samples, lowest CPU / wall, most involuntary switches per s, preempted) per case."""
+    """(case, environment, samples, lowest own plus child CPU / wall, most involuntary switches per s, preempted)."""
     groups: dict[tuple[str, str], list[dict]] = {}
     for line in log.read_text().splitlines():
         e = json.loads(line)
@@ -62,7 +64,8 @@ def usage_rows(log: Path) -> list[tuple[str, str, int, float, float, int]]:
         groups.setdefault((case, e["env"]), []).append(e)
     out = []
     for (case, env), es in sorted(groups.items()):
-        ratios = [e["cpu"] / e["wall"] for e in es]
+        # Child processes' CPU is work, not a wait for the core; logs before child_cpu lack it.
+        ratios = [(e["cpu"] + e.get("child_cpu", 0.0)) / e["wall"] for e in es]
         rates = [e["nivcsw"] / e["wall"] for e in es]
         out.append((case, env, len(es), min(ratios), max(rates), sum(r < PREEMPTED for r in ratios)))
     return out

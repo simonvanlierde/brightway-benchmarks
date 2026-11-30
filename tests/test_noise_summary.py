@@ -58,9 +58,10 @@ def test_preempted_samples_are_counted(tmp_path: Path):
         {"wall": 1.0, "cpu": 0.99, "nivcsw": 2},
         {"wall": 1.15, "cpu": 1.0, "nivcsw": 300},  # waited 13% of its time for the core
         {"wall": 2.0, "cpu": 1.98, "nivcsw": 4},
+        {"wall": 1.0, "cpu": 0.88, "child_cpu": 0.11, "nivcsw": 1},  # forked a library search: busy, not preempted
     ]
     (tmp_path / "rounds.jsonl").write_text("".join(json.dumps(case | s) + "\n" for s in samples))
     ((name, env, n, low, most, preempted),) = module.usage_rows(tmp_path / "rounds.jsonl")
-    assert (name, env, n, preempted) == ("bench_lca.SingleScore.time_first_score('smoke', 'LCA')", "env-a", 3, 1)
+    assert (name, env, n, preempted) == ("bench_lca.SingleScore.time_first_score('smoke', 'LCA')", "env-a", 4, 1)
     assert low == pytest.approx(1.0 / 1.15)
     assert most == pytest.approx(300 / 1.15)

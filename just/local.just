@@ -170,8 +170,9 @@ ui-data out:
     PYTHONPATH=src uv run --no-sync python scripts/export_ratios.py build/ratios ratios/contributed {{ out }}
 
 # Commit results/ to the local `results` branch for the site; refuses results that name this host.
-results-commit:
-    scripts/results-commit.sh
+# --replay: after origin/results diverged, put the local branch on top of it (scripts/results-commit.sh).
+results-commit *args:
+    scripts/results-commit.sh {{ args }}
 
 # bw2calc's own lci() with one sparse solver: superlu, umfpack, pypardiso, umfpack-T or klu.
 # 12 GB by default on plain docker: SuperLU on A at the ecoinvent size needs several.

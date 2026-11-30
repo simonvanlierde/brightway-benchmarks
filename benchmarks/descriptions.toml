@@ -11,7 +11,7 @@
 "bench_lca.SingleScore.time_first_score"                   = "One demand and one impact method from scratch: build the matrices, factorize, solve and characterize."
 "bench_lca.SingleScore.peakmem_first_score"                = "The process's peak memory for that first score, building the inputs included."
 "bench_lca.SingleScore.track_relative_error"               = "How far the first score is from a float64 reference, so a fast but wrong result shows."
-"bench_lca.NewDemand.time_redo_lci"                        = "A second demand on a system already solved once: the solve alone, reusing the first factorization where the class can."
+"bench_lca.NewDemand.time_redo_lci"                        = "Solve for a second demand and rebuild its inventory. The LCA class reuses its first factorization."
 "bench_lca.NewDemand.track_relative_error"                 = "How far the second demand's score is from the reference."
 "bench_lca.NewDemandRefinement.time_redo_lci_refinement"   = "The second-demand solve with UMFPACK's iterative refinement on or off. Refinement is a correction step UMFPACK runs after each solve to tighten the answer; it does not change the score."
 "bench_lca.NewDemandRefinement.track_refinement_steps"     = "How many refinement steps UMFPACK took for the solve."

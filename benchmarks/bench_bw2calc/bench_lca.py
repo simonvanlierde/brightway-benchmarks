@@ -177,7 +177,7 @@ def first_score(size: str, cls: str) -> BenchSetup:
 
 @bench({"size": SIZES, "cls": CLASSES}, error="relative_error", asv="NewDemand", fresh_solver=False, timeout=600)
 def redo_lci(size: str, cls: str) -> BenchSetup:
-    """A second demand on a system already solved once: the solve alone.
+    """Solve for a second demand and rebuild its inventory.
 
     For ``IterativeLCA`` before bw2calc 3.0 this is the first CGS solve, warm-started from
     the first demand's supply; its first solve is a direct one. From 3.0 it solves a new

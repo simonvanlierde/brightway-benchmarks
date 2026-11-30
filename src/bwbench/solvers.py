@@ -142,7 +142,11 @@ def patch(factorize: Callable[[sparse.spmatrix], Solve]) -> None:
     def spsolve(a: sparse.spmatrix, b: np.ndarray, *_: object, **__: object) -> np.ndarray:
         return factorized(a)(b)
 
-    def lu_solver(a: sparse.spmatrix, copy: bool = True) -> Solve:  # noqa: ARG001, FBT001, FBT002 - both solvers copy
+    def lu_solver(a: sparse.spmatrix, copy: bool = True, refine: bool = True) -> Solve:  # noqa: FBT001, FBT002, ARG001
+        # bw2calc 4 passes its UMFPACK refinement setting here, including when running Accelerate.
+        if not refine and factorize is umfpack_transposed:
+            msg = "umfpack-T uses UMFPACK's default iterative refinement"
+            raise NotImplementedError(msg)
         return factorized(a)
 
     replacements = {"spsolve": spsolve, "factorized": factorized, "lu_solver": lu_solver}

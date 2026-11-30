@@ -7,6 +7,7 @@ import contextlib
 import copy
 import io
 import json
+import statistics
 from pathlib import Path
 from typing import Any
 
@@ -72,7 +73,7 @@ def valid_doc() -> dict:
             "candidate": name,
             "ratio": r,
             "ci95": [lo, hi],
-            "seconds": {"baseline": 1.0, "candidate": 0.5},
+            "seconds": {"baseline": statistics.median(base), "candidate": statistics.median(cand)},
             "missing": None,
         }
 

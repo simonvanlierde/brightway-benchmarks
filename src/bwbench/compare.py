@@ -1,6 +1,6 @@
 """``bwbench compare``: interleaved ratios between environments on this machine, as one result file.
 
-    bwbench compare [COMPARISON ...] -o FILE      # solvers when none is named; `all` for every one
+    bwbench compare [COMPARISON ...] -o FILE      # solvers when none is named; `all` for the standard comparisons
     bwbench validate FILE ...
 
 Each comparison times one catalogue case in two or more environments (arms). Each arm's
@@ -12,6 +12,8 @@ or more before the run started, one cutoff for uv and pixi alike. The comparison
 
 - ``solvers``: UMFPACK and PyPardiso against SuperLU in one environment, by hiding the others,
   and on macOS Apple Accelerate's sparse LU, patched into bw2calc (``bwbench.solvers``).
+- ``solvers-ecoinvent`` (opt-in): first score and second demand on the synthetic ecoinvent profile,
+  with whole-process peak RSS on macOS and Linux.
 - ``install-path``: bw2calc from conda-forge (pixi) against PyPI (uv).
 - ``python``: Python 3.12, 3.14 and 3.15 against 3.13.
 - ``bw2calc-release``, ``bw2data-release``: the latest release against the one before, on
@@ -43,13 +45,14 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from importlib import metadata
 from pathlib import Path
 
 from bwbench.fingerprint import fingerprint
 from bwbench.ratios import (
+    ECOINVENT_SOLVER_CASES,
     FORMAT,
     RESAMPLES,
     USER_FOLDER,
@@ -125,7 +128,9 @@ class Built:
 def comparisons(system: str, latest: dict[str, str]) -> dict[str, Comparison]:
     """Every comparison that runs on SYSTEM (``platform.system()``); LATEST maps a package to its newest release."""
     uv = Env("uv", "3.13", ("bw2calc",))
-    solvers = Env("uv", "3.13", ("bw2calc",), optional=("scikit-umfpack", "pypardiso"))
+    apple_silicon = system == "Darwin" and platform.machine() == "arm64"
+    optional = ("scikit-umfpack",) if apple_silicon else ("scikit-umfpack", "pypardiso")
+    solvers = Env("uv", "3.13", ("bw2calc",), optional=optional)
     out = {
         "solvers": Comparison(
             "solvers",
@@ -133,7 +138,13 @@ def comparisons(system: str, latest: dict[str, str]) -> dict[str, Comparison]:
             Arm("superlu", solvers),
             (
                 Arm("umfpack", solvers, hide=("pypardiso",), solver="umfpack"),
-                Arm("pypardiso", solvers, hide=(), solver="pypardiso"),
+                Arm(
+                    "pypardiso",
+                    solvers,
+                    hide=(),
+                    solver="pypardiso",
+                    missing="PyPardiso requires Intel MKL, which has no Apple Silicon build" if apple_silicon else None,
+                ),
                 Arm(
                     "accelerate",
                     solvers,
@@ -164,6 +175,20 @@ def comparisons(system: str, latest: dict[str, str]) -> dict[str, Comparison]:
                 (Arm("latest", Env("uv", "3.13", (f"{pkg}=={latest[pkg]}", *extra))),),
             )
     return out
+
+
+def select_comparisons(ids: list[str], available: dict[str, Comparison]) -> list[Comparison]:
+    """Expand the large solver run only when named. Each timing gets its own ratio and bootstrap seed."""
+    chosen = dict(available) if "all" in ids else {}
+    for name in ids:
+        if name == "solvers-ecoinvent":
+            for cid, case in ECOINVENT_SOLVER_CASES.items():
+                chosen[cid] = replace(
+                    available["solvers"], id=cid, case=case, params={"size": "ecoinvent", "cls": "LCA"}
+                )
+        elif name != "all":
+            chosen[name] = available[name]
+    return list(chosen.values())
 
 
 def _run(args: list[str], cwd: Path, **kw: object) -> subprocess.CompletedProcess[str]:
@@ -257,7 +282,15 @@ def _build_uv(env: Env, folder: Path, cutoff: str) -> Built:
     for extra in env.optional:  # one at a time, so one that cannot build here leaves the others
         proc = _run(["uv", "pip", "install", "--quiet", "--python", str(py), extra], folder, env=cut)
         if proc.returncode:
-            built.left_out[extra] = _tail(proc)
+            summary = f"{extra} did not install"
+            if (
+                extra == "scikit-umfpack"
+                and platform.system() == "Darwin"
+                and "Program 'swig' not found or not executable" in (proc.stderr or proc.stdout)
+            ):
+                summary = "scikit-umfpack needs SWIG. Run `brew install suite-sparse swig` and retry"
+                print(f"compare: {summary}", file=sys.stderr)
+            built.left_out[extra] = f"{summary}: {_tail(proc)}"
     proc = _run(["uv", "pip", "freeze", "--python", str(py)], folder)
     if proc.returncode or not proc.stdout.strip():  # the lock would name no environment
         return Built(failed=f"uv pip freeze: {_tail(proc)}")
@@ -332,9 +365,7 @@ def time_arm(arm: Arm, built: Built, case: str, params: dict, repeats: int, work
     elif out["missing"] is None and out["solver"] != arm.solver:
         wanted = "scikit-umfpack" if arm.solver == "umfpack" else arm.solver
         why = built.left_out.get(wanted, "")
-        out["missing"] = f"bw2calc used {out['solver']}, not {arm.solver}" + (
-            f": {wanted} did not install: {why}" if why else ""
-        )
+        out["missing"] = f"bw2calc used {out['solver']}, not {arm.solver}" + (f": {why}" if why else "")
     return out
 
 
@@ -365,10 +396,13 @@ def measure(c: Comparison, built: dict[Env, Built], rounds: int, repeats: int, s
                 continue
             out = time_arm(arm, built[arm.env], c.case, c.params, repeats, work)
             if out["missing"] is not None:
+                e.pop("peak_rss_bytes", None)
                 e |= {"missing": out["missing"], "seconds": [], "solver": None, "versions": {}}
                 continue
             e |= {"solver": out["solver"], "versions": out["versions"]}
             e["seconds"].append(statistics.median(out["seconds"]))
+            if "peak_rss_bytes" in out:
+                e["peak_rss_bytes"] = max(e.get("peak_rss_bytes", 0), out["peak_rss_bytes"])
         print(f"compare: {c.id}: round {i} of {rounds}", file=sys.stderr)
     return {
         "id": c.id,
@@ -397,6 +431,18 @@ def ratio(base: dict, cand: dict, name: str, seed: int) -> dict:
     }
 
 
+def prepare_ecoinvent(built: Built, work: Path) -> Built:
+    """Generate the shared solver input before any worker measures peak RSS, using the benchmark's cache."""
+    if built.failed or built.python is None:
+        return built
+    proc = _run(
+        [str(built.python), "-c", "from bwbench.synth import packages; packages('ecoinvent')"],
+        work,
+        env=os.environ | {"PYTHONPATH": str(work / STAGE)},
+    )
+    return replace(built, failed=f"preparing synthetic ecoinvent: {_tail(proc)}") if proc.returncode else built
+
+
 def compare(ids: list[str], out: Path, rounds: int, repeats: int, tier: str, machine: str | None, work: Path) -> dict:
     """Build the arms of the comparisons IDS, measure them and write the result file to OUT.
 
@@ -411,7 +457,7 @@ def compare(ids: list[str], out: Path, rounds: int, repeats: int, tier: str, mac
     wants_release = {"all", "bw2calc-release", "bw2data-release"} & set(ids) and system in {"Darwin", "Windows"}
     latest = {p: latest_release(p, work, cutoff) for p in ("bw2calc", "bw2data")} if wants_release else {}
     available = comparisons(system, latest)
-    chosen = list(available.values()) if "all" in ids else [available[i] for i in ids]
+    chosen = select_comparisons(ids, available)
     built: dict[Env, Built] = {}
     for c in chosen:
         for a in (c.baseline, *c.candidates):
@@ -441,8 +487,15 @@ def compare(ids: list[str], out: Path, rounds: int, repeats: int, tier: str, mac
         "comparisons": [],
     }
     out.parent.mkdir(parents=True, exist_ok=True)
+    prepared: dict[Env, Built] = {}
     for c in chosen:
-        doc["comparisons"].append(measure(c, built, rounds, repeats, seed, work))
+        envs = built
+        if c.id in ECOINVENT_SOLVER_CASES:
+            env = c.baseline.env  # every solver arm uses this environment
+            if env not in prepared:
+                prepared[env] = prepare_ecoinvent(built[env], work)
+            envs = prepared
+        doc["comparisons"].append(measure(c, envs, rounds, repeats, seed, work))
         tmp = out.with_name(f"{out.name}.tmp")
         tmp.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
         tmp.replace(out)  # atomic: a reader never sees half a file
@@ -496,7 +549,7 @@ def parser() -> argparse.ArgumentParser:
         epilog=__doc__.rstrip().split("\n\n")[-1],
     )
     sub = p.add_subparsers(dest="command", required=True)
-    ids = ["all", "solvers", "install-path", "python", "bw2calc-release", "bw2data-release"]
+    ids = ["all", "solvers", "solvers-ecoinvent", "install-path", "python", "bw2calc-release", "bw2data-release"]
     c = sub.add_parser(
         "compare",
         help="measure ratios on this machine",
@@ -509,7 +562,8 @@ def parser() -> argparse.ArgumentParser:
         nargs="*",
         choices=ids,
         metavar="COMPARISON",
-        help=f"one or more of {', '.join(ids)} (default: solvers)",
+        help=f"one or more of {', '.join(ids)} (default: solvers). "
+        "Name solvers-ecoinvent explicitly for the first-score and second-demand cases, even with all.",
     )
     c.add_argument("-o", "--output", type=Path, required=True, help="the result file to write")
     c.add_argument("--rounds", type=int, default=20, help="interleaved rounds (default: 20)")

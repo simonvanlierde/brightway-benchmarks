@@ -1,8 +1,10 @@
 import copy
+import importlib
 import json
 import math
 import platform
 import random
+import subprocess
 import sys
 import tomllib
 from collections.abc import Callable
@@ -168,6 +170,9 @@ def ratio_of(doc: dict, name: str = "umfpack") -> dict:
         (lambda d: d.update(extra=1), "Additional properties"),
         (lambda d: d.update(created="yesterday"), "is not a 'date-time'"),
         (lambda d: ratio_of(d).update(ratio=ratio_of(d)["ratio"] * 1.01), "but the seconds give"),
+        (lambda d: ratio_of(d)["seconds"].update(candidate=27), "seconds/candidate: 27, but the round median"),
+        (lambda d: ratio_of(d)["seconds"].update(baseline=0), "seconds/baseline: 0, but the round median"),
+        (lambda d: d["comparisons"][0]["arms"]["umfpack"].update(solver="superlu"), "does not match the arm"),
         (lambda d: ratio_of(d).update(ci95=[0.1, 0.2]), "outside its interval"),
         (lambda d: ratio_of(d).update(ci95=ratio_of(d)["ci95"][::-1]), "low above high"),
         (lambda d: ratio_of(d).update(ci95=[ratio_of(d)["ci95"][0] * 0.99, ratio_of(d)["ci95"][1]]), "the seed gives"),
@@ -230,6 +235,107 @@ def test_compare_defaults_to_the_solvers():
     args = compare.parse(["compare", "-o", "x.json"])
     assert args.ids == ["solvers"]
     assert compare.parse(["compare", "all", "-o", "x.json"]).ids == ["all"]
+
+
+def test_large_solver_run_is_opt_in_and_each_case_has_its_own_ratios(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    standard = compare.comparisons("Linux", {})
+    assert {c.id for c in compare.select_comparisons(["all"], standard)} == set(standard)
+    cli = compare.parse(["compare", "solvers-ecoinvent", "-o", "ratios.json"])
+    chosen = compare.select_comparisons(["all", *cli.ids, "solvers"], standard)
+    assert len(chosen) == len(standard) + 2
+    monkeypatch.setattr(
+        compare, "build", lambda *_: compare.Built(python=Path("python"), fingerprint=ARM_FP | {"os": "Linux"})
+    )
+    prepares = []
+    monkeypatch.setattr(compare, "prepare_ecoinvent", lambda built, _work: prepares.append(built) or built)
+    by_arm: dict[str, int] = {}
+
+    def timed(arm: compare.Arm, *_: object) -> dict:
+        by_arm[arm.name] = by_arm.get(arm.name, 0) + 1
+        if arm.name == "umfpack" and by_arm[arm.name] == 2:
+            return {"missing": "the second round failed"}
+        return {
+            "seconds": [1],
+            "solver": arm.solver,
+            "versions": {},
+            "missing": None,
+            "peak_rss_bytes": 1000 // by_arm[arm.name],
+        }
+
+    monkeypatch.setattr(compare, "time_arm", timed)
+    monkeypatch.setattr(platform, "system", lambda: "Linux")
+    out = tmp_path / "ratios.json"
+    doc = compare.compare(cli.ids, out, 2, 1, "contributed", "test", tmp_path)
+    first, second = doc["comparisons"]
+    assert len(prepares) == 1
+    assert [(c["id"], c["case"], c["params"]) for c in (first, second)] == [
+        ("solvers-ecoinvent-first-score", compare.FIRST_SCORE[0], {"size": "ecoinvent", "cls": "LCA"}),
+        ("solvers-ecoinvent-new-demand", "bench_lca.NewDemand.time_redo_lci", {"size": "ecoinvent", "cls": "LCA"}),
+    ]
+    assert first["arms"]["superlu"]["peak_rss_bytes"] == 1000
+    assert second["arms"]["superlu"]["peak_rss_bytes"] == 333
+    assert "peak_rss_bytes" not in first["arms"]["umfpack"]
+    assert "peak_rss_bytes" not in first["arms"]["accelerate"]
+    assert problems(json.loads(out.read_text())) == []
+    assert any("expected" in p for p in broken(doc, lambda d: d["comparisons"][0]["params"].update(size="smoke")))
+    assert any(
+        "missing peak RSS" in p
+        for p in broken(doc, lambda d: d["comparisons"][0]["arms"]["superlu"].pop("peak_rss_bytes"))
+    )
+    assert any(
+        "peak RSS is unavailable" in p
+        for p in broken(doc, lambda d: d["comparisons"][0]["arms"]["superlu"]["fingerprint"].update(os="Windows"))
+    )
+    assert any(
+        "does not match the arm" in p
+        for p in broken(doc, lambda d: d["comparisons"][1]["arms"]["superlu"].update(solver="accelerate"))
+    )
+    first["arms"]["umfpack"]["peak_rss_bytes"] = 1
+    assert any("peak RSS on a missing arm" in p for p in problems(doc))
+    first["arms"]["umfpack"]["peak_rss_bytes"] = 0
+    assert any("less than the minimum" in p for p in problems(doc))
+
+
+def test_failed_input_preparation_only_skips_the_large_cases(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    import subprocess  # noqa: PLC0415
+
+    monkeypatch.setattr(platform, "system", lambda: "Linux")
+    monkeypatch.setattr(compare, "build", lambda *_: compare.Built(python=Path("python"), fingerprint=ARM_FP))
+    monkeypatch.setattr(compare, "_run", lambda *_args, **_kw: subprocess.CompletedProcess([], -1, "", "timed out"))
+    timed, _ = fake_time_arm({"superlu": 1, "umfpack": 0.5, "pypardiso": 0.25})
+    monkeypatch.setattr(compare, "time_arm", timed)
+    doc = compare.compare(
+        ["solvers-ecoinvent", "solvers"], tmp_path / "out.json", 2, 1, "contributed", "test", tmp_path
+    )
+    first, second, smoke = doc["comparisons"]
+    assert all(c["arms"]["superlu"]["missing"] == "preparing synthetic ecoinvent: timed out" for c in (first, second))
+    assert smoke["arms"]["superlu"]["missing"] is None
+    assert problems(doc) == []
+
+
+def test_large_worker_frees_one_set_of_factors_before_preparing_the_next(monkeypatch: pytest.MonkeyPatch):
+    import weakref  # noqa: PLC0415
+
+    from bwbench import timecase  # noqa: PLC0415
+    from bwbench.bench import bench  # noqa: PLC0415
+
+    class Factors:
+        pass
+
+    previous = None
+
+    @bench(rtol=0)
+    def second_demand(size: str):
+        nonlocal previous
+        assert previous is None or previous() is None
+        factors = Factors()
+        previous = weakref.ref(factors)
+        return lambda: bool(factors), True
+
+    monkeypatch.setattr(timecase, "find", lambda _: second_demand)
+    monkeypatch.setattr(sys, "platform", "darwin")
+    monkeypatch.setattr("bwbench.peak_rss_bytes", lambda: 98765)
+    assert timecase.run(second_demand.name, {"size": "ecoinvent"}, 2)["peak_rss_bytes"] == 98765
 
 
 def test_release_comparisons_only_on_macos_and_windows():
@@ -371,6 +477,70 @@ def test_the_accelerate_arm_runs_on_macos_and_is_missing_elsewhere():
         assert (arm.name, arm.missing) == ("accelerate", "Apple Accelerate is macOS only")
 
 
+@pytest.mark.parametrize(
+    ("system", "arch", "skip"),
+    [("Darwin", "arm64", True), ("Darwin", "x86_64", False), ("Linux", "aarch64", False), ("Windows", "AMD64", False)],
+)
+def test_apple_silicon_skips_the_pypardiso_install_and_timing(
+    system: str, arch: str, monkeypatch: pytest.MonkeyPatch, *, skip: bool
+):
+    monkeypatch.setattr(platform, "machine", lambda: arch)
+    solvers = compare.comparisons(system, {})["solvers"]
+    pardiso = next(arm for arm in solvers.candidates if arm.name == "pypardiso")
+    assert all(arm.env == solvers.baseline.env for arm in solvers.candidates)
+    assert solvers.baseline.env.optional == (("scikit-umfpack",) if skip else ("scikit-umfpack", "pypardiso"))
+    if skip:
+        assert pardiso.missing is not None
+        assert "MKL" in pardiso.missing
+    else:
+        assert pardiso.missing is None
+
+
+@pytest.mark.parametrize(
+    ("system", "error", "hint"),
+    [
+        ("Darwin", "Program 'swig' not found or not executable", True),
+        ("Darwin", "No matching distribution found", False),
+        ("Linux", "Program 'swig' not found or not executable", False),
+    ],
+)
+def test_umfpack_build_on_macos_explains_missing_swig(
+    system: str,
+    error: str,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    *,
+    hint: bool,
+):
+    def run(args: list[str], *_: object, **__: object) -> subprocess.CompletedProcess[str]:
+        if args[-1] == "scikit-umfpack":
+            return subprocess.CompletedProcess(args, 1, "", f"{error}\n" + "uv build log\n" * 6)
+        if "-I" in args:
+            return subprocess.CompletedProcess(args, 0, json.dumps(ARM_FP), "")
+        if "-m" in args:
+            result = {"seconds": [1.0], "solver": "superlu", "versions": {}, "missing": None}
+            return subprocess.CompletedProcess(args, 0, json.dumps(result), "")
+        return subprocess.CompletedProcess(args, 0, "bw2calc==3.1.0", "")
+
+    monkeypatch.setattr(compare, "_run", run)
+    monkeypatch.setattr(platform, "system", lambda: system)
+    solvers = compare.comparisons(system, {})["solvers"]
+    arm = next(arm for arm in solvers.candidates if arm.name == "umfpack")
+    built = compare.build(arm.env, tmp_path / "env", CUTOFF)
+    assert built.failed is None
+    timed = compare.time_arm(arm, built, solvers.case, solvers.params, 1, tmp_path)
+    reason = timed["missing"]
+    assert "uv build log" in reason
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    shown = importlib.import_module("export_ratios").reason(
+        {"arms": {"umfpack": timed}}, {"missing": "candidate missing", "candidate": "umfpack"}
+    )
+    command = "brew install suite-sparse swig"
+    assert (command in shown) == hint
+    assert capsys.readouterr().err.count(command) == int(hint)
+
+
 def test_an_arm_missing_on_this_system_is_recorded_not_timed(monkeypatch: pytest.MonkeyPatch):
     doc, calls = result(monkeypatch)
     assert "accelerate" not in calls
@@ -453,7 +623,9 @@ def test_both_install_paths_resolve_with_the_same_cutoff(fake_uv: Path):
 
 def test_each_comparison_is_saved_as_it_finishes(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     """A job killed in a later comparison keeps the ones before it, in a valid file."""
-    time_arm, _ = fake_time_arm({"superlu": 1.0, "umfpack": 0.5, "pypardiso": 0.25, "pypi": 1.0, "conda-forge": 1.1})
+    monkeypatch.setattr(platform, "system", lambda: "Darwin")
+    monkeypatch.setattr(platform, "machine", lambda: "arm64")
+    time_arm, calls = fake_time_arm({"superlu": 1.0, "umfpack": 0.5, "accelerate": 0.25})
     monkeypatch.setattr(compare, "time_arm", time_arm)
     monkeypatch.setattr(compare, "build", lambda *_: compare.Built(python=Path("python"), fingerprint=ARM_FP))
     real = compare.measure
@@ -469,6 +641,8 @@ def test_each_comparison_is_saved_as_it_finishes(monkeypatch: pytest.MonkeyPatch
         compare.compare(["solvers", "install-path"], out, 3, 1, "contributed", "test machine", tmp_path)
     doc = json.loads(out.read_text())
     assert [c["id"] for c in doc["comparisons"]] == ["solvers"]
+    assert "pypardiso" not in calls
+    assert "MKL" in doc["comparisons"][0]["arms"]["pypardiso"]["missing"]
     assert problems(doc) == []
     assert list(tmp_path.glob("*.tmp")) == []
 

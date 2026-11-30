@@ -13,17 +13,17 @@ subject=$1
 cutoff=$(sed -n 's/^cutoff=//p' scripts/in-box.sh)
 # in-box.sh lets a caller's UV_EXCLUDE_NEWER win, which would resolve at another date than the line says.
 [ "${UV_EXCLUDE_NEWER:-}" = "$cutoff" ] || {
-    echo "stack.sh: UV_EXCLUDE_NEWER is '${UV_EXCLUDE_NEWER:-}', not in-box.sh's cutoff $cutoff: unset UV_EXCLUDE_NEWER" >&2
-    exit 1
+  echo "stack.sh: UV_EXCLUDE_NEWER is '${UV_EXCLUDE_NEWER:-}', not in-box.sh's cutoff $cutoff: unset UV_EXCLUDE_NEWER" >&2
+  exit 1
 }
 mkdir -p .asv/stack
 python3 scripts/asv_conf.py stack-in "$subject" >.asv/stack/"$subject".in
 python3 scripts/asv_conf.py drop "$subject" >.asv/stack/"$subject".drop
 # --universal keeps platform markers, so pip skips x86-only packages (MKL) on ARM.
 {
-    echo "# cutoff $cutoff"
-    uv pip compile --quiet --no-header --no-annotate --python-version 3.13 --universal \
-        .asv/stack/"$subject".in |
-        grep -viE "^($(paste -sd'|' .asv/stack/"$subject".drop))=="
+  echo "# cutoff $cutoff"
+  uv pip compile --quiet --no-header --no-annotate --python-version 3.13 --universal \
+    .asv/stack/"$subject".in |
+    grep -viE "^($(paste -sd'|' .asv/stack/"$subject".drop))=="
 } >.asv/stack/"$subject".txt
 echo "stack.sh: $(grep -vc '^#' .asv/stack/"$subject".txt) packages for $subject" >&2

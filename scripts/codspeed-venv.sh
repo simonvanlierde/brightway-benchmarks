@@ -14,11 +14,11 @@ shift 2
 spec=$subject
 newer=
 for p in "$@"; do
-    case $p in "$subject=="*)
-        spec=$p
-        newer="--exclude-newer-package $subject=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-        ;;
-    esac
+  case $p in "$subject=="*)
+    spec=$p
+    newer="--exclude-newer-package $subject=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    ;;
+  esac
 done
 uv venv -q "$venv" --python 3.13
 py=$venv/bin/python

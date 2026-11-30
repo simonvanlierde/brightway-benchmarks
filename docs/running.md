@@ -119,8 +119,9 @@ The benchmark node runs all three nightly.
 #### Energy per operation
 
 On an Intel CPU, `BWBENCH_ENERGY=1` adds each sample's energy in joules to `rounds.jsonl`. It is
-read from the CPU's RAPL package counter, so your user needs read access to
-`/sys/class/powercap/intel-rapl:0/energy_uj`.
+read from the CPU's RAPL package counter, so the benchmark user needs read access to
+`/sys/class/powercap/intel-rapl:0/energy_uj`. Grant it to that user only, not to every user
+([0008](decisions/0008-energy-stays-local.md) says why).
 
 The counter covers the whole CPU package, all cores and every process, so the run needs a quiet
 machine, and the joules per sample include what the idle CPU draws anyway. To get the energy the

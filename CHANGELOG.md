@@ -18,6 +18,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   their points out. It lists `JacobiGMRESLCA`'s Monte Carlo points on bw2calc 2.4.0 and 2.5.0.
 - With `BWBENCH_ENERGY=1`, ASV records CPU package joules per call as `track_energy_NAME` beside
   time in [local results under `.asv/`](docs/running.md#energy-per-operation).
+- With `BWBENCH_ENERGY=1`, the round log records the CPU package temperature at the end of each
+  sample (`temp_c`), and `scripts/energy_summary.py` prints each case's lowest and highest sample
+  and temperature beside the median.
 - The round log (`BWBENCH_ROUNDLOG`) records voluntary context switches and minor and major page
   faults per timed sample, so a wait that is not preemption shows.
 - bw_processing 2.0 and matrix_utils 1.0 join the release histories. The matrix_utils history

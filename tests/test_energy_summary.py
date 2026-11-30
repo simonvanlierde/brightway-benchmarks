@@ -14,8 +14,8 @@ SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "energy_summary.py"
 def write_log(path: Path) -> None:
     lca = {"case": "bench_lca.SingleScore.time_first_score", "env": "env-a"}
     samples = [
-        lca | {"params": "'smoke', 'umfpack'", "wall": 1.0, "energy_j": 30.0},
-        lca | {"params": "'smoke', 'umfpack'", "wall": 3.0, "energy_j": 50.0},
+        lca | {"params": "'smoke', 'umfpack'", "wall": 1.0, "energy_j": 30.0, "temp_c": 51.0},
+        lca | {"params": "'smoke', 'umfpack'", "wall": 3.0, "energy_j": 50.0, "temp_c": 58.5},
         lca | {"params": "'smoke', 'umfpack'", "wall": 1.0, "energy_j": 40.0},
         lca | {"params": "'smoke', 'superlu'", "wall": 4.0, "energy_j": 100.0},
         lca | {"params": "'smoke', 'superlu'", "wall": 4.0},  # logged without energy: left out
@@ -36,10 +36,15 @@ def test_median_joules_above_idle_and_watts_per_case(tmp_path: Path):
         ("bench_lca.SingleScore.time_first_score('smoke', 'superlu')", "env-a", 1),
         ("bench_lca.SingleScore.time_first_score('smoke', 'umfpack')", "env-a", 3),
     ]
-    _case, _env, _n, joules, above, watts = rows[1]
-    assert joules == 40.0
-    assert above == 20.0  # 20, 20, 30 J above 10 W of idle, each over its own wall time
-    assert watts == pytest.approx(30.0)  # 30, 16.7, 40 W
+    umfpack = rows[1]
+    assert umfpack.joules == 40.0
+    assert umfpack.above == 20.0  # 20, 20, 30 J above 10 W of idle, each over its own wall time
+    assert (umfpack.low, umfpack.high) == (20.0, 30.0)  # the range is of the net values
+    assert umfpack.watts == pytest.approx(30.0)  # 30, 16.7, 40 W
+    assert umfpack.temps == (51.0, 58.5)  # the third sample has no temp_c
+    assert rows[0].temps is None
+    gross = module.rows(tmp_path / "rounds.jsonl")[1]
+    assert (gross.low, gross.high) == (30.0, 50.0)
 
 
 def test_prints_a_markdown_table_without_an_idle_baseline(tmp_path: Path):
@@ -48,4 +53,6 @@ def test_prints_a_markdown_table_without_an_idle_baseline(tmp_path: Path):
         [sys.executable, str(SCRIPT), str(tmp_path / "rounds.jsonl")], capture_output=True, text=True, check=True
     ).stdout.splitlines()
     assert out[0].startswith("| case | environment | samples | median J |")
-    assert out[2] == "| bench_lca.SingleScore.time_first_score('smoke', 'superlu') | env-a | 1 | 100 | - | 25 |"
+    superlu = "| bench_lca.SingleScore.time_first_score('smoke', 'superlu') | env-a | 1 |"
+    assert out[2] == superlu + " 100 | - | 100-100 | 25 | - |"
+    assert out[3].endswith("| 30-50 | 30 | 51-58.5 |")

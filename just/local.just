@@ -186,8 +186,8 @@ solver-lci solver size="smoke" bw2calc="3.1.0":
 dataset *profiles:
     #!/usr/bin/env bash
     set -euo pipefail
-    v=$(sed -n 's/^GENERATOR_VERSION = "\(.*\)"$/\1/p' src/bwbench/synth.py)
-    [ -n "$v" ] || { echo "no GENERATOR_VERSION in src/bwbench/synth.py" >&2; exit 1; }
+    v=$(sed -n 's/^GENERATOR_VERSION = "\(.*\)"$/\1/p' src/bwbench/profiles.py)
+    [ -n "$v" ] || { echo "no GENERATOR_VERSION in src/bwbench/profiles.py" >&2; exit 1; }
     BWBENCH_MEM="${BWBENCH_MEM:-12g}" exec scripts/box.sh sh -c "PYTHONPATH=src uv run -q --no-project --python 3.13 --with numpy==2.5.3 --with scipy==1.18.1 --with bw_processing==1.6 python scripts/dataset.py .asv/dataset-v$v {{ profiles }}"
 
 # RELEASE: a licensed release folder (holding datasets/ and MasterData/), mounted read-only, with

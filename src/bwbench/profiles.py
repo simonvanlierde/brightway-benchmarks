@@ -8,10 +8,24 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
+from typing import NamedTuple
 
 from bwbench.cache import short_hash
 
 PROFILES_DIR = Path(__file__).parent / "profiles"
+# Bump when a builder or the stored reference changes. It is part of the cache key and of
+# the asv `version` of benchmarks on generated data, so their old results are dropped.
+# That replaces asv's hash of the benchmark code: bump it when their timed code changes too.
+# tests/test_synth.py pins a hash of system("smoke")'s arrays to it: update both together.
+GENERATOR_VERSION = "5"
+
+
+class Archive(NamedTuple):
+    """A real database: its project archive on Brightway's file server and the LCIA methods read from it."""
+
+    url: str
+    sha256: str
+    methods: tuple[str, ...]  # resource prefixes in the archive, before ``_matrix_data``
 
 
 @dataclass(frozen=True)
@@ -84,6 +98,43 @@ PROFILES: dict[str, Profile] = {
     "useeio": Profile(products=388, flows=1_871, builder="useeio", methods=3, target="USEEIO-1.1"),
     "bafu": Profile(products=11_747, flows=2_678, builder="bafu", methods=3, target="BAFU-2025-v2"),
 }
+
+
+# The archives of the real profiles, by profile name (bwbench.useeio, bwbench.bafu).
+# shortcut: pinned by hand. Move to sourceledger `format = "file"` once sourceledger 0.4.0 exists.
+ARCHIVE_PINS: dict[str, Archive] = {
+    # Impact categories by the archive's code: 41, 9 and 1,180 factors.
+    "useeio": Archive(
+        "https://files.brightway.dev/USEEIO-1.1.tar.gz",
+        "3b9a21fc435d9218749370731affbe073dc42d1e0af02d3db80df3b2c8b5a335",
+        tuple(f"Impact_Potential_{code}" for code in ("GCC", "ACID", "ETOX")),
+    ),
+    # EN 15804+A2 climate change, acidification and freshwater ecotoxicity: 45, 6 and 1,373 factors.
+    "bafu": Archive(
+        "https://files.brightway.dev/bafu-2025-v2.tar.gz",
+        "54cb370abba22ad1f6a9f6f9ef65f9fbad5a496fdf785cd5ad9517701b47a38e",
+        tuple(
+            f"EN_15804_A2_Method_{category}"
+            for category in ("Climate_change", "Acidification", "Ecotoxicity_freshwater")
+        ),
+    ),
+}
+
+
+def data_versions() -> dict:
+    """The databases and LCIA methods the benchmarks run on, for a result's fingerprint.
+
+    ``generator`` versions every generated system and its methods (``method_name(i)``). Each
+    real database is named by its profile's ``target`` and pinned by its archive's SHA-256,
+    which also pins its methods' factors.
+    """
+    return {
+        "generator": GENERATOR_VERSION,
+        "archives": {
+            name: {"database": PROFILES[name].target, "sha256": a.sha256, "methods": list(a.methods)}
+            for name, a in ARCHIVE_PINS.items()
+        },
+    }
 
 
 def profile(name: str, **overrides: object) -> Profile:

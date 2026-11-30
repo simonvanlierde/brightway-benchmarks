@@ -7,7 +7,8 @@ result without a valid one.
 
 Fields (all present, ``null`` where this platform cannot tell):
 
-- ``version``: 1, the shape of this object.
+- ``version``: 2, the shape of this object. Version 1, which has neither ``image`` nor ``data``,
+  stays valid: results published before them carry it.
 - ``os``, ``kernel``, ``arch``: ``platform.system()``, ``platform.release()``, ``platform.machine()``.
   In a container the kernel is the host's.
 - ``cpu_model``: the CPU's brand string.
@@ -25,6 +26,13 @@ Fields (all present, ``null`` where this platform cannot tell):
 - ``lock``: ``{"name": ..., "sha256": ...}`` of the lock file the environment was built from.
   An asv result must name one (``problems(fp, need_lock=True)``); a file without a lock, such
   as the canary's, may leave it ``null``.
+- ``image``: the ID of the container image this ran in, ``"sha256:<64 hex>"``: the digest of the
+  image's config, which names every layer, so two builds of one tag differ. ``scripts/box.sh``
+  passes it in as ``BWBENCH_IMAGE_ID``; ``null`` outside the box.
+- ``data``: the data pins of the bwbench commit that ran (``bwbench.profiles.data_versions``): the
+  generator version and each real database's archive, checksum and methods. Only asv results
+  carry it (``scripts/fingerprints.py stamp``); canary and ratio fingerprints leave it ``null``.
+  ``scripts/fingerprints.py stamp`` fills it in, as this file cannot import bwbench.
 
 The CPU numbers this process is pinned to are left out on purpose: they would name a private
 slot. Standard library only, and Python 3.10 or newer, so any environment can run this file
@@ -37,11 +45,12 @@ import hashlib
 import json
 import os
 import platform
+import re
 import subprocess
 import sys
 from pathlib import Path
 
-VERSION = 1
+VERSION = 2
 # Each field's type when known; every field may also be None.
 FIELDS: dict[str, type] = {
     "version": int,
@@ -56,7 +65,10 @@ FIELDS: dict[str, type] = {
     "python": str,
     "blas": str,
     "lock": dict,
+    "image": str,
+    "data": dict,
 }
+NEW_IN_2 = {"image", "data"}
 CPU = Path("/sys/devices/system/cpu")
 
 
@@ -174,30 +186,39 @@ def fingerprint(lock: Path | None = None) -> dict:
         "python": f"{platform.python_implementation()} {platform.python_version()}",
         "blas": _blas(),
         "lock": {"name": lock.name, "sha256": hashlib.sha256(lock.read_bytes()).hexdigest()} if lock else None,
+        "image": os.environ.get("BWBENCH_IMAGE_ID") or None,
+        "data": None,
     }
 
 
 def problems(fp: object, *, need_lock: bool = False) -> list[str]:
-    """What makes FP not a fingerprint of this version: missing or unknown fields, wrong types.
+    """What makes FP not a fingerprint of this version or of version 1: missing or unknown fields, wrong types.
 
     With NEED_LOCK, a ``null`` lock is a problem too: an asv result must say what environment ran it.
     """
     if not isinstance(fp, dict):
         return ["no fingerprint"]
-    out = [f"missing field {k}" for k in FIELDS if k not in fp]
-    out += [f"unknown field {k!r}" for k in fp if k not in FIELDS]
+    fields = [k for k in FIELDS if k not in NEW_IN_2] if fp.get("version") == 1 else list(FIELDS)
+    out = [f"missing field {k}" for k in fields if k not in fp]
+    out += [f"unknown field {k!r}" for k in fp if k not in fields]
     for k, kind in FIELDS.items():
         value = fp.get(k)
         # bool is an int in Python, so version: true would pass isinstance(value, int).
         if value is not None and (not isinstance(value, kind) or (kind is int and isinstance(value, bool))):
             out.append(f"{k} is neither {kind.__name__} nor null")
-    if fp.get("version") != VERSION:
-        out.append(f"version is not {VERSION}")
+    if fp.get("version") not in (1, VERSION):
+        out.append(f"version is neither 1 nor {VERSION}")
+    image = fp.get("image")
+    if isinstance(image, str) and not re.fullmatch(r"sha256:[0-9a-f]{64}", image):
+        out.append("image is not sha256:<64 hex>")
     lock = fp.get("lock")
     if isinstance(lock, dict) and (
         set(lock) != {"name", "sha256"} or not all(isinstance(v, str) for v in lock.values())
     ):
         out.append("lock is not {name, sha256}")
+    data = fp.get("data")
+    if isinstance(data, dict) and set(data) != {"generator", "archives"}:
+        out.append("data is not {generator, archives}")
     if need_lock and lock is None:
         out.append("no lock: the environment that ran it is unknown")
     return out

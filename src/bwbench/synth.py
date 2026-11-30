@@ -38,7 +38,7 @@ from scipy import sparse, special
 from bwbench import bafu, useeio
 from bwbench.cache import data_root, short_hash
 from bwbench.matrices import REFERENCE_PRODUCTS, Packages, System, load, write_datapackages
-from bwbench.profiles import PROFILES, Profile, profile
+from bwbench.profiles import GENERATOR_VERSION, PROFILES, Profile, profile
 from bwbench.stats import spectral_radius
 
 if TYPE_CHECKING:
@@ -46,11 +46,6 @@ if TYPE_CHECKING:
 
     from numpy.typing import NDArray
 
-# Bump when a builder or the stored reference changes. It is part of the cache key and of
-# the asv `version` of benchmarks on generated data, so their old results are dropped.
-# That replaces asv's hash of the benchmark code: bump it when their timed code changes too.
-# tests/test_synth.py pins a hash of system("smoke")'s arrays to it: update both together.
-GENERATOR_VERSION = "5"
 INPUTS_SHARE = 0.5  # random builder: upper bound on the sum of input amounts per column
 MAX_COLUMN_SUM = 0.9  # tiered builder: the reference's series needs column sums below 1
 # The builders that read a real system from a pinned archive, by profile builder name.

@@ -24,3 +24,15 @@ def test_every_profile_field_changes_the_digest(field: str):
     p = profile("ecoinvent")
     changed = {"products": 100, "radius": 0.5, "back": 0.3, "units": 1.0, "target": None}[field]
     assert profile("ecoinvent", **{field: changed}).digest() != p.digest()
+
+
+def test_data_versions_pin_each_real_database_and_its_methods():
+    """What a result's fingerprint says the benchmarks ran on: one entry per archive profile."""
+    data = profiles.data_versions()
+    assert data["generator"] == synth.GENERATOR_VERSION
+    real = {n: p for n, p in profiles.PROFILES.items() if p.builder in synth.ARCHIVES}
+    assert set(data["archives"]) == set(real)
+    for name, entry in data["archives"].items():
+        assert entry["database"] == real[name].target
+        assert len(entry["sha256"]) == 64
+        assert len(entry["methods"]) == real[name].methods

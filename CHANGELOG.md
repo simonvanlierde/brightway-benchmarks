@@ -17,6 +17,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   time in [local results under `.asv/`](docs/running.md#energy-per-operation). They stay off the
   published history and the site ([decision 0008](docs/decisions/0008-energy-stays-local.md)), and
   `just results-commit` refuses a result file that holds one.
+- With `BWBENCH_ENERGY=1`, the round log records the CPU package temperature at the end of each
+  sample (`temp_c`), and `scripts/energy_summary.py` prints each case's lowest and highest sample
+  and temperature beside the median.
 - The round log (`BWBENCH_ROUNDLOG`) records voluntary context switches and minor and major page
   faults per timed sample, so a wait that is not preemption shows.
 - bw_processing 2.0 and matrix_utils 1.0 join the release histories. The matrix_utils history

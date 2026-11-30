@@ -1,0 +1,11 @@
+commit 6126e66d1333ae243a3aac6fc18f3653e2efa54d
+generator 5
+02cf9a5cd2d7e05a4b6ac44c0e9611e9fb994371a5cecb81468da73b6ee7c940  bw_processing/pinned-x86-1/16883ace-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+4f3474f731a99ee553b24b2ce9a652334abc976f67381266b3853afffdcf095f  bw_processing/pinned-x86-1/20976a11-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+8c8ff88196b31f8fb9cf4061a91665fe7364628cd4c4f210cfabd0092d38cdc9  bw_processing/pinned-x86-1/75fe8161-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+2b5b81cafacf95e72acb49582a398ac6e21f9cd9b79d990b74762f4e8d4cc271  bw_processing/pinned-x86-1/b3106c5f-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+a1cfd6e71aac939aea71392bb1dda8e609f6f359b2526f11fc78a5de4dc558d4  bw_processing/pinned-x86-1/b55176db-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+84a387d3f04919c8e1d855c6f62b189e320b4d9cf26577a438ecb3e786f29278  bw_processing/pinned-x86-1/ccd49b69-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+15b9d607dee218c632dbac51b9ec1e8109d77eacaafce04a8c4856f00ddd786a  bw_processing/pinned-x86-1/cfeb97a8-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+4eafd5611f019250818f71658121aed744e4e86b5c510387ab6ff7b432ad2be3  bw_processing/pinned-x86-1/d0a742d6-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+5f22447ed02f5f11bcb5d23aa5bf22abee72e4bc89b89da2b3ef9e57deb3acb5  bw_processing/pinned-x86-1/e895747b-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json

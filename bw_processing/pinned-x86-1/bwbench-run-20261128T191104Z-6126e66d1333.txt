@@ -1,0 +1,14 @@
+commit 6126e66d1333ae243a3aac6fc18f3653e2efa54d
+generator 5
+007419f640095359031ef62361aef932c5ce4da8ccbff864e2d3511772ca6b5f  .asv/../results/bw_processing/benchmarks.json
+c302b121a07ac2572423726a858b7306a8a55a49588a17b0f088befe78e4f5b9  .asv/../results/bw_processing/pinned-x86-1/20976a11-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+fb1a4050b354759c6db0bad5ab260c7de470cd18dd9b35b95dd815911a47f9fe  .asv/../results/bw_processing/pinned-x86-1/b3106c5f-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+5cfc62ea56a8801c0f7fd86bb9f87173367d9f9a17d049fbd9d4278a9b41afa2  .asv/../results/bw_processing/pinned-x86-1/machine.json
+37f022fd36ca490aa3e2e8e9a612c04de1c7ed4c5a015a76437d51a979adb24f  .asv/../results/bw_processing/pinned-x86-1/cfeb97a8-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+7053bdfcb58c2cf98cd51d09c3edaf089fe99f444ec37897e11badf863180253  .asv/../results/bw_processing/pinned-x86-1/ccd49b69-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+6a451cf85db2df898764a11ce40c96e0d9ed98c1d8e4ec5194485d69cc5fb1e4  .asv/../results/bw_processing/pinned-x86-1/b55176db-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+0ceb839561d7c75a406756415c6752765ec840c9a9b0ea31302aea7116089408  .asv/../results/bw_processing/pinned-x86-1/16883ace-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+db01705a0a2b64b1762651fa42be270f4e1369f3b785c2d4c67f57fb337a5313  .asv/../results/bw_processing/pinned-x86-1/75fe8161-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+1ef0c024dfc6322b5ad842d6ff32fb6b4c542a29cc6b3554147a513e19f13f7c  .asv/../results/bw_processing/pinned-x86-1/pylock.823e21d508188c23846632c8e6d3fcf9.toml
+928df312b96042d59067cd3a4b2bb0aec1f0340d3849a1f1252deec5f951954e  .asv/../results/bw_processing/pinned-x86-1/d0a742d6-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json
+9a2f9720f8f09baaeb80da2399827e9bab227ba5e36ebc2d022eafb2607b9e68  .asv/../results/bw_processing/pinned-x86-1/e895747b-uv-py3.13-numpy2.5.3-scipy1.18.1-BWBENCH_STACK6d0fbdc8.json

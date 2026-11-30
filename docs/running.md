@@ -142,7 +142,11 @@ python3 scripts/energy_summary.py .asv/noise/bw2calc/rounds.jsonl \
 ```
 
 `scripts/idle_energy.py` samples for five minutes, sums five-second counter deltas across wraps,
-and writes the measured `idle_w` to JSON; the summary subtracts it from each sample. A timed
+and writes the measured `idle_w` to JSON; the summary subtracts it from each sample. It prints
+the median, the lowest and highest sample, and the package temperatures the samples ended at
+(`temp_c` in the log, from the `coretemp` sensor where one can be read), so a run that heated up
+shows. A median means little below about ten samples: repeat the run with
+`--append-samples` until each case has them. A timed
 sample's energy is summed the same way, from readings five seconds apart. When a reading fails or
 comes over 60 seconds after the last, the counter may have wrapped unseen, so that sample logs no
 energy.

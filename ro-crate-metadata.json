@@ -1195,6 +1195,12 @@
           "@id": "canary/pinned-x86-1/20261128T180532Z.json"
         },
         {
+          "@id": "canary/pinned-x86-1/20261129T180531Z.json"
+        },
+        {
+          "@id": "canary/pinned-x86-1/20261130T182111Z.json"
+        },
+        {
           "@id": "matrix_utils/benchmarks.json"
         },
         {
@@ -2007,6 +2013,12 @@
         },
         {
           "@id": "canary/pinned-x86-1/20261128T180532Z.json"
+        },
+        {
+          "@id": "canary/pinned-x86-1/20261129T180531Z.json"
+        },
+        {
+          "@id": "canary/pinned-x86-1/20261130T182111Z.json"
         },
         {
           "@id": "matrix_utils/pinned-x86-1/versions-0e4121f85ed4d6bafea72abeb49c3f40.txt"
@@ -5535,6 +5547,16 @@
     },
     {
       "@id": "canary/pinned-x86-1/20261128T180532Z.json",
+      "@type": "File",
+      "description": "one night of the machine's canary (scripts/canary.py)"
+    },
+    {
+      "@id": "canary/pinned-x86-1/20261129T180531Z.json",
+      "@type": "File",
+      "description": "one night of the machine's canary (scripts/canary.py)"
+    },
+    {
+      "@id": "canary/pinned-x86-1/20261130T182111Z.json",
       "@type": "File",
       "description": "one night of the machine's canary (scripts/canary.py)"
     },

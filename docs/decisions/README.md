@@ -23,3 +23,4 @@ the old one's status to `superseded by 0007`, naming the new record's number.
 - [0005. Findings in the masthead](0005-findings-in-the-masthead.md): accepted; amended by 0006
 - [0006. Setup installs; Benchmarks and Findings carry the evidence](0006-setup-installs.md): accepted; amended by 0007
 - [0007. Comparisons across machines, under Benchmarks](0007-comparisons-across-machines.md): accepted
+- [0008. Energy results stay local](0008-energy-stays-local.md): accepted

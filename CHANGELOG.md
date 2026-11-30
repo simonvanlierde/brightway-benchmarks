@@ -14,7 +14,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `benchmarks/invalid.toml` lists results that measured a wrong calculation, and the viewer leaves
   their points out. It lists `JacobiGMRESLCA`'s Monte Carlo points on bw2calc 2.4.0 and 2.5.0.
 - With `BWBENCH_ENERGY=1`, ASV records CPU package joules per call as `track_energy_NAME` beside
-  time in [local results under `.asv/`](docs/running.md#energy-per-operation).
+  time in [local results under `.asv/`](docs/running.md#energy-per-operation). They stay off the
+  published history and the site ([decision 0008](docs/decisions/0008-energy-stays-local.md)), and
+  `just results-commit` refuses a result file that holds one.
 - With `BWBENCH_ENERGY=1`, the round log records the CPU package temperature at the end of each
   sample (`temp_c`), and `scripts/energy_summary.py` prints each case's lowest and highest sample
   and temperature beside the median.

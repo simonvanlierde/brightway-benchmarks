@@ -79,6 +79,7 @@ ignore = [
 # Tests assert, use literal expectations, and need no docstrings, return
 # annotations, or package __init__.py.
 [tool.ruff.lint.per-file-ignores]
+<<<<<<< before updating
 "**/tests/**" = ["S101", "S311", "S603", "D1", "INP001", "PLR2004", "ANN201", "ANN202", "ARG001"]
 # The seam passes runners' objects and benchmark results through untyped (ANN401), and
 # asv calls every method with the parameters (ARG001).
@@ -89,6 +90,10 @@ ignore = [
 "scripts/**" = ["INP001", "T201"]
 # The command line and its worker report on stdout and stderr.
 "src/bwbench/{compare,timecase}.py" = ["T201"]
+=======
+"**/tests/**" = ["S101", "D1", "INP001", "PLR2004", "ANN201"]
+"scripts/**" = ["INP001", "T201"] # command-line scripts print and are no package
+>>>>>>> after updating
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

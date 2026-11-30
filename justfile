@@ -136,7 +136,7 @@ repo-settings:
     echo "Turned on Dependabot alerts."
     echo "Zenodo: https://zenodo.org/account/settings/github/"
     if [ -f .github/first-release.md ]; then echo "First-release checklist: gh issue create --title 'First release' --body-file .github/first-release.md"; fi
-# Set the GitHub About box from your answers: description and a topic per stack. Adds topics, never removes yours. Safe to rerun.
+# Set the GitHub About description and topics from your answers. Keeps existing topics.
 repo-about:
     gh repo edit --description 'Continuous benchmarks for the Brightway LCA stack on seeded synthetic matrices' --add-topic python
 

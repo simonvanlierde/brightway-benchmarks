@@ -12,6 +12,8 @@ from pathlib import Path
 
 import pytest
 
+from bwbench.profiles import data_versions
+
 REPO = Path(__file__).resolve().parents[1]
 CONF = {
     "results_dir": "../results",
@@ -32,7 +34,7 @@ def repo(tmp_path: Path) -> Path:
     for script in ("asv.sh", "asv_conf.py", "fingerprints.py"):
         shutil.copy(REPO / "scripts" / script, tmp_path / "scripts")
     (tmp_path / "src" / "bwbench").mkdir(parents=True)
-    for module in ("__init__.py", "fingerprint.py"):
+    for module in ("__init__.py", "cache.py", "fingerprint.py", "profiles.py"):
         shutil.copy(REPO / "src" / "bwbench" / module, tmp_path / "src" / "bwbench")
     (tmp_path / "asv").mkdir()
     (tmp_path / ".asv").mkdir()
@@ -158,13 +160,13 @@ def add_env(repo: Path, name: str, *, conda: bool = False, stack: str | None = N
     (env / "bin" / "python").chmod(0o755)
 
 
-def run_with_env(repo: Path, *, conda: bool) -> subprocess.CompletedProcess:
+def run_with_env(repo: Path, *, conda: bool, **env: str) -> subprocess.CompletedProcess:
     """`asv.sh plain run` with one built environment, abc."""
     add_env(repo, "abc", conda=conda)
     return subprocess.run(
         ["/bin/sh", "scripts/asv.sh", "plain", "run"],
         cwd=repo,
-        env={"PATH": f"{repo / 'stub'}:/usr/bin:/bin", "HOME": str(repo), "BWBENCH_MACHINE": "m"},
+        env={"PATH": f"{repo / 'stub'}:/usr/bin:/bin", "HOME": str(repo), "BWBENCH_MACHINE": "m", **env},
         capture_output=True,
         text=True,
         check=False,
@@ -256,7 +258,8 @@ def test_each_result_gets_its_environments_fingerprint_and_samples(repo: Path):
         f"echo '{json.dumps(result)}' >results/m/0123abcd-{name}.json ;; esac\n"
     )
     (repo / "stub" / "uvx").chmod(0o755)
-    out = run_with_env(repo, conda=True)
+    image = "sha256:" + "ab" * 32  # box.sh passes the image's ID in
+    out = run_with_env(repo, conda=True, BWBENCH_IMAGE_ID=image)
     assert out.returncode == 0, out.stderr
     assert "run --config" in (log := (repo / "stub" / "uvx.log").read_text())
     assert "--record-samples" in log
@@ -268,6 +271,8 @@ def test_each_result_gets_its_environments_fingerprint_and_samples(repo: Path):
         fp["lock"]["sha256"] == hashlib.sha256((repo / "results" / "m" / "versions-abc.txt").read_bytes()).hexdigest()
     )
     assert fp["python"].startswith("CPython")
+    assert fp["image"] == image
+    assert fp["data"] == data_versions()
     # The run record lists the stamped file, not the one asv wrote.
     (record,) = (repo / "results" / "m").glob("bwbench-run-*.txt")
     digest = hashlib.sha256((repo / "results" / "m" / f"0123abcd-{name}.json").read_bytes()).hexdigest()

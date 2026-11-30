@@ -165,7 +165,7 @@ def ratio_of(doc: dict, name: str = "umfpack") -> dict:
     [
         (lambda d: d.pop("fingerprint"), "'fingerprint' is a required property"),
         (lambda d: d["fingerprint"].pop("cpu_model"), "fingerprint: missing field cpu_model"),
-        (lambda d: d["comparisons"][0]["arms"]["superlu"]["fingerprint"].update(version=2), "fingerprint: version"),
+        (lambda d: d["comparisons"][0]["arms"]["superlu"]["fingerprint"].update(version=3), "fingerprint: version"),
         (lambda d: d.update(tier="verified"), "'verified' is not one of"),
         (lambda d: d.update(extra=1), "Additional properties"),
         (lambda d: d.update(created="yesterday"), "is not a 'date-time'"),

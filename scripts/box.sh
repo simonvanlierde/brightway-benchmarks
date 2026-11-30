@@ -33,6 +33,10 @@ if [ "${1:-}" = --image ]; then
     echo "$image"
     exit 0
 fi
+# The tag names the Dockerfile, not what a build made of it. The ID (sha256 of the image config,
+# which lists every layer) does: the fingerprint of each result records it (src/bwbench/fingerprint.py).
+BWBENCH_IMAGE_ID=$(docker image inspect --format '{{.Id}}' "$image")
+export BWBENCH_IMAGE_ID
 # CodSpeed's runner turns address randomization (ASLR) off with `setarch -R`, which Docker's
 # default seccomp profile refuses. The codspeed box runs under docker/seccomp-noaslr.json
 # (`just seccomp-profile`): the default profile plus one rule that allows

@@ -158,9 +158,14 @@ match within `DIRECT_RTOL` (1e-9), or `BAFU_RTOL` (1e-6) for BAFU 2025; an error
 - Each run records what was installed (`pylock.toml`) and an RO-Crate naming the code and
   settings.
 - Each result file carries an environment fingerprint under `"fingerprint"`: CPU model, core
-  type, kernel, SMT, cpufreq governor, power profile, Python, BLAS and the lock file's checksum
-  ([`src/bwbench/fingerprint.py`](../src/bwbench/fingerprint.py)). A field the platform can't
-  tell is `null`; an asv result must name its lock. It describes the run that last wrote the
+  type, kernel, SMT, cpufreq governor, power profile, Python, BLAS, the lock file's checksum,
+  the container image's ID (`sha256:…`, which changes with any rebuild, not only the tag `box.sh`
+  names the image by) and the data the cases run on: the synthetic generator's version, and
+  for USEEIO and BAFU the database release, its archive's SHA-256 and the LCIA methods read
+  from it ([`src/bwbench/fingerprint.py`](../src/bwbench/fingerprint.py); the archives are
+  pinned in [`src/bwbench/profiles.py`](../src/bwbench/profiles.py)). A field the platform can't
+  tell is `null`; an asv result must name its lock. Results from before the image and data
+  fields carry fingerprint version 1, without them. It describes the run that last wrote the
   file; a cell kept from an earlier run has its own `started_at`, and when that run's
   fingerprint differs, the file lists it under `"kept_fingerprints"` (`null` for a run from
   before fingerprints). The list may name more runs than the cells came from: a rerun that

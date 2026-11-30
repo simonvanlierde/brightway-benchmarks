@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING
 
 from bwbench import useeio
 from bwbench.cache import data_root
+from bwbench.profiles import ARCHIVE_PINS
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -23,13 +24,7 @@ if TYPE_CHECKING:
     from bwbench.matrices import System
     from bwbench.profiles import Profile
 
-# shortcut: pinned by hand, like useeio.URL. Move to sourceledger with it.
-URL = "https://files.brightway.dev/bafu-2025-v2.tar.gz"
-SHA256 = "54cb370abba22ad1f6a9f6f9ef65f9fbad5a496fdf785cd5ad9517701b47a38e"
-# EN 15804+A2 climate change, acidification and freshwater ecotoxicity: 45, 6 and 1,373 factors.
-METHODS = tuple(
-    f"EN_15804_A2_Method_{category}" for category in ("Climate_change", "Acidification", "Ecotoxicity_freshwater")
-)
+URL, SHA256, METHODS = ARCHIVE_PINS["bafu"]
 
 
 def archive() -> Path:

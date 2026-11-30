@@ -25,16 +25,14 @@ import numpy as np
 
 from bwbench.cache import data_root
 from bwbench.matrices import System
+from bwbench.profiles import ARCHIVE_PINS
 
 if TYPE_CHECKING:
     from numpy.typing import NDArray
 
     from bwbench.profiles import Profile
 
-# shortcut: pinned by hand. Move to sourceledger `format = "file"` once sourceledger 0.4.0 exists.
-URL = "https://files.brightway.dev/USEEIO-1.1.tar.gz"
-SHA256 = "3b9a21fc435d9218749370731affbe073dc42d1e0af02d3db80df3b2c8b5a335"
-METHODS = ("GCC", "ACID", "ETOX")  # impact categories, by the archive's code: 41, 9 and 1,180 factors
+URL, SHA256, METHODS = ARCHIVE_PINS["useeio"]
 
 
 def sha256_of(path: Path) -> str:
@@ -181,8 +179,7 @@ def read(archive: Path, methods: tuple[str, ...]) -> tuple[tuple, tuple, list[tu
 
 def system(p: Profile, seed: int) -> System:
     """The USEEIO 1.1 system of profile ``p``, fetched into the cache on first use."""
-    methods = tuple(f"Impact_Potential_{code}" for code in METHODS)
-    return archive_system("useeio", p, seed, fetch(data_root() / "useeio-1.1.tar.gz"), methods)
+    return archive_system("useeio", p, seed, fetch(data_root() / "useeio-1.1.tar.gz"), METHODS)
 
 
 def archive_system(name: str, p: Profile, seed: int, archive: Path, methods: tuple[str, ...]) -> System:

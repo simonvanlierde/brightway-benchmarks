@@ -8,7 +8,8 @@ fingerprints each result file in DIR holds now, by path: its ``kept_fingerprints
 ``fingerprints.py stamp ENV_ROOT SNAPSHOT FILE...`` (asv.sh, in the box, after ``asv run``): for
 each asv result FILE, find the environment under ENV_ROOT (``.asv/env/SUBJECT``) that ran it, run
 ``src/bwbench/fingerprint.py`` with that environment's Python and the lock file asv.sh wrote
-for it beside FILE, and store the object under the file's ``"fingerprint"`` key. Files that
+for it beside FILE, add the databases and methods (``bwbench.profiles.data_versions``) under its
+``data``, and store the object under the file's ``"fingerprint"`` key. Files that
 are not results (machine.json, benchmarks.json) are skipped. asv rewrites a file without the
 keys it does not know, yet keeps the cells an earlier run timed (``--skip-existing-successful``),
 so the fingerprints SNAPSHOT (an empty file for none) lists for FILE go into its
@@ -37,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from bwbench.fingerprint import problems  # noqa: E402
+from bwbench.profiles import data_versions  # noqa: E402
 
 PROBE = ROOT / "src" / "bwbench" / "fingerprint.py"
 NOT_RESULTS = {"machine.json", "benchmarks.json", "ro-crate-metadata.json"}
@@ -91,7 +93,8 @@ def stamp(root: Path, before: dict[str, list], files: list[Path]) -> int:
                 status = 1
                 continue
             args = [str(env / "bin" / "python"), "-I", str(PROBE), str(lock)]
-            done[env] = json.loads(subprocess.run(args, capture_output=True, text=True, check=True).stdout)  # noqa: S603
+            probed = json.loads(subprocess.run(args, capture_output=True, text=True, check=True).stdout)  # noqa: S603
+            done[env] = probed | {"data": data_versions()}
         earlier = [fp for fp in before.get(str(path), []) if fp != done[env]]
         kept = [fp for i, fp in enumerate(earlier) if fp not in earlier[:i]]
         path.write_text(json.dumps(data | {"fingerprint": done[env]} | ({"kept_fingerprints": kept} if kept else {})))

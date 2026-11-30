@@ -10,7 +10,7 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from bwbench import fingerprint as fpmod
-from bwbench.fingerprint import FIELDS, fingerprint, problems
+from bwbench.fingerprint import FIELDS, NEW_IN_2, VERSION, fingerprint, problems
 
 SCRIPT = Path(fpmod.__file__)
 
@@ -38,7 +38,10 @@ def test_any_python_can_run_the_file_on_its_own(tmp_path: Path):
     assert bad.returncode == 2
 
 
-GOOD = dict.fromkeys(FIELDS) | {"version": 1}
+GOOD = dict.fromkeys(FIELDS) | {"version": VERSION}
+# What results published before the image and data fields carry.
+V1 = {k: v for k, v in GOOD.items() if k not in NEW_IN_2} | {"version": 1}
+IMAGE = "sha256:" + "0" * 64
 
 
 @pytest.mark.parametrize(
@@ -50,7 +53,10 @@ GOOD = dict.fromkeys(FIELDS) | {"version": 1}
         (GOOD | {"slot": "e0"}, "unknown field 'slot'"),
         (GOOD | {"smt": "on"}, "smt is neither bool nor null"),
         (GOOD | {"version": True}, "version is neither int nor null"),
-        (GOOD | {"version": 2}, "version is not 1"),
+        (GOOD | {"version": 3}, "version is neither 1 nor 2"),
+        (V1 | {"image": IMAGE}, "unknown field 'image'"),
+        (GOOD | {"image": "bwbench-box:123"}, "image is not sha256:<64 hex>"),
+        (GOOD | {"data": "5"}, "data is neither dict nor null"),
         (GOOD | {"lock": {"name": "uv.lock"}}, "lock is not {name, sha256}"),
     ],
 )
@@ -60,6 +66,19 @@ def test_problems_name_what_is_wrong(fp: object, problem: str):
 
 def test_unknown_values_are_null_not_missing():
     assert problems(GOOD) == []
+
+
+def test_a_version_1_fingerprint_stays_valid():
+    assert problems(V1) == []
+    assert problems(V1 | {"lock": {"name": "pylock.toml", "sha256": "0" * 64}}, need_lock=True) == []
+
+
+def test_the_image_id_comes_from_box_sh(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("BWBENCH_IMAGE_ID", IMAGE)
+    assert fingerprint()["image"] == IMAGE
+    assert problems(fingerprint()) == []
+    monkeypatch.delenv("BWBENCH_IMAGE_ID")
+    assert fingerprint()["image"] is None
 
 
 def test_an_asv_result_needs_a_lock():

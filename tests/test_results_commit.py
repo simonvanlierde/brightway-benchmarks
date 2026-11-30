@@ -10,14 +10,14 @@ from pathlib import Path
 
 import pytest
 
-from bwbench.fingerprint import FIELDS
+from bwbench.fingerprint import FIELDS, VERSION
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "results-commit.sh"
 GIT = shutil.which("git") or "git"
 HOST = "benchhost7"  # what the hostname shim reports; long enough to count as a name
 # A valid fingerprint of a made-up machine, which every result the tests commit carries.
 FP = dict.fromkeys(FIELDS) | {
-    "version": 1,
+    "version": VERSION,
     "os": "Linux",
     "cpu_model": "Example CPU",
     "lock": {"name": "pylock.abc.toml", "sha256": "0" * 64},
@@ -319,6 +319,13 @@ def test_results_committed_before_the_fingerprint_stay(repo: Path, env: dict[str
     run = commit_results(repo, env)
     assert run.returncode == 0, run.stderr
     assert files_on_branch(repo, env) == ["bw2calc/m/new.json", "bw2calc/m/old.json"]
+
+
+def test_a_result_stamped_before_the_image_and_data_fields_still_commits(repo: Path, env: dict[str, str]):
+    v1 = {k: v for k, v in FP.items() if k not in {"image", "data"}} | {"version": 1}
+    write(repo, "bw2calc/m/abc-env.json", asv_result({"smoke": 1.0}, fingerprint=v1))
+    run = commit_results(repo, env)
+    assert run.returncode == 0, run.stderr
 
 
 def test_an_old_local_file_the_branch_already_covers_does_not_block(repo: Path, env: dict[str, str]):

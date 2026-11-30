@@ -9,6 +9,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Each result's fingerprint (version 2) records the box image's ID (`sha256:…`) and the data
+  the cases ran on: the generator version, and the USEEIO and BAFU releases with their archive
+  checksums and LCIA methods. Results with a version 1 fingerprint stay valid.
 - `just results-commit --replay` puts a local `results` branch that diverged from
   `origin/results` on top of it, keeping both sides' cells.
 - `benchmarks/invalid.toml` lists results that measured a wrong calculation, and the viewer leaves

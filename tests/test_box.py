@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
+IMAGE_ID = "sha256:" + "ab" * 32
 
 
 @pytest.fixture
@@ -17,9 +18,12 @@ def box(tmp_path: Path) -> tuple[Path, Path]:
     stub = tmp_path / "stub"
     stub.mkdir()
     log = tmp_path / "docker.log"
-    # `docker image inspect` fails when STUB_NO_IMAGE is set, as if the image were missing.
+    # `docker image inspect` fails when STUB_NO_IMAGE is set, as if the image were missing;
+    # asked for the image's ID (once built), it prints IMAGE_ID.
     (stub / "docker").write_text(
-        f'#!/bin/sh\nprintf "%s\\n" "$@" >> {log}\necho --- >> {log}\n[ "$1 ${{STUB_NO_IMAGE:-}}" != "image 1" ]\n'
+        f'#!/bin/sh\nprintf "%s\\n" "$@" >> {log}\necho --- >> {log}\n'
+        f'[ "$1 $3" != "image --format" ] || {{ echo {IMAGE_ID}; exit 0; }}\n'
+        '[ "$1 ${STUB_NO_IMAGE:-}" != "image 1" ]\n'
     )
     (stub / "docker").chmod(0o755)
     return tmp_path, log
@@ -47,6 +51,15 @@ def test_box_passes_bwbench_variables(box: tuple[Path, Path]):
     repo, log = box
     assert run_box(repo, BWBENCH_SIZES="smoke").returncode == 0
     assert "BWBENCH_SIZES=smoke" in log.read_text().split("\n")
+
+
+def test_box_passes_the_image_id(box: tuple[Path, Path]):
+    """The fingerprint records the ID of the image the box ran, not only its tag."""
+    repo, log = box
+    assert run_box(repo, BWBENCH_IMAGE_ID="stale").returncode == 0
+    args = log.read_text().split("\n")
+    assert f"BWBENCH_IMAGE_ID={IMAGE_ID}" in args
+    assert "BWBENCH_IMAGE_ID=stale" not in args
 
 
 def test_box_mounts_the_repo_read_only_and_drops_privileges(box: tuple[Path, Path]):

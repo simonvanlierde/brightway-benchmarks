@@ -144,7 +144,27 @@ def test_refuses_a_branch_that_diverged_from_origin(repo: Path, env: dict[str, s
     git(clone, env, "fetch", "-q", "origin")
     run = commit_results(clone, env)
     assert run.returncode == 1
-    assert "rebuild the local results branch from origin/results, then rerun" in run.stderr
+    assert "rerun with --replay" in run.stderr
+
+
+def test_replay_puts_the_local_branch_on_origin(repo: Path, env: dict[str, str], tmp_path: Path):
+    write(repo, "bw2calc/pinned-e0/a.json")
+    assert commit_results(repo, env).returncode == 0
+    clone = tmp_path / "b"
+    git(tmp_path, env, "clone", "-q", str(repo), str(clone))
+    write(clone, "bw2calc/pinned-p0/b.json")
+    assert commit_results(clone, env).returncode == 0
+    write(repo, "bw2calc/pinned-e0/d.json")
+    assert commit_results(repo, env).returncode == 0
+    git(clone, env, "fetch", "-q", "origin")
+    (clone / "results" / "bw2calc" / "pinned-p0" / "b.json").unlink()  # a later night's results/ may lack it
+    write(clone, "bw2calc/pinned-p0/c.json")
+    run = subprocess.run([str(SCRIPT), "--replay"], cwd=clone, capture_output=True, text=True, check=False, env=env)
+    assert run.returncode == 0, run.stderr
+    assert git(clone, env, "rev-list", "--left-right", "--count", "results...origin/results").split() == ["1", "0"]
+    names = files_on_branch(clone, env)
+    for name in ("a.json", "b.json", "c.json", "d.json"):
+        assert any(n.endswith(name) for n in names), names
 
 
 @pytest.mark.parametrize(

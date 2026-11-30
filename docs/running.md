@@ -72,6 +72,12 @@ names (including `BWBENCH_PRIVATE_NAMES`), new or changed results without
 new cells. Keep the default threads, rounds, CPUs and memory for anything you commit.
 ASV results omit those settings.
 
+When results were pushed to `origin/results` from another clone, the local branch has
+diverged and `just results-commit` stops. Read `git log results..origin/results` first. If
+that is a restore, rebuild the local branch from it. Otherwise
+`just results-commit --replay` puts the local branch's results on top of origin's, keeping
+cells from both, and moves the local branch there.
+
 To remove a result, edit or delete it in a `results` branch worktree. Run the main branch's
 `scripts/run_crate.py` against that worktree and commit the change with the rebuilt
 `ro-crate-metadata.json`. An omitted file or cell in a regular run leaves earlier data in place.

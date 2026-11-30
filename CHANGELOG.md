@@ -9,6 +9,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `just results-commit --replay` puts a local `results` branch that diverged from
+  `origin/results` on top of it, keeping both sides' cells.
 - `benchmarks/invalid.toml` lists results that measured a wrong calculation, and the viewer leaves
   their points out. It lists `JacobiGMRESLCA`'s Monte Carlo points on bw2calc 2.4.0 and 2.5.0.
 - With `BWBENCH_ENERGY=1`, ASV records CPU package joules per call as `track_energy_NAME` beside

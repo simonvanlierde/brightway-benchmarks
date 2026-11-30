@@ -64,9 +64,15 @@ def test_every_bw2calc_copy_of_the_names_is_replaced(fake_bw2calc: dict[str, typ
 def test_patched_names_solve_and_count(fake_bw2calc: dict[str, types.ModuleType]):
     solvers.patch(diagonal)
     np.testing.assert_allclose(fake_bw2calc["bw2calc"].spsolve(A, np.array([2.0, 4.0])), [1.0, 1.0])
-    solve = fake_bw2calc["bw2calc.lca_base"].lu_solver(A, copy=False)
+    solve = fake_bw2calc["bw2calc.lca_base"].lu_solver(A, copy=False, refine=True)
     np.testing.assert_allclose(solve(np.array([[2.0, 4.0, 6.0], [8.0, 8.0, 4.0]])), [[1.0, 2.0, 3.0], [2.0, 2.0, 1.0]])
     assert solvers.CALLS == [2]
+
+
+def test_patched_umfpack_does_not_silently_refine_an_unrefined_run(fake_bw2calc: dict[str, types.ModuleType]):
+    solvers.patch(solvers.umfpack_transposed)
+    with pytest.raises(NotImplementedError, match="iterative refinement"):
+        fake_bw2calc["bw2calc.lca_base"].lu_solver(A, refine=False)
 
 
 def test_a_patched_run_that_never_reached_the_patch_fails(monkeypatch: pytest.MonkeyPatch):

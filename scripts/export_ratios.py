@@ -32,6 +32,8 @@ DESCRIPTIONS = Path(__file__).resolve().parents[1] / "benchmarks" / "description
 OS_NAMES = {"Darwin": "macOS"}
 TITLES = {
     "solvers": "Solver",
+    "solvers-ecoinvent-first-score": "Solver for a first score at ecoinvent size",
+    "solvers-ecoinvent-new-demand": "Solver for a second demand at ecoinvent size",
     "install-path": "Where bw2calc comes from",
     "python": "Python version",
     "bw2calc-release": "bw2calc release",
@@ -41,6 +43,7 @@ ARMS = {
     "superlu": "SuperLU",
     "umfpack": "UMFPACK",
     "pypardiso": "PyPardiso",
+    "accelerate": "Apple Accelerate",
     "pypi": "PyPI (uv)",
     "conda-forge": "conda-forge (pixi)",
 }
@@ -217,6 +220,11 @@ def build(machines: list[tuple[str, str, dict]]) -> dict:
         for machine, os_name, c in group["runs"]:
             for r in c["ratios"]:
                 way, text = verdict(r["ratio"], r["ci95"])
+                peaks = {
+                    side: c["arms"][arm]["peak_rss_bytes"]
+                    for side, arm in (("baseline", baseline), ("candidate", r["candidate"]))
+                    if "peak_rss_bytes" in c["arms"][arm]
+                }
                 candidates.setdefault(r["candidate"], []).append(
                     {
                         "machine": machine,
@@ -226,6 +234,7 @@ def build(machines: list[tuple[str, str, dict]]) -> dict:
                         "text": text,
                         "missing": reason(c, r),
                         "seconds": r["seconds"],
+                        **({"peak_rss_bytes": peaks} if peaks else {}),
                         "_os": os_name,
                         "_tier": tier_of[machine],
                         "_comparison": c,

@@ -9,7 +9,8 @@ asv. ``$BWBENCH_HIDE`` names modules (comma-separated) to hide before Brightway 
 so bw2calc cannot pick that solver. Prints one JSON object: ``seconds`` (the timed calls),
 ``solver`` (what bw2calc used, the patched one included, or null when the case never imported it or the release does
 not say), ``versions``, and ``missing`` (why the case does not
-apply here, or null). Exits non-zero when the case fails or its check does.
+apply here, or null). Ecoinvent-sized cases also report whole-worker peak RSS in bytes on macOS and Linux.
+Exits non-zero when the case fails or its check does.
 """
 
 from __future__ import annotations
@@ -97,11 +98,15 @@ def run(case: str, params: dict, repeats: int) -> dict:
                 prepared.verify(result)
             finally:
                 prepared.teardown()
+                del prepared  # release cached LU factors before the next setup allocates its own
             if i:
                 seconds.append(elapsed)
     except NotImplementedError as e:  # NotApplicable too: the case does not apply to this release or solver
         return {"seconds": [], "solver": solver(), "versions": versions(), "missing": str(e) or type(e).__name__}
-    return {"seconds": seconds, "solver": solver(), "versions": versions(), "missing": None}
+    out = {"seconds": seconds, "solver": solver(), "versions": versions(), "missing": None}
+    if params.get("size") == "ecoinvent" and sys.platform in {"darwin", "linux"}:
+        out["peak_rss_bytes"] = bwbench.peak_rss_bytes()
+    return out
 
 
 def main(argv: list[str]) -> None:

@@ -32,6 +32,10 @@ from bwbench.fingerprint import problems as fingerprint_problems
 
 FORMAT = "bwbench-ratios/1"
 SCHEMA = Path(__file__).with_name("ratios.schema.json")
+ECOINVENT_SOLVER_CASES = {
+    "solvers-ecoinvent-first-score": "bench_lca.SingleScore.time_first_score",
+    "solvers-ecoinvent-new-demand": "bench_lca.NewDemand.time_redo_lci",
+}
 RESAMPLES = 10_000
 LEVEL = 0.95
 RTOL = 1e-6  # a stored ratio against the one recomputed from the stored seconds (JSON keeps 17 digits)
@@ -164,17 +168,34 @@ def _created_problems(created: str) -> list[str]:
     return []
 
 
+def _arm_problems(where: str, arm: dict, rounds: int, *, large_solver: bool) -> list[str]:
+    """Check per-round timing, memory and environment evidence for one arm."""
+    has_peak = "peak_rss_bytes" in arm
+    if arm["missing"] is not None:
+        return [f"{where}: peak RSS on a missing arm"] if has_peak else []
+    found = [f"{where}/fingerprint: {p}" for p in fingerprint_problems(arm["fingerprint"], need_lock=True)]
+    if len(arm["seconds"]) != rounds:
+        found.append(f"{where}: {len(arm['seconds'])} times for {rounds} rounds")
+    if large_solver:
+        os_name = (arm["fingerprint"] or {}).get("os")
+        if os_name in ("Darwin", "Linux") and not has_peak:
+            found.append(f"{where}: missing peak RSS")
+        elif os_name not in ("Darwin", "Linux") and has_peak:
+            found.append(f"{where}: peak RSS is unavailable on {os_name!r}")
+    return found
+
+
 def _comparison_problems(c: dict, rounds: int, seed: int, resamples: int) -> list[str]:
     """What is wrong with comparison C beyond its shape."""
     found, where, arms = [], f"comparisons/{c['id']}", c["arms"]
+    expected_case = ECOINVENT_SOLVER_CASES.get(c["id"])
+    if expected_case and (c["case"] != expected_case or c["params"] != {"size": "ecoinvent", "cls": "LCA"}):
+        found.append(f"{where}: expected {expected_case} on the ecoinvent profile with LCA")
+    is_solver_comparison = c["id"] == "solvers" or expected_case is not None
     for name, arm in arms.items():
-        if arm["missing"] is not None:
-            continue
-        found += [
-            f"{where}/arms/{name}/fingerprint: {p}" for p in fingerprint_problems(arm["fingerprint"], need_lock=True)
-        ]
-        if len(arm["seconds"]) != rounds:
-            found.append(f"{where}/arms/{name}: {len(arm['seconds'])} times for {rounds} rounds")
+        if is_solver_comparison and arm["missing"] is None and arm["solver"] != name:
+            found.append(f"{where}/arms/{name}: measured solver {arm['solver']!r} does not match the arm")
+        found += _arm_problems(f"{where}/arms/{name}", arm, rounds, large_solver=expected_case is not None)
     if c["baseline"] not in arms:
         return [*found, f"{where}: baseline {c['baseline']!r} is not an arm"]
     per = Counter(r["candidate"] for r in c["ratios"])
@@ -196,7 +217,7 @@ def _comparison_problems(c: dict, rounds: int, seed: int, resamples: int) -> lis
 def _close(stored: float, want: float) -> bool:
     """Whether the STORED number matches the recomputed WANT; a stored integer past float range matches nothing."""
     try:
-        return math.isclose(stored, want, rel_tol=RTOL)
+        return math.isfinite(want) and math.isclose(stored, want, rel_tol=RTOL)
     except OverflowError:
         return False
 
@@ -213,9 +234,14 @@ def _ratio_problems(where: str, r: dict, base: dict, cand: dict, rounds: int, bo
     try:
         want = geometric_mean_ratio(base["seconds"], cand["seconds"])
         window = bootstrap_interval(base["seconds"], cand["seconds"], *bootstrap)
+        medians = {"baseline": statistics.median(base["seconds"]), "candidate": statistics.median(cand["seconds"])}
     except (ArithmeticError, ValueError):  # a time of 1e400, or one so small a division overflows
         return [f"{where}: the seconds are too large or too small to give a ratio"]
-    out = []
+    out = [
+        f"{where}/seconds/{side}: {r['seconds'][side]!r}, but the round median is {median!r}"
+        for side, median in medians.items()
+        if not _close(r["seconds"][side], median)
+    ]
     if not _close(r["ratio"], want):
         out.append(f"{where}: ratio {r['ratio']!r}, but the seconds give {want!r}")
     lo, hi = r["ci95"]

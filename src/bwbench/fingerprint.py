@@ -29,8 +29,9 @@ Fields (all present, ``null`` where this platform cannot tell):
 - ``image``: the ID of the container image this ran in, ``"sha256:<64 hex>"``: the digest of the
   image's config, which names every layer, so two builds of one tag differ. ``scripts/box.sh``
   passes it in as ``BWBENCH_IMAGE_ID``; ``null`` outside the box.
-- ``data``: the databases and LCIA methods the benchmarks run on (``bwbench.profiles.data_versions``):
-  the generator version and each real database's archive, checksum and methods.
+- ``data``: the data pins of the bwbench commit that ran (``bwbench.profiles.data_versions``): the
+  generator version and each real database's archive, checksum and methods. Only asv results
+  carry it (``scripts/fingerprints.py stamp``); canary and ratio fingerprints leave it ``null``.
   ``scripts/fingerprints.py stamp`` fills it in, as this file cannot import bwbench.
 
 The CPU numbers this process is pinned to are left out on purpose: they would name a private
@@ -215,6 +216,9 @@ def problems(fp: object, *, need_lock: bool = False) -> list[str]:
         set(lock) != {"name", "sha256"} or not all(isinstance(v, str) for v in lock.values())
     ):
         out.append("lock is not {name, sha256}")
+    data = fp.get("data")
+    if isinstance(data, dict) and set(data) != {"generator", "archives"}:
+        out.append("data is not {generator, archives}")
     if need_lock and lock is None:
         out.append("no lock: the environment that ran it is unknown")
     return out

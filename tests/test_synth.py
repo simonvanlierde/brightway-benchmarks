@@ -247,7 +247,7 @@ def test_property_neumann_agrees_with_the_reference(s: System, product: int):
 
 
 # What system("smoke") builds under GENERATOR_VERSION "5". A builder change that moves the
-# arrays fails here: bump GENERATOR_VERSION in synth.py and this pair together.
+# arrays fails here: bump GENERATOR_VERSION in profiles.py and this pair together.
 SMOKE_VERSION = "5"
 SMOKE_SHA256 = "4ce0affb541cde364ae03ab8b9c88c396fcb9b682743c07bdd9e095e43d2220e"
 
@@ -266,7 +266,7 @@ def test_smoke_arrays_match_the_generator_version():
     digest = arrays_digest(system("smoke"))
     assert (synth.GENERATOR_VERSION, digest) == (SMOKE_VERSION, SMOKE_SHA256), (
         f"system('smoke') now hashes to {digest} under GENERATOR_VERSION {synth.GENERATOR_VERSION!r}: "
-        "if the builder changed, bump GENERATOR_VERSION in synth.py and set SMOKE_VERSION and SMOKE_SHA256 here"
+        "if the builder changed, bump GENERATOR_VERSION in profiles.py and set SMOKE_VERSION and SMOKE_SHA256 here"
     )
 
 

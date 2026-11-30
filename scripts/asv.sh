@@ -98,7 +98,9 @@ if [ "$cmd" = run ]; then
     commit=${BWBENCH_COMMIT:-$(git rev-parse HEAD 2>/dev/null || echo unknown)}
     {
         echo "commit $commit"
-        echo "generator $(sed -n 's/^GENERATOR_VERSION = "\(.*\)"$/\1/p' src/bwbench/profiles.py 2>/dev/null)"
+        generator=$(sed -n 's/^GENERATOR_VERSION = "\(.*\)"$/\1/p' src/bwbench/profiles.py)
+        [ -n "$generator" ] || { echo "asv.sh: no GENERATOR_VERSION in src/bwbench/profiles.py" >&2; exit 1; }
+        echo "generator $generator"
         find "$results" -type f -newer "$start" ! -name 'bwbench-run-*' -exec sha256sum {} +
     } >"$out/bwbench-run-$(date -u +%Y%m%dT%H%M%SZ)-$(echo "$commit" | cut -c1-12).txt"
     # What ran, as one RO-Crate over every subject. It sits above the subjects' asv folders,

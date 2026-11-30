@@ -56,6 +56,8 @@ IMAGE = "sha256:" + "0" * 64
         (GOOD | {"version": 3}, "version is neither 1 nor 2"),
         (V1 | {"image": IMAGE}, "unknown field 'image'"),
         (GOOD | {"image": "bwbench-box:123"}, "image is not sha256:<64 hex>"),
+        (GOOD | {"image": IMAGE + "0"}, "image is not sha256:<64 hex>"),
+        (GOOD | {"data": {"generator": "5"}}, "data is not {generator, archives}"),
         (GOOD | {"data": "5"}, "data is neither dict nor null"),
         (GOOD | {"lock": {"name": "uv.lock"}}, "lock is not {name, sha256}"),
     ],

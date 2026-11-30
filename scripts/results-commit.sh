@@ -18,7 +18,22 @@
 # default (box-<slot>) never does, but a BWBENCH_MACHINE set by hand or results from before
 # that default can. Other names to refuse (an ssh alias, say) go in BWBENCH_PRIVATE_NAMES,
 # separated by spaces.
+#
+# When the local branch and origin/results have diverged (results pushed from another clone),
+# it stops. A restore pushed there must win: rebuild the local branch from origin/results.
+# Otherwise --replay puts the local branch's files onto origin/results, merged like a new run
+# so origin's cells stay, commits this run on top, and moves the local branch there.
 set -euo pipefail
+
+replay=
+case "${1-}" in
+--replay) replay=1 ;;
+"") ;;
+*)
+    echo "usage: results-commit.sh [--replay]" >&2
+    exit 2
+    ;;
+esac
 
 [ -d results ] || {
     echo "results-commit: no results/ to commit" >&2
@@ -27,6 +42,12 @@ set -euo pipefail
 command -v rsync >/dev/null || {
     echo "results-commit: needs rsync" >&2
     exit 1
+}
+nothing_new() {
+    echo "results-commit: nothing new"
+    # A replay that adds nothing: origin/results already holds every local cell.
+    if [ -n "$replay" ]; then git branch -f results origin/results; fi
+    exit 0
 }
 usage=$(git worktree add -h 2>&1 || true) # -h exits non-zero
 grep -q -- --orphan <<<"$usage" || {
@@ -83,8 +104,15 @@ if git rev-parse -q --verify refs/heads/results >/dev/null; then
     git worktree add -q "$tree" results
     if git rev-parse -q --verify refs/remotes/origin/results >/dev/null &&
         ! git -C "$tree" merge -q --ff-only origin/results 2>/dev/null; then
-        echo "results-commit: the local results branch and origin/results have diverged; rebuild the local results branch from origin/results, then rerun" >&2
-        exit 1
+        if [ -z "$replay" ]; then
+            echo "results-commit: the local results branch and origin/results have diverged. Read git log results..origin/results: rebuild the local results branch from origin/results if that is a restore, else rerun with --replay" >&2
+            exit 1
+        fi
+        git worktree remove --force "$tree"
+        git worktree add -q --detach "$tree" origin/results
+        git -C "$tree" checkout -q results -- . ':!ro-crate-metadata.json'
+    else
+        replay=
     fi
 elif git rev-parse -q --verify refs/remotes/origin/results >/dev/null; then
     git worktree add -q -b results "$tree" origin/results
@@ -96,16 +124,14 @@ fi
 rsync -r -t --checksum --no-links --include '*/' --exclude /ro-crate-metadata.json "${kept[@]}" --exclude '*' results/ "$tree/"
 git -C "$tree" add -A
 if git -C "$tree" diff --cached --quiet; then
-    echo "results-commit: nothing new"
-    exit 0
+    nothing_new
 fi
 here=$(cd "$(dirname "$0")" && pwd)
 uv run --quiet --frozen --project "$here/.." python "$here/merge_results.py" "$tree"
 git -C "$tree" add -A
 # The merge can rebuild the committed files exactly; a new crate alone is nothing new.
 if git -C "$tree" diff --cached --quiet -- . ':!ro-crate-metadata.json'; then
-    echo "results-commit: nothing new"
-    exit 0
+    nothing_new
 fi
 # A result the merge leaves different from the branch must say what machine and environment
 # timed it (scripts/fingerprints.py). After the merge, so an old local file whose cells the
@@ -115,5 +141,6 @@ uv run --quiet --frozen --project "$here/.." python "$here/run_crate.py" "$tree"
 git -C "$tree" add -A
 git -C "$tree" diff --cached --stat | tail -1
 # --no-verify: the repo's hooks lint code, and this branch holds data only (no hook config).
-git -C "$tree" commit -q --no-verify -m "results: $(date -u +%F) from $(git rev-parse --short HEAD)"
+git -C "$tree" commit -q --no-verify -m "results: $(date -u +%F) from $(git rev-parse --short HEAD)${replay:+ (replayed onto origin/results)}"
+if [ -n "$replay" ]; then git branch -f results "$(git -C "$tree" rev-parse HEAD)"; fi
 echo "Committed to the local results branch. To publish: git push origin results && gh workflow run site.yml"

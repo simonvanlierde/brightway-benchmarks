@@ -41,7 +41,8 @@ remove it a week later ([how](https://github.com/simonvanlierde/project-template
 ## Checks
 
 Run `just check` before you open a pull request. It runs what the `python` and `ui` workflows
-run: ruff, the ruff format check, ty, pytest with the 80% coverage gate and `uv audit`, then the
+run: ruff, the ruff format check, ty, pytest with the 80% coverage gate, `uv audit` and the dependency license check
+(`scripts/check_licenses.py`), then the
 viewer's type generation, lint, type check, unit tests, build, size budget and `pnpm audit`. These
 run no Brightway code. The browser tests are separate: `cd ui && pnpm run e2e`. `just hooks`
 runs every git hook over the whole repository, as the `checks` workflow does: yamllint,
@@ -96,7 +97,9 @@ Fix a ruff or ty warning, or silence it on that line with the rule's name and a 
 
 Add a dependency only when the standard library, NumPy, SciPy or a package already in
 `pyproject.toml` cannot do the job. Prefer a maintained package with a compatible open
-source license and wheels for Linux, macOS and Windows. Add it with `uv add`, so
+source license and wheels for Linux, macOS and Windows. CI refuses a license that BSD-3-Clause
+cannot take; a package whose metadata names no license gets one in `KNOWN` in
+`scripts/check_licenses.py`. Add it with `uv add`, so
 `uv.lock` pins the whole tree, and CI installs from it with `uv sync --locked`.
 
 Renovate ([`renovate.json5`](../renovate.json5)) proposes updates on Mondays, after a

@@ -122,6 +122,8 @@ log_level = "INFO"
 source = ["src", "scripts"]
 omit = [
   "*/scripts/bw2io_import.py",
+  # NOTE: rendered from project-templates, whose recipe tests cover it.
+  "*/scripts/check_licenses.py",
   "*/scripts/solver_factorize.py",
   "*/scripts/solver_lci.py",
 ]

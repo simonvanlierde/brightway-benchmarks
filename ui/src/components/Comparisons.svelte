@@ -18,6 +18,7 @@ const machines = $derived(new Map((ratios?.machines ?? []).map((m) => [m.id, m])
 const oses = $derived([...new Set((ratios?.machines ?? []).map((m) => m.os))]);
 const TIERS = { reference: "Reference", hosted: "Hosted", contributed: "Contributed, unverified" };
 const ms = (s: number) => `${sig(s * 1000)} ms`;
+const mib = (bytes: number | undefined) => (bytes === undefined ? "unavailable" : `${sig(bytes / 2 ** 20)} MiB`);
 const tone = (way: string) => (way === "faster" ? "better" : way === "slower" ? "worse" : "");
 type Comparison = Ratios["comparisons"][number];
 // The case and params most tables time, described once above them; a table names its own only when it differs.
@@ -59,6 +60,10 @@ const interval = (r: Row) => (r.ci95 ? `${sig(r.ci95[0])} to ${sig(r.ci95[1])}` 
     <dd>95% confidence interval on a log scale. A bar crossing 1 shows no clear difference on that machine.</dd>
     <dt>Summary</dt>
     <dd>Range over reference and hosted machines with a clear difference, or "Differs between machines" when they disagree. Contributed machines count only when no other machine measured the choice.</dd>
+    {#if ratios.comparisons.some((c) => c.candidates.some((a) => a.rows.some((r) => r.peak_rss_bytes)))}
+      <dt>Peak RSS</dt>
+      <dd>The most memory resident in a worker process across all rounds, including setup, warm-up and score checks.</dd>
+    {/if}
     <dt>Source</dt>
     <dd>Hosted rows ran in this project's signed weekly workflow. Contributed rows come from other people's machines and are unverified.{#if method}{" "}<a href={method}>How the ratios are measured</a>.{/if}</dd>
   </dl>
@@ -128,6 +133,7 @@ const interval = (r: Row) => (r.ci95 ? `${sig(r.ci95[0])} to ${sig(r.ci95[1])}` 
                     <span class={tone(r.verdict)}>{r.text}</span>
                     {#if r.missing}<span class="ratio-meta">{r.missing}</span>
                     {:else if r.seconds}<span class="ratio-meta">{ms(r.seconds.candidate)} against {ms(r.seconds.baseline)}</span>{/if}
+                    {#if r.peak_rss_bytes}<span class="ratio-meta">Peak RSS {mib(r.peak_rss_bytes.candidate)} against {mib(r.peak_rss_bytes.baseline)}</span>{/if}
                   </td>
                 </tr>
               {/each}

@@ -123,6 +123,16 @@
                       "verdict": { "enum": ["faster", "slower", "unclear", "missing"] },
                       "text": { "type": "string", "minLength": 1 },
                       "missing": { "type": ["string", "null"], "description": "Why there is no ratio here." },
+                      "peak_rss_bytes": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "minProperties": 1,
+                        "properties": {
+                          "baseline": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+                          "candidate": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+                        },
+                        "description": "Largest whole-worker peak resident set in bytes across rounds, including setup, warm-up and score checks. Available sides only."
+                      },
                       "seconds": {
                         "type": ["object", "null"],
                         "additionalProperties": false,

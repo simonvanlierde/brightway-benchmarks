@@ -101,6 +101,27 @@ def hosted(tmp_path: Path) -> Path:
     return archive
 
 
+def test_export_keeps_separate_solver_cases_and_each_arms_memory(module: ModuleType):
+    doc = json.loads((HOSTED / "2026-11-14/Linux.json").read_text())
+    smoke = next(c for c in doc["comparisons"] if c["id"] == "solvers")
+    candidate = smoke["ratios"][0]["candidate"]
+    large = {
+        **smoke,
+        "id": "solvers-ecoinvent-new-demand",
+        "case": "bench_lca.NewDemand.time_redo_lci",
+        "params": {"size": "ecoinvent", "cls": "LCA"},
+        "arms": {k: dict(a) for k, a in smoke["arms"].items()},
+    }
+    large["arms"][large["baseline"]]["peak_rss_bytes"] = 4000
+    large["arms"][candidate]["peak_rss_bytes"] = 3000
+    data = module.build([("hosted/Linux", "hosted", doc | {"comparisons": [smoke, large]})])
+    Draft202012Validator(UI_SCHEMA).validate(data)
+    small, big = data["comparisons"]
+    assert "peak_rss_bytes" not in small["candidates"][0]["rows"][0]
+    assert big["title"] == "Solver for a second demand at ecoinvent size"
+    assert big["candidates"][0]["rows"][0]["peak_rss_bytes"] == {"baseline": 4000, "candidate": 3000}
+
+
 def test_export_writes_one_row_per_machine_from_the_newest_file(module: ModuleType, tmp_path: Path):
     archive = hosted(tmp_path)
     old = json.loads((HOSTED / "2026-11-14/Linux.json").read_text(encoding="utf-8"))

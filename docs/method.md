@@ -204,19 +204,22 @@ several-fold step such as bw2calc 3.0.0's, but not a small one.
 A hosted runner hides changes under about 15%, so the hosted runs report a ratio between two
 set-ups on the same machine, not a time. `bwbench compare`
 ([`src/bwbench/compare.py`](../src/bwbench/compare.py)) builds each set-up, an arm, as an
-environment of its own and times one case in each at smoke size: bw2calc's first score
-(`SingleScore`, `LCA`), or bw2data's `DatabaseWrite` for bw2data's releases. The comparisons:
+environment of its own. The regular comparisons use the smoke profile for bw2calc's first
+score (`SingleScore`, `LCA`) or bw2data's `DatabaseWrite`. The comparisons:
 
 - `solvers`: UMFPACK and PyPardiso against SuperLU, in one environment, with the other solvers
   hidden from bw2calc. On macOS also Apple Accelerate's sparse LU, which bw2calc cannot pick
   itself, so `bwbench.solvers` patches it in.
+- `solvers-ecoinvent`: opt-in first score and repeated-demand comparisons on the synthetic
+  ecoinvent-sized profile. The repeated-demand case reuses the factorization and rebuilds
+  the inventory. `peak_rss_bytes` is the highest resident memory observed across an arm's
+  worker processes, including setup, the warm-up and the checks. Linux and macOS report it.
 - `install-path`: bw2calc from conda-forge (pixi) against bw2calc from PyPI (uv).
 - `python`: Python 3.12, 3.14 and 3.15 against 3.13.
 - `bw2calc-release` and `bw2data-release`: the latest release against the one before it, on
   macOS and Windows only. The benchmark machine has the full histories on Linux.
 
-Every arm outside `solvers` runs SuperLU, so its ratio is the install's, the Python's or the
-release's, not a solver change. uv and pixi install only releases published a week or more
+The install, Python and release comparisons use SuperLU throughout. uv and pixi install only releases published a week or more
 before the run started, with one cutoff for both, so `install-path` compares one bw2calc release. An arm that can't install or run is recorded as missing, with
 the reason, and never as zero: PyPardiso on Apple silicon, where MKL has no build, and UMFPACK on
 Windows, where scikit-umfpack does not build, and Accelerate anywhere but macOS.
@@ -231,7 +234,9 @@ the candidate is faster. Its 95% interval is a percentile bootstrap over the rou
 resamples that keep each round's pair together. The seconds stay in the file as context only.
 
 The `ratios` workflow runs it every Sunday on `ubuntu-latest`, `macos-latest` and
-`windows-latest`, one result file per OS. The file's fields are described in
+`windows-latest`, one result file per OS. Its manual solver modes run on macOS and keep
+their output as workflow artifacts. The manual ecoinvent-sized check uses five rounds with
+one timed call per round. The file's fields are described in
 [`src/bwbench/ratios.schema.json`](../src/bwbench/ratios.schema.json), and `bwbench validate
 FILE` checks a file against it, its fingerprints, and its ratios and intervals against its
 seconds and seed. GitHub signs each file with a build provenance attestation, and on main the

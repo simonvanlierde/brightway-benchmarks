@@ -513,6 +513,26 @@ def test_asv_logs_package_energy_across_a_counter_wrap(tmp_path: Path, monkeypat
     assert json.loads(line)["energy_j"] == pytest.approx(3.0)
 
 
+def test_asv_logs_package_temperature_with_energy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    log = tmp_path / "rounds.jsonl"
+    monkeypatch.setenv("BWBENCH_ROUNDLOG", str(log))
+    monkeypatch.setenv("BWBENCH_ENERGY", "1")
+    monkeypatch.setenv("BWBENCH_RAPL", str(rapl(tmp_path / "rapl", 1_000_000)))
+    hwmon = tmp_path / "hwmon"
+    for name, folder, milli in (("acpitz", "hwmon0", "27800"), ("coretemp", "hwmon2", "61500")):
+        (hwmon / folder).mkdir(parents=True)
+        (hwmon / folder / "name").write_text(f"{name}\n")
+        (hwmon / folder / "temp1_input").write_text(f"{milli}\n")
+    monkeypatch.setattr(asv, "_HWMON", hwmon)
+    (cls,) = asv.classes(module(double=double).__name__)
+    obj = cls()
+    setup(obj, "time_double", "smoke", 2)
+    obj.time_double("smoke", 2)
+    obj.teardown("smoke", 2)
+    (line,) = log.read_text().splitlines()
+    assert json.loads(line)["temp_c"] == 61.5  # coretemp, not the first sensor
+
+
 def test_asv_logs_no_energy_and_warns_once_when_the_counter_is_unreadable(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ):

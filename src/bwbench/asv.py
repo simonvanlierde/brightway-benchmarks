@@ -129,7 +129,7 @@ class _State:
     def reset(self) -> None:
         self.prepared: dict[str, Prepared] = {}
         self.results: dict[str, Any] = {}
-        self.usage: tuple[float, float, int, int, int, int] | None = None
+        self.usage: tuple[float, float, float, int, int, int, int] | None = None
         self.energy: _Meter | None = None
 
 
@@ -179,17 +179,28 @@ def _track_setup(
     return setup
 
 
-def _usage() -> tuple[float, float, int, int, int, int]:
+def _usage() -> tuple[float, float, float, int, int, int, int]:
     """Wall seconds, CPU seconds, context switches and page faults of this process so far.
 
-    In order: wall, CPU of all threads, involuntary and voluntary switches, minor and major faults.
+    In order: wall, CPU of all threads, CPU of child processes it waited for, involuntary and
+    voluntary switches, minor and major faults. Child CPU counts work done in subprocesses (a
+    library search that forks `ldconfig` or `gcc`), which the process's own CPU leaves out.
 
     Voluntary switches and page faults show waits that are not preemption: a lock, I/O, a page read in.
     """
     import resource  # noqa: PLC0415 - Unix only, and only the round log needs it
 
     ru = resource.getrusage(resource.RUSAGE_SELF)
-    return time.perf_counter(), ru.ru_utime + ru.ru_stime, ru.ru_nivcsw, ru.ru_nvcsw, ru.ru_minflt, ru.ru_majflt
+    children = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return (
+        time.perf_counter(),
+        ru.ru_utime + ru.ru_stime,
+        children.ru_utime + children.ru_stime,
+        ru.ru_nivcsw,
+        ru.ru_nvcsw,
+        ru.ru_minflt,
+        ru.ru_majflt,
+    )
 
 
 _energy_warned = False
@@ -279,7 +290,7 @@ def _log_usage(state: _State, cls: type, args: tuple) -> None:
         return
     log = Path(log)
     usage = _usage()
-    wall, cpu, nivcsw, nvcsw, minflt, majflt = (b - a for a, b in zip(state.usage, usage, strict=True))
+    wall, cpu, child_cpu, nivcsw, nvcsw, minflt, majflt = (b - a for a, b in zip(state.usage, usage, strict=True))
     energy = {} if joules is None else {"energy_j": joules}
     log.parent.mkdir(parents=True, exist_ok=True)
     env = os.environ.get("ASV_ENV_NAME") or Path(sys.prefix).name
@@ -291,6 +302,7 @@ def _log_usage(state: _State, cls: type, args: tuple) -> None:
                 "env": env,
                 "wall": wall,
                 "cpu": cpu,
+                "child_cpu": child_cpu,
                 "nivcsw": nivcsw,
                 "nvcsw": nvcsw,
                 "minflt": minflt,

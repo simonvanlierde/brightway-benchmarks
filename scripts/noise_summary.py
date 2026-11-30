@@ -62,7 +62,8 @@ def usage_rows(log: Path) -> list[tuple[str, str, int, float, float, int]]:
         groups.setdefault((case, e["env"]), []).append(e)
     out = []
     for (case, env), es in sorted(groups.items()):
-        ratios = [e["cpu"] / e["wall"] for e in es]
+        # Child processes' CPU is work, not a wait for the core; logs before child_cpu lack it.
+        ratios = [(e["cpu"] + e.get("child_cpu", 0.0)) / e["wall"] for e in es]
         rates = [e["nivcsw"] / e["wall"] for e in es]
         out.append((case, env, len(es), min(ratios), max(rates), sum(r < PREEMPTED for r in ratios)))
     return out

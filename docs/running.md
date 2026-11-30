@@ -99,8 +99,8 @@ build strings, the BLAS among them, to a `versions-*.txt` file.
 ### Measure the noise
 
 With uv installed, `just noise SUBJECT` runs the latest release of SUBJECT 10 times and
-prints each case's [spread](method.md#the-noise-floor). Each sample's CPU time, wall time and
-context switches go to `rounds.jsonl` for `scripts/noise_summary.py`.
+prints each case's [spread](method.md#the-noise-floor). Each sample's CPU time (its own and its child
+processes'), wall time and context switches go to `rounds.jsonl` for `scripts/noise_summary.py`.
 
 ### Hosted ratios
 

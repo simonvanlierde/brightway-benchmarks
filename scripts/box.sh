@@ -16,22 +16,22 @@ repo=$(cd "$(dirname "$0")/.." && pwd)
 # so an edit to the codspeed or conda stage leaves the box image, and any job pinned to its tag, alone.
 target=${BWBENCH_TARGET:-box}
 stage() {
-    local base
-    base=$(awk -v s="$1" 'toupper($1) == "FROM" && $NF == s && toupper($(NF - 1)) == "AS" { print $2; exit }' "$repo/docker/Dockerfile")
-    if [ -n "$base" ] && [ "$base" != "$1" ] && grep -qiE "^FROM .* AS $base\$" "$repo/docker/Dockerfile"; then
-        stage "$base"
-    fi
-    awk -v s="$1" 'toupper($1) == "FROM" { on = ($NF == s && toupper($(NF - 1)) == "AS") } on && NF && $1 !~ /^#/' "$repo/docker/Dockerfile"
+  local base
+  base=$(awk -v s="$1" 'toupper($1) == "FROM" && $NF == s && toupper($(NF - 1)) == "AS" { print $2; exit }' "$repo/docker/Dockerfile")
+  if [ -n "$base" ] && [ "$base" != "$1" ] && grep -qiE "^FROM .* AS $base\$" "$repo/docker/Dockerfile"; then
+    stage "$base"
+  fi
+  awk -v s="$1" 'toupper($1) == "FROM" { on = ($NF == s && toupper($(NF - 1)) == "AS") } on && NF && $1 !~ /^#/' "$repo/docker/Dockerfile"
 }
 image=bwbench-$target:$(stage "$target" | cksum | cut -d' ' -f1)
 if ! docker image inspect "$image" >/dev/null 2>&1; then
-    echo "box.sh: building the $target image $image (a few minutes, once)" >&2
-    docker build -q --target "$target" -t "$image" "$repo/docker" >/dev/null
+  echo "box.sh: building the $target image $image (a few minutes, once)" >&2
+  docker build -q --target "$target" -t "$image" "$repo/docker" >/dev/null
 fi
 # `box.sh --image` only builds the image if it is missing and prints its name, for a plain docker run.
 if [ "${1:-}" = --image ]; then
-    echo "$image"
-    exit 0
+  echo "$image"
+  exit 0
 fi
 # The tag names the Dockerfile, not what a build made of it. The ID (sha256 of the image config,
 # which lists every layer) does: the fingerprint of each result records it (src/bwbench/fingerprint.py).
@@ -51,17 +51,17 @@ export BWBENCH_COMMIT
 # On the host BWBENCH_RAPL names the counter's folder, for the test.
 energy=() cpus=${BWBENCH_CPUSET:-}
 if [ "${BWBENCH_ENERGY:-}" = 1 ]; then
-    rapl=${BWBENCH_RAPL:-/sys/class/powercap/intel-rapl:0}
-    [ -r "$rapl/energy_uj" ] || {
-        echo "box.sh: BWBENCH_ENERGY=1 needs a readable $rapl/energy_uj (Intel RAPL)" >&2
-        exit 2
-    }
-    energy=(--mount "type=bind,source=$rapl,target=/run/rapl,readonly" --group-add "$(stat -c %g "$rapl/energy_uj")")
-    export BWBENCH_RAPL=/run/rapl
+  rapl=${BWBENCH_RAPL:-/sys/class/powercap/intel-rapl:0}
+  [ -r "$rapl/energy_uj" ] || {
+    echo "box.sh: BWBENCH_ENERGY=1 needs a readable $rapl/energy_uj (Intel RAPL)" >&2
+    exit 2
+  }
+  energy=(--mount "type=bind,source=$rapl,target=/run/rapl,readonly" --group-add "$(stat -c %g "$rapl/energy_uj")")
+  export BWBENCH_RAPL=/run/rapl
 fi
 knobs=()
 while IFS='=' read -r name value; do
-    knobs+=("$name=$value")
+  knobs+=("$name=$value")
 done < <(env | grep '^BWBENCH_' || true)
 
 # The repo is read-only in the box, so code asv installs cannot change what the host later
@@ -75,17 +75,17 @@ tmpfs_size=6g
 runner=${BWBENCH_RUNNER-$(command -v bwbench-runner || true)}
 # An energy run needs mounts a runner does not take, so it goes to docker.
 if [ "${BWBENCH_ENERGY:-}" != 1 ] && [ -n "$runner" ]; then
-    export BWBENCH_RUNNER_IMAGE=$image BWBENCH_RUNNER_RW=$writable BWBENCH_RUNNER_TMPFS=$tmpfs_size
-    [ "$target" != codspeed ] || export BWBENCH_RUNNER_NOASLR=1
-    [ -z "${BWBENCH_MEM:-}" ] || export BWBENCH_RUNNER_MEM=$BWBENCH_MEM
-    exec "$runner" "$repo" env ${knobs[@]+"${knobs[@]}"} scripts/in-box.sh "$@"
+  export BWBENCH_RUNNER_IMAGE=$image BWBENCH_RUNNER_RW=$writable BWBENCH_RUNNER_TMPFS=$tmpfs_size
+  [ "$target" != codspeed ] || export BWBENCH_RUNNER_NOASLR=1
+  [ -z "${BWBENCH_MEM:-}" ] || export BWBENCH_RUNNER_MEM=$BWBENCH_MEM
+  exec "$runner" "$repo" env ${knobs[@]+"${knobs[@]}"} scripts/in-box.sh "$@"
 fi
 mounts=(-v "$repo":/src:ro)
 noaslr=()
 [ "$target" != codspeed ] || noaslr=(--security-opt "seccomp=$repo/docker/seccomp-noaslr.json")
 for d in $writable; do
-    mkdir -p "$repo/$d"
-    mounts+=(-v "$repo/$d":"/src/$d")
+  mkdir -p "$repo/$d"
+  mounts+=(-v "$repo/$d":"/src/$d")
 done
 # The CPU package counter must not see other work, so an energy run waits for a quiet machine:
 # BWBENCH_GATE, or `bwbench-gate` on PATH, a program that runs `GATE CMD...` once nothing else runs
@@ -93,15 +93,15 @@ done
 # BWBENCH_CPUSET. Without both there is no energy run.
 gate=() g=${BWBENCH_GATE:-$(command -v bwbench-gate || true)}
 if [ -n "${energy[*]}" ]; then
-    [ -n "$g" ] && [ -x "$g" ] && [ -n "$cpus" ] || {
-        echo "box.sh: BWBENCH_ENERGY=1 needs a quiet gate (BWBENCH_GATE or bwbench-gate) and BWBENCH_CPUSET" >&2
-        exit 2
-    }
-    gate=(env BWBENCH_GATE_CPUS="$cpus" "$g")
+  [ -n "$g" ] && [ -x "$g" ] && [ -n "$cpus" ] || {
+    echo "box.sh: BWBENCH_ENERGY=1 needs a quiet gate (BWBENCH_GATE or bwbench-gate) and BWBENCH_CPUSET" >&2
+    exit 2
+  }
+  gate=(env BWBENCH_GATE_CPUS="$cpus" "$g")
 fi
 exec ${gate[@]+"${gate[@]}"} docker run --rm -i --init --name "tmp-bwbench-$$" --hostname "$(hostname -s)-box" --user "$(id -u):$(id -g)" \
-    --cap-drop ALL --security-opt no-new-privileges ${noaslr[@]+"${noaslr[@]}"} --pids-limit 4096 \
-    ${energy[@]+"${energy[@]}"} ${energy[@]+--cpuset-cpus "$cpus"} \
-    --memory "${BWBENCH_MEM:-2g}" --memory-swap "${BWBENCH_MEM:-2g}" --cpus "${BWBENCH_CPUS:-2}" \
-    --tmpfs "/tmp:rw,exec,size=$tmpfs_size,mode=1777" \
-    "${mounts[@]}" -w /src "$image" env ${knobs[@]+"${knobs[@]}"} scripts/in-box.sh "$@"
+  --cap-drop ALL --security-opt no-new-privileges ${noaslr[@]+"${noaslr[@]}"} --pids-limit 4096 \
+  ${energy[@]+"${energy[@]}"} ${energy[@]+--cpuset-cpus "$cpus"} \
+  --memory "${BWBENCH_MEM:-2g}" --memory-swap "${BWBENCH_MEM:-2g}" --cpus "${BWBENCH_CPUS:-2}" \
+  --tmpfs "/tmp:rw,exec,size=$tmpfs_size,mode=1777" \
+  "${mounts[@]}" -w /src "$image" env ${knobs[@]+"${knobs[@]}"} scripts/in-box.sh "$@"

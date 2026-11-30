@@ -30,69 +30,69 @@ case "${1-}" in
 --replay) replay=1 ;;
 "") ;;
 *)
-    echo "usage: results-commit.sh [--replay]" >&2
-    exit 2
-    ;;
+  echo "usage: results-commit.sh [--replay]" >&2
+  exit 2
+  ;;
 esac
 
 [ -d results ] || {
-    echo "results-commit: no results/ to commit" >&2
-    exit 1
+  echo "results-commit: no results/ to commit" >&2
+  exit 1
 }
 command -v rsync >/dev/null || {
-    echo "results-commit: needs rsync" >&2
-    exit 1
+  echo "results-commit: needs rsync" >&2
+  exit 1
 }
 nothing_new() {
-    echo "results-commit: nothing new"
-    # A replay that adds nothing: origin/results already holds every local cell.
-    if [ -n "$replay" ]; then git branch -f results origin/results; fi
-    exit 0
+  echo "results-commit: nothing new"
+  # A replay that adds nothing: origin/results already holds every local cell.
+  if [ -n "$replay" ]; then git branch -f results origin/results; fi
+  exit 0
 }
 usage=$(git worktree add -h 2>&1 || true) # -h exits non-zero
 grep -q -- --orphan <<<"$usage" || {
-    echo "results-commit: needs git 2.42 or later" >&2
-    exit 1
+  echo "results-commit: needs git 2.42 or later" >&2
+  exit 1
 }
 
 kept=(--include '*.json' --include '*.toml' --include '*.txt') # the files that get published
 
 # Names of 4 characters or more, without generic ones a container may report.
 names=$({
-    hostname -s
-    hostname -f 2>/dev/null || true
-    tr ' ' '\n' <<<"${BWBENCH_PRIVATE_NAMES:-}"
+  hostname -s
+  hostname -f 2>/dev/null || true
+  tr ' ' '\n' <<<"${BWBENCH_PRIVATE_NAMES:-}"
 } | grep -E '.{4,}' | grep -vixE 'localhost(\.localdomain)?' | sort -u || true)
 if [ -n "$names" ]; then
-    leaked=$(
-        grep -rlaiF "${kept[@]}" -f <(echo "$names") results || true
-        while read -r name; do find results -iname "*$name*"; done <<<"$names"
-    )
-    if [ -n "$leaked" ]; then
-        echo "results-commit: these name this host; rerun with BWBENCH_MACHINE set to a neutral label:" >&2
-        echo "$leaked" | sort -u >&2
-        exit 1
-    fi
+  leaked=$(
+    grep -rlaiF "${kept[@]}" -f <(echo "$names") results || true
+    while read -r name; do find results -iname "*$name*"; done <<<"$names"
+  )
+  if [ -n "$leaked" ]; then
+    echo "results-commit: these name this host; rerun with BWBENCH_MACHINE set to a neutral label:" >&2
+    echo "$leaked" | sort -u >&2
+    exit 1
+  fi
 fi
 
 # The login name in a user folder (the ratio files' rule, ratios.USER_FOLDER, for this user).
 me=$(id -un)
 if [ ${#me} -ge 3 ]; then
-    leaked=$(grep -rlaE "${kept[@]}" "(/home/|/Users/|[A-Za-z]:[\\/]+Users[\\/]+)$me" results || true)
-    if [ -n "$leaked" ]; then
-        echo "results-commit: these name a user folder of $me; replace it with ~:" >&2
-        echo "$leaked" | sort -u >&2
-        exit 1
-    fi
+  leaked=$(grep -rlaE "${kept[@]}" "(/home/|/Users/|[A-Za-z]:[\\/]+Users[\\/]+)$me" results || true)
+  if [ -n "$leaked" ]; then
+    echo "results-commit: these name a user folder of $me; replace it with ~:" >&2
+    echo "$leaked" | sort -u >&2
+    exit 1
+  fi
 fi
 
 # Energy stays local (docs/decisions/0008-energy-stays-local.md): asv.sh writes it under
 # .asv/energy/, so a track_energy_ value here was copied or written by hand.
 leaked=$(grep -rlaF "${kept[@]}" track_energy_ results || true)
 if [ -n "$leaked" ]; then
-    echo "results-commit: these hold track_energy_ results, which stay under .asv/energy/:" >&2
-    echo "$leaked" | sort -u >&2
-    exit 1
+  echo "results-commit: these hold track_energy_ results, which stay under .asv/energy/:" >&2
+  echo "$leaked" | sort -u >&2
+  exit 1
 fi
 
 # A fresh folder outside the repo: code in the box can write to .asv/, and could plant a
@@ -101,37 +101,37 @@ tree=$(mktemp -d)/results-branch
 trap 'git worktree remove --force "$tree" 2>/dev/null; rm -rf "$(dirname "$tree")"' EXIT
 git worktree prune
 if git rev-parse -q --verify refs/heads/results >/dev/null; then
-    git worktree add -q "$tree" results
-    if git rev-parse -q --verify refs/remotes/origin/results >/dev/null &&
-        ! git -C "$tree" merge -q --ff-only origin/results 2>/dev/null; then
-        if [ -z "$replay" ]; then
-            echo "results-commit: the local results branch and origin/results have diverged. Read git log results..origin/results: rebuild the local results branch from origin/results if that is a restore, else rerun with --replay" >&2
-            exit 1
-        fi
-        git worktree remove --force "$tree"
-        git worktree add -q --detach "$tree" origin/results
-        git -C "$tree" checkout -q results -- . ':!ro-crate-metadata.json'
-    else
-        replay=
+  git worktree add -q "$tree" results
+  if git rev-parse -q --verify refs/remotes/origin/results >/dev/null &&
+    ! git -C "$tree" merge -q --ff-only origin/results 2>/dev/null; then
+    if [ -z "$replay" ]; then
+      echo "results-commit: the local results branch and origin/results have diverged. Read git log results..origin/results: rebuild the local results branch from origin/results if that is a restore, else rerun with --replay" >&2
+      exit 1
     fi
+    git worktree remove --force "$tree"
+    git worktree add -q --detach "$tree" origin/results
+    git -C "$tree" checkout -q results -- . ':!ro-crate-metadata.json'
+  else
+    replay=
+  fi
 elif git rev-parse -q --verify refs/remotes/origin/results >/dev/null; then
-    git worktree add -q -b results "$tree" origin/results
+  git worktree add -q -b results "$tree" origin/results
 else
-    git worktree add -q --orphan -b results "$tree"
+  git worktree add -q --orphan -b results "$tree"
 fi
 
 # The RO-Crate is written again below, over every clone's results.
 rsync -r -t --checksum --no-links --include '*/' --exclude /ro-crate-metadata.json "${kept[@]}" --exclude '*' results/ "$tree/"
 git -C "$tree" add -A
 if git -C "$tree" diff --cached --quiet; then
-    nothing_new
+  nothing_new
 fi
 here=$(cd "$(dirname "$0")" && pwd)
 uv run --quiet --frozen --project "$here/.." python "$here/merge_results.py" "$tree"
 git -C "$tree" add -A
 # The merge can rebuild the committed files exactly; a new crate alone is nothing new.
 if git -C "$tree" diff --cached --quiet -- . ':!ro-crate-metadata.json'; then
-    nothing_new
+  nothing_new
 fi
 # A result the merge leaves different from the branch must say what machine and environment
 # timed it (scripts/fingerprints.py). After the merge, so an old local file whose cells the

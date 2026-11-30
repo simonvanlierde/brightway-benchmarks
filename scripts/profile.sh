@@ -11,15 +11,15 @@ subject=$1 case=$2
 shift 2
 pin='' packages='' params=''
 for a in "$@"; do
-    case $a in
-    release=*) pin="$subject==${a#release=}" ;;
-    with=*) packages="$packages ${a#with=}" ;;
-    ?*=*) params="$params $a" ;;
-    *)
-        echo "profile.sh: $a is not release=X, with=PACKAGE or NAME=VALUE" >&2
-        exit 2
-        ;;
-    esac
+  case $a in
+  release=*) pin="$subject==${a#release=}" ;;
+  with=*) packages="$packages ${a#with=}" ;;
+  ?*=*) params="$params $a" ;;
+  *)
+    echo "profile.sh: $a is not release=X, with=PACKAGE or NAME=VALUE" >&2
+    exit 2
+    ;;
+  esac
 done
 # On disk beside the uv cache, not in the tmpfs /tmp, whose pages count against the box memory.
 venv=$PWD/.asv/venvs/profile

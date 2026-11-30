@@ -25,23 +25,23 @@ unset PYTHONPATH
 : >"$out/suites.txt"
 failed=0
 for pkg in $packages; do
-    name=${pkg%%:*}
-    repo=${pkg#*:}
-    version=$(sed -n "s/^$name==//p" "$out/requirements.txt")
-    if [ -z "$version" ]; then
-        echo "$name not in the set" >>"$out/suites.txt"
-        failed=1
-        continue
-    fi
-    dir=$out/suites/$name
-    mkdir -p "$dir"
-    url=https://github.com/brightway-lca/$repo/archive/refs/tags
-    if ! curl --retry 3 --max-time 120 -fsSL -o "$dir.tar.gz" "$url/$version.tar.gz" && ! curl --retry 3 --max-time 120 -fsSL -o "$dir.tar.gz" "$url/v$version.tar.gz"; then
-        echo "$name $version no tag" >>"$out/suites.txt"
-        failed=1
-        continue
-    fi
-    "$py" - "$dir.tar.gz" "$dir" <<'EOF'
+  name=${pkg%%:*}
+  repo=${pkg#*:}
+  version=$(sed -n "s/^$name==//p" "$out/requirements.txt")
+  if [ -z "$version" ]; then
+    echo "$name not in the set" >>"$out/suites.txt"
+    failed=1
+    continue
+  fi
+  dir=$out/suites/$name
+  mkdir -p "$dir"
+  url=https://github.com/brightway-lca/$repo/archive/refs/tags
+  if ! curl --retry 3 --max-time 120 -fsSL -o "$dir.tar.gz" "$url/$version.tar.gz" && ! curl --retry 3 --max-time 120 -fsSL -o "$dir.tar.gz" "$url/v$version.tar.gz"; then
+    echo "$name $version no tag" >>"$out/suites.txt"
+    failed=1
+    continue
+  fi
+  "$py" - "$dir.tar.gz" "$dir" <<'EOF'
 import sys, tarfile
 from pathlib import PurePosixPath
 
@@ -52,26 +52,26 @@ with tarfile.open(sys.argv[1], "r:gz") as archive:
             member.name = str(PurePosixPath(*parts[1:]))
             archive.extract(member, path=sys.argv[2], filter="data")
 EOF
-    # pytest reads pytest.ini before the pyproject.toml beside it.
-    "$py" -c 'import sys, tomllib
+  # pytest reads pytest.ini before the pyproject.toml beside it.
+  "$py" -c 'import sys, tomllib
 pytest = tomllib.load(open(sys.argv[1], "rb")).get("tool", {}).get("pytest", {})
 paths = pytest.get("ini_options", {}).get("testpaths", ["tests"])
 print("[pytest]\ntestpaths =", *paths)' "$dir/pyproject.toml" >"$dir/pytest.ini"
-    set -f # node IDs hold [ ]
-    deselect=$(sed -n "s|^$name \([^ ]*\).*|--deselect \1|p" "$out/deselect.txt")
-    rc=0
-    # shellcheck disable=SC2086 # one word per --deselect and node ID
-    (cd "$dir" && "$py" -m pytest -p no:cacheprovider -rfE $deselect) >"$dir.log" 2>&1 || rc=$?
-    set +f
-    rm -rf "$dir" "$dir.tar.gz" # the log is what the artifact needs
-    cat "$dir.log"
-    if [ "$rc" = 0 ]; then
-        echo "$name $version passed" >>"$out/suites.txt"
-    else
-        echo "$name $version failed" >>"$out/suites.txt"
-        sed -nE 's/^(FAILED|ERROR) ([^ ]*).*/    \1 \2/p' "$dir.log" >>"$out/suites.txt"
-        failed=1
-    fi
+  set -f # node IDs hold [ ]
+  deselect=$(sed -n "s|^$name \([^ ]*\).*|--deselect \1|p" "$out/deselect.txt")
+  rc=0
+  # shellcheck disable=SC2086 # one word per --deselect and node ID
+  (cd "$dir" && "$py" -m pytest -p no:cacheprovider -rfE $deselect) >"$dir.log" 2>&1 || rc=$?
+  set +f
+  rm -rf "$dir" "$dir.tar.gz" # the log is what the artifact needs
+  cat "$dir.log"
+  if [ "$rc" = 0 ]; then
+    echo "$name $version passed" >>"$out/suites.txt"
+  else
+    echo "$name $version failed" >>"$out/suites.txt"
+    sed -nE 's/^(FAILED|ERROR) ([^ ]*).*/    \1 \2/p' "$dir.log" >>"$out/suites.txt"
+    failed=1
+  fi
 done
 cat "$out/suites.txt"
 exit "$failed"

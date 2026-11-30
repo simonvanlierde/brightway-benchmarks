@@ -23,8 +23,8 @@ asv() { uvx --quiet --from asv==0.6.6 --with asv-runner==0.2.5 --with py-rattler
 # One run per subject at a time: two would rebuild the same environments under each other.
 exec 9>".asv/$subject.lock"
 flock -n 9 || {
-    echo "asv.sh: another $subject run holds .asv/$subject.lock" >&2
-    exit 1
+  echo "asv.sh: another $subject run holds .asv/$subject.lock" >&2
+  exit 1
 }
 
 # The config asv reads: the solver environments filtered by BWBENCH_SOLVERS, and
@@ -38,7 +38,7 @@ printed=$(BWBENCH_SOLVERS=${BWBENCH_SOLVERS:-$default} python3 scripts/asv_conf.
 stack=${printed%% *} results=${printed#* }
 
 grep -qs "\"$machine\"" "$HOME/.asv-machine.json" ||
-    asv machine --yes --machine "$machine" --config "$conf" >/dev/null
+  asv machine --yes --machine "$machine" --config "$conf" >/dev/null
 # The klu and umfpack-T entries set BWBENCH_SOLVER in their own env. One left in the caller's
 # shell would reach every environment and patch the stock umfpack one without a word.
 unset BWBENCH_SOLVER
@@ -58,55 +58,58 @@ esac
 # Record what each environment holds next to the results: a lock file, or for conda a versions
 # file. asv reinstalls only the subject per commit, so this is the state after the last commit it installed.
 if [ "$cmd" = run ]; then
-    mkdir -p "$out"
-    for info in .asv/env/"$subject"/*/asv-env-info.json; do
-        [ -e "$info" ] || continue
-        env=$(dirname "$info")
-        # A folder of an older stack is no longer used, and its packages are not what ran.
-        grep -q "\"BWBENCH_STACK\": *\"$stack\"" "$info" || continue
-        # A folder whose interpreter is gone (uv's own Python, deleted with a cleaned uv cache)
-        # did not run in this call either.
-        [ -x "$env/bin/python" ] || continue
-        # A conda environment has no lock: its versions file lists its packages as
-        # name-version-build (the build names the BLAS). PEP 751 describes PyPI files only.
-        if [ -d "$env/conda-meta" ]; then
-            {
-                cat "$info" && echo && "$env/bin/python" -m pip freeze
-                for pkg in "$env"/conda-meta/*.json; do basename "$pkg" .json; done
-            } >"$out/versions-${env##*/}.txt"
-            continue
-        fi
-        # A PyPI environment: a PEP 751 lock file, with each package's index URL and hashes. The subject
-        # is left out: asv built it from the commit its result names, which need not be a release.
-        # asv names environment folders by a hex hash, which PEP 751's "pylock.<name>.toml" allows.
-        lock=$out/pylock.${env##*/}.toml
-        # Frozen to a file first: a failed pip freeze would otherwise compile an empty, valid lock.
-        frozen=$(mktemp)
-        "$env/bin/python" -m pip freeze >"$frozen" || status=1
-        grep -iv "^${subject}[ =@]" "$frozen" |
-            uv pip compile --quiet --no-deps --python "$env/bin/python" --no-header -o "$lock" - ||
-            status=1
-        rm -f "$frozen"
-    done
-    # Every result file this run wrote carries its environment's fingerprint (src/bwbench/fingerprint.py),
-    # which results-commit requires. After the lock files: the fingerprint holds the lock's checksum.
-    find "$out" -newer "$start" -name '*-*.json' -exec python3 scripts/fingerprints.py stamp ".asv/env/$subject" "$start" {} + ||
-        status=1
-    # Which bwbench commit wrote which file, by checksum. run_crate.py gives each file the newest
-    # record that lists its content, so this holds after results-commit merges several clones.
-    # box.sh passes the commit in: in a worktree, git cannot reach .git from inside the box.
-    commit=${BWBENCH_COMMIT:-$(git rev-parse HEAD 2>/dev/null || echo unknown)}
-    {
-        echo "commit $commit"
-        generator=$(sed -n 's/^GENERATOR_VERSION = "\(.*\)"$/\1/p' src/bwbench/profiles.py)
-        [ -n "$generator" ] || { echo "asv.sh: no GENERATOR_VERSION in src/bwbench/profiles.py" >&2; exit 1; }
-        echo "generator $generator"
-        find "$results" -type f -newer "$start" ! -name 'bwbench-run-*' -exec sha256sum {} +
-    } >"$out/bwbench-run-$(date -u +%Y%m%dT%H%M%SZ)-$(echo "$commit" | cut -c1-12).txt"
-    # What ran, as one RO-Crate over every subject. It sits above the subjects' asv folders,
-    # where asv looks for no results.
-    flock .asv/crate.lock uv run --quiet --no-project python scripts/run_crate.py "$(dirname "$results")" ||
-        status=1
+  mkdir -p "$out"
+  for info in .asv/env/"$subject"/*/asv-env-info.json; do
+    [ -e "$info" ] || continue
+    env=$(dirname "$info")
+    # A folder of an older stack is no longer used, and its packages are not what ran.
+    grep -q "\"BWBENCH_STACK\": *\"$stack\"" "$info" || continue
+    # A folder whose interpreter is gone (uv's own Python, deleted with a cleaned uv cache)
+    # did not run in this call either.
+    [ -x "$env/bin/python" ] || continue
+    # A conda environment has no lock: its versions file lists its packages as
+    # name-version-build (the build names the BLAS). PEP 751 describes PyPI files only.
+    if [ -d "$env/conda-meta" ]; then
+      {
+        cat "$info" && echo && "$env/bin/python" -m pip freeze
+        for pkg in "$env"/conda-meta/*.json; do basename "$pkg" .json; done
+      } >"$out/versions-${env##*/}.txt"
+      continue
+    fi
+    # A PyPI environment: a PEP 751 lock file, with each package's index URL and hashes. The subject
+    # is left out: asv built it from the commit its result names, which need not be a release.
+    # asv names environment folders by a hex hash, which PEP 751's "pylock.<name>.toml" allows.
+    lock=$out/pylock.${env##*/}.toml
+    # Frozen to a file first: a failed pip freeze would otherwise compile an empty, valid lock.
+    frozen=$(mktemp)
+    "$env/bin/python" -m pip freeze >"$frozen" || status=1
+    grep -iv "^${subject}[ =@]" "$frozen" |
+      uv pip compile --quiet --no-deps --python "$env/bin/python" --no-header -o "$lock" - ||
+      status=1
+    rm -f "$frozen"
+  done
+  # Every result file this run wrote carries its environment's fingerprint (src/bwbench/fingerprint.py),
+  # which results-commit requires. After the lock files: the fingerprint holds the lock's checksum.
+  find "$out" -newer "$start" -name '*-*.json' -exec python3 scripts/fingerprints.py stamp ".asv/env/$subject" "$start" {} + ||
+    status=1
+  # Which bwbench commit wrote which file, by checksum. run_crate.py gives each file the newest
+  # record that lists its content, so this holds after results-commit merges several clones.
+  # box.sh passes the commit in: in a worktree, git cannot reach .git from inside the box.
+  commit=${BWBENCH_COMMIT:-$(git rev-parse HEAD 2>/dev/null || echo unknown)}
+  {
+    echo "commit $commit"
+    generator=$(sed -n 's/^GENERATOR_VERSION = "\(.*\)"$/\1/p' src/bwbench/profiles.py)
+    [ -n "$generator" ] || {
+      echo "asv.sh: no GENERATOR_VERSION in src/bwbench/profiles.py" >&2
+      exit 1
+    }
+    echo "generator $generator"
+    find "$results" -type f -newer "$start" ! -name 'bwbench-run-*' -exec sha256sum {} +
+  } >"$out/bwbench-run-$(date -u +%Y%m%dT%H%M%SZ)-$(echo "$commit" | cut -c1-12).txt"
+  # What ran, as one RO-Crate over every subject. It sits above the subjects' asv folders,
+  # where asv looks for no results.
+  flock .asv/crate.lock uv run --quiet --no-project python scripts/run_crate.py "$(dirname "$results")" ||
+    status=1
 fi
 rm -f "$start"
 exit $status

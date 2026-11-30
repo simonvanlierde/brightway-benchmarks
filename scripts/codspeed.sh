@@ -25,15 +25,15 @@ out=.asv/codspeed/$subject
 rm -rf "$out" && mkdir -p "$out"
 uv pip freeze --python "$venv/bin/python" >"$out/freeze.txt"
 PATH=$shim:$venv/bin:$PATH PYTHONPATH=benchmarks codspeed run --mode simulation --skip-upload \
-    --profile-folder "/src/$out" -- \
-    pytest -p no:cacheprovider --rootdir benchmarks/codspeed "benchmarks/codspeed/test_$subject.py" --codspeed -v
+  --profile-folder "/src/$out" -- \
+  pytest -p no:cacheprovider --rootdir benchmarks/codspeed "benchmarks/codspeed/test_$subject.py" --codspeed -v
 
 # Instructions per benchmark, from the callgrind files. pytest-codspeed 5.0.3 reports
 # "0 benchmarked" for pedantic benchmarks, which it does measure.
 awk '/^desc: Trigger: Client Request: benchmarks/ { sub(/^desc: Trigger: Client Request: /, ""); name = $0 }
      /^totals:/ { if (name != "") printf "%d\t%s\n", $2, name; name = "" }' "$out"/[0-9]*.out >"$out/instructions.tsv"
 [ -s "$out/instructions.tsv" ] || {
-    echo "codspeed: no instruction counts" >&2
-    exit 1
+  echo "codspeed: no instruction counts" >&2
+  exit 1
 }
 cat "$out/instructions.tsv"

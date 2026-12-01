@@ -129,9 +129,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/32/6b/61fafac04ca2c19
 
 [[packages]]
 name = "bw2calc"
-version = "4.1.0"
-sdist = { url = "https://files.pythonhosted.org/packages/04/ae/d4bd021f0702c06769ecc36dbfd8d87f4b855d3bc70acfda1520d42763a4/bw2calc-4.1.0.tar.gz", upload-time = 2026-11-30T13:17:46Z, size = 145607, hashes = { sha256 = "06b550ae31bbfc7a70bcb561bfd7e8be56682dd532567e83664a0f13312d4c64" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/3c/43/9cd8e48b442cd3ec0f8203e613bcf30ea1f2d87476014b3f3b9744f77405/bw2calc-4.1.0-py3-none-any.whl", upload-time = 2026-11-30T13:17:44Z, size = 82003, hashes = { sha256 = "fa06fd0205a6a6cc08e52846042d2208e0f43dbdd67e8a4514237255f6b427d0" } }]
+version = "4.2.0"
+sdist = { url = "https://files.pythonhosted.org/packages/87/1c/8cd8ad62706bab5fc7c9c3b62e6dfbb1ff9b80194e5499b9f1b10638cc5e/bw2calc-4.2.0.tar.gz", upload-time = 2026-11-30T20:19:11Z, size = 148067, hashes = { sha256 = "a49d741aa9e7b3ab9f8d482e53e17db925a5688e431d3e791087a7924c10cca2" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/06/88/65a927fa1d6a03e80b0fdf808b1fc9b9e2f49f28f28ed772f8a473152b98/bw2calc-4.2.0-py3-none-any.whl", upload-time = 2026-11-30T20:19:10Z, size = 82921, hashes = { sha256 = "bdb0923652884f97d4c9a8cf1a1b252878fd6f903849e34e95a90274c4c6d5fa" } }]
 
 [[packages]]
 name = "bw2data"
@@ -195,9 +195,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/18/86/1fa1eb651ca26bb
 
 [[packages]]
 name = "dynamic-characterization"
-version = "1.4.3"
-sdist = { url = "https://files.pythonhosted.org/packages/81/f7/18c2d477d521294736f2f4cf191eba43f8afc3ff47f555e35f4c242cb1ee/dynamic_characterization-1.4.3.tar.gz", upload-time = 2026-09-21T21:32:48Z, size = 1209909, hashes = { sha256 = "e0d93e7b7d98046bbd7fd0665bb83a38a3b8fb1a7a79dee79b9d8006ba4e6b25" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/b4/87/885e9156683f024c4d5a4e925b5155eaf9ff920ccfede31d4554b8b29134/dynamic_characterization-1.4.3-py3-none-any.whl", upload-time = 2026-09-21T21:32:46Z, size = 1267681, hashes = { sha256 = "bec868376d013ad635bd4345c5c74c37c189f0ca35845f4ad0b0d9ce9001b0df" } }]
+version = "2.0.0"
+sdist = { url = "https://files.pythonhosted.org/packages/26/97/8119a08816a4cefac49dfbdef5e4cab21ddcb63128bcea43901be56a6299/dynamic_characterization-2.0.0.tar.gz", upload-time = 2026-12-01T11:34:00Z, size = 327731, hashes = { sha256 = "97774f63a7b1f6c1f3df0f402bf4dc82e7927663b6f481e310e7edcaaeb9ea9f" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/52/6c/a21fc9f429f2fea46a062f389528cbdcd0ce8017cbcf15029380bd19bf72/dynamic_characterization-2.0.0-py3-none-any.whl", upload-time = 2026-12-01T11:33:59Z, size = 375047, hashes = { sha256 = "062dd4428d7f7ce256c3df26bea02003b66f3ef15414a4f7a2b4f077793f60a3" } }]
 
 [[packages]]
 name = "ecoinvent-interface"
@@ -789,9 +789,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/41/a4/ee0bdba1d1e98db
 
 [[packages]]
 name = "soupsieve"
-version = "4.1.3"
-sdist = { url = "https://files.pythonhosted.org/packages/82/77/d59ca6aa338bdd8d880234d15b7c466cb176e44502899a9df81ba2e13cd0/soupsieve-4.1.3.tar.gz", upload-time = 2026-11-20T12:58:27Z, size = 181564, hashes = { sha256 = "13f70186c8f40bf8d0ff7bbab09a18fb149600b465269207b5e5b588f55fda08" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/f6/f7/be207468cac6ad79389f36cf1fce4f2836960df91659979ec486c727bb2e/soupsieve-4.1.3-py3-none-any.whl", upload-time = 2026-11-20T12:58:26Z, size = 59792, hashes = { sha256 = "7a390d1a57d1ab7bb228531e9b8a750a5ebf87db774e0ef6faeeac057d22a5bf" } }]
+version = "4.1.4"
+sdist = { url = "https://files.pythonhosted.org/packages/0c/68/ea74670eae744f7da505778c4e555dbd7b59bf4458342f56fded9fac09f0/soupsieve-4.1.4.tar.gz", upload-time = 2026-12-01T16:02:51Z, size = 189763, hashes = { sha256 = "9f12cb9fabef3bbde8eea07539412512960fe2320d67834b3c5be71d9aea522f" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/e6/50/3ff53ec2d16bac3a7b21def7c2773a32a5aebe45d01c6adf96b685cb6504/soupsieve-4.1.4-py3-none-any.whl", upload-time = 2026-12-01T16:02:49Z, size = 62119, hashes = { sha256 = "03bbb16915c1e13a4746fdc84a97e5999888aae3208516604d7bfc786aba0aef" } }]
 
 [[packages]]
 name = "sparqlwrapper"

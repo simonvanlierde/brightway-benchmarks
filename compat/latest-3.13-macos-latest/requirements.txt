@@ -14,7 +14,7 @@ bw-simapro-csv==0.5
 bw-temporalis==1.4.0
 bw-timex==1.4.1
 bw2analyzer==0.11.8
-bw2calc==4.1.0
+bw2calc==4.2.0
 bw2data==4.8
 bw2io==0.9.17
 bw2parameters==1.1.0
@@ -26,7 +26,7 @@ contourpy==1.4.0
 cycler==0.12.1
 deepdiff==9.2.1
 deprecated==3.0.1
-dynamic-characterization==1.4.3
+dynamic-characterization==2.0.0
 ecoinvent-interface==3.1
 et-xmlfile==2.0.0
 executing==2.3.0
@@ -61,7 +61,7 @@ numpy==2.5.5
 openpyxl==3.1.5
 orderly-set==5.5.0
 packaging==26.4
-pandas==3.1.1
+pandas==3.1.2
 parso==0.8.7
 peewee==4.5.3
 pexpect==4.9.0
@@ -90,7 +90,7 @@ python-dotenv==1.2.4
 pyxlsb==1.0.10
 randonneur==0.7.2
 randonneur-data==0.8
-rapidfuzz==3.14.6
+rapidfuzz==3.14.7
 rdflib==7.6.0
 referencing==0.37.0
 requests==2.34.2

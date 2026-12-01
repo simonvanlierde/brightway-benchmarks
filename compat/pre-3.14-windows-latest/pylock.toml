@@ -93,9 +93,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/32/6b/61fafac04ca2c19
 
 [[packages]]
 name = "bw2calc"
-version = "4.1.0"
-sdist = { url = "https://files.pythonhosted.org/packages/04/ae/d4bd021f0702c06769ecc36dbfd8d87f4b855d3bc70acfda1520d42763a4/bw2calc-4.1.0.tar.gz", upload-time = 2026-11-30T13:17:46Z, size = 145607, hashes = { sha256 = "06b550ae31bbfc7a70bcb561bfd7e8be56682dd532567e83664a0f13312d4c64" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/3c/43/9cd8e48b442cd3ec0f8203e613bcf30ea1f2d87476014b3f3b9744f77405/bw2calc-4.1.0-py3-none-any.whl", upload-time = 2026-11-30T13:17:44Z, size = 82003, hashes = { sha256 = "fa06fd0205a6a6cc08e52846042d2208e0f43dbdd67e8a4514237255f6b427d0" } }]
+version = "4.2.0"
+sdist = { url = "https://files.pythonhosted.org/packages/87/1c/8cd8ad62706bab5fc7c9c3b62e6dfbb1ff9b80194e5499b9f1b10638cc5e/bw2calc-4.2.0.tar.gz", upload-time = 2026-11-30T20:19:11Z, size = 148067, hashes = { sha256 = "a49d741aa9e7b3ab9f8d482e53e17db925a5688e431d3e791087a7924c10cca2" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/06/88/65a927fa1d6a03e80b0fdf808b1fc9b9e2f49f28f28ed772f8a473152b98/bw2calc-4.2.0-py3-none-any.whl", upload-time = 2026-11-30T20:19:10Z, size = 82921, hashes = { sha256 = "bdb0923652884f97d4c9a8cf1a1b252878fd6f903849e34e95a90274c4c6d5fa" } }]
 
 [[packages]]
 name = "bw2data"
@@ -175,9 +175,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/82/f0/07de837adfa09d5
 
 [[packages]]
 name = "dynamic-characterization"
-version = "1.4.3"
-sdist = { url = "https://files.pythonhosted.org/packages/81/f7/18c2d477d521294736f2f4cf191eba43f8afc3ff47f555e35f4c242cb1ee/dynamic_characterization-1.4.3.tar.gz", upload-time = 2026-09-21T21:32:48Z, size = 1209909, hashes = { sha256 = "e0d93e7b7d98046bbd7fd0665bb83a38a3b8fb1a7a79dee79b9d8006ba4e6b25" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/b4/87/885e9156683f024c4d5a4e925b5155eaf9ff920ccfede31d4554b8b29134/dynamic_characterization-1.4.3-py3-none-any.whl", upload-time = 2026-09-21T21:32:46Z, size = 1267681, hashes = { sha256 = "bec868376d013ad635bd4345c5c74c37c189f0ca35845f4ad0b0d9ce9001b0df" } }]
+version = "2.0.0"
+sdist = { url = "https://files.pythonhosted.org/packages/26/97/8119a08816a4cefac49dfbdef5e4cab21ddcb63128bcea43901be56a6299/dynamic_characterization-2.0.0.tar.gz", upload-time = 2026-12-01T11:34:00Z, size = 327731, hashes = { sha256 = "97774f63a7b1f6c1f3df0f402bf4dc82e7927663b6f481e310e7edcaaeb9ea9f" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/52/6c/a21fc9f429f2fea46a062f389528cbdcd0ce8017cbcf15029380bd19bf72/dynamic_characterization-2.0.0-py3-none-any.whl", upload-time = 2026-12-01T11:33:59Z, size = 375047, hashes = { sha256 = "062dd4428d7f7ce256c3df26bea02003b66f3ef15414a4f7a2b4f077793f60a3" } }]
 
 [[packages]]
 name = "ecoinvent-interface"
@@ -403,9 +403,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f
 
 [[packages]]
 name = "pandas"
-version = "3.1.1"
-sdist = { url = "https://files.pythonhosted.org/packages/17/ca/24c6bc92aca3d366146358e47f1d374c0e1a50763ef226fc71eff20a63fb/pandas-3.1.1.tar.gz", upload-time = 2026-11-04T15:08:01Z, size = 5936163, hashes = { sha256 = "05fed3e3b7c99b226f160e29d7d6cb7ef39638c758cbfe42b3f24ba34f04b859" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/c8/ea/c002d6c9ec0ab90b82eb4ff3d23816dc4e0ccf77821abb11bb78b9d9df1c/pandas-3.1.1-cp314-cp314-win_amd64.whl", upload-time = 2026-11-04T15:06:52Z, size = 10888164, hashes = { sha256 = "fdd87cf4d59a3c45f17af6ec965d0bd10b9f15e1b5082d2da11a577439551bcd" } }]
+version = "3.1.2"
+sdist = { url = "https://files.pythonhosted.org/packages/8e/1c/c72c50f6da0283a55096f004c67ecf8f4523eae4dc97fe2b124332ba58f6/pandas-3.1.2.tar.gz", upload-time = 2026-11-30T17:15:19Z, size = 5939817, hashes = { sha256 = "66c6613dbc2b5e47c1e716d8b74e78849e19ec8ef61b60d4752e725bf61e758b" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/73/b5/b576756829e1d28782e23486c42c1609add406a716daa4caff4b453efff6/pandas-3.1.2-cp314-cp314-win_amd64.whl", upload-time = 2026-11-30T17:14:02Z, size = 10813635, hashes = { sha256 = "0849f0025cac1a7f08f0a30c1896893b20fdd2254941b1b62c34a95de0ac65a6" } }]
 
 [[packages]]
 name = "parso"
@@ -571,9 +571,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/01/c6/ca0ffa56004caa0
 
 [[packages]]
 name = "rapidfuzz"
-version = "3.14.6"
-sdist = { url = "https://files.pythonhosted.org/packages/18/97/226c43b7b5d957bc3840ed52ea99eed261f99834c4619be7a4742cbaeafa/rapidfuzz-3.14.6.tar.gz", upload-time = 2026-08-30T21:45:51Z, size = 57955060, hashes = { sha256 = "e13a8160d017b499ec7a2fa9d0ce1ae2e7377080815785819f966fb235d4eb60" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/57/8d/3ea3bf93a2f22858e1b1298126db35cbf58592d05571ca757f2f16071b17/rapidfuzz-3.14.6-cp314-cp314-win_amd64.whl", upload-time = 2026-08-30T21:43:56Z, size = 1783090, hashes = { sha256 = "41ee893c4d7d0fb1844f6cad966540a833784b3bad2c239a0d80195d9231cef4" } }]
+version = "3.14.7"
+sdist = { url = "https://files.pythonhosted.org/packages/9a/60/4556b7bbb1481b7dd6e74c5d6cade032a50eb9f85e755f006d7d9ab474f0/rapidfuzz-3.14.7.tar.gz", upload-time = 2026-12-01T20:15:26Z, size = 67704714, hashes = { sha256 = "a4d1f23f117ba0a74ad0fa68451fe0b823900554231370b9d1e6d5fb2642deec" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/70/af/3f44d30d2097768b1ca2bc15ca1beb26c0b8d23260d6ff5bcbe71e9ae1c7/rapidfuzz-3.14.7-cp314-cp314-win_amd64.whl", upload-time = 2026-12-01T20:13:48Z, size = 1748933, hashes = { sha256 = "7951e2b5cb245cafa177948ac2a2a462458ce86816af59dc1e6682bfc173ce8a" } }]
 
 [[packages]]
 name = "rdflib"

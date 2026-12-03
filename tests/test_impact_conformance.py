@@ -5,7 +5,9 @@ import json
 import runpy
 from decimal import Decimal
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
+from unittest import TestCase
 
 FIXTURES = Path(__file__).parent / "fixtures" / "impact-conformance"
 CONTRACT_DIGEST = "fa32e3df5862fcdcb5487dfd12e5b13600c41589cf4213da63165d48a7e87234"
@@ -70,11 +72,15 @@ def refusal(
     return next((reason for ok, reason in checks if not ok), None)
 
 
+def load_pinned_base(path: Path) -> dict[str, Any]:
+    contents = path.read_bytes()
+    assert hashlib.sha256(contents).hexdigest() == CONTRACT_DIGEST, "v1.json digest does not match the pinned contract"
+    return json.loads(contents, parse_float=Decimal)
+
+
 def test_pinned_impact_contract() -> None:
     """Match expected outcomes with an independent fixture reader and scale check."""
-    contents = (FIXTURES / "v1.json").read_bytes()
-    assert hashlib.sha256(contents).hexdigest() == CONTRACT_DIGEST
-    fixture = json.loads(contents, parse_float=Decimal)
+    fixture = load_pinned_base(FIXTURES / "v1.json")
     assert fixture["contract_version"] == "0.2-pilot.1"
     aliases = {identity(alias): alias for alias in fixture["aliases"]}
     assert len(aliases) == len(fixture["aliases"])
@@ -126,19 +132,32 @@ def test_round_log_evidence() -> None:
 
 
 def test_pinned_supplement_refusals() -> None:
+    check_pinned_supplement(FIXTURES / "v1.json")
+
+
+def check_pinned_supplement(base: Path) -> None:
     contents = (FIXTURES / "v2.json").read_bytes()
     assert hashlib.sha256(contents).hexdigest() == SUPPLEMENT_DIGEST
     supplement = json.loads(contents)
     assert supplement["fixture_version"] == 2
     assert supplement["extends_sha256"] == CONTRACT_DIGEST
-    original = json.loads((FIXTURES / "v1.json").read_bytes())
+    original = load_pinned_base(base)
     aliases = {identity(alias): alias for alias in original["aliases"]}
     for case in supplement["refusals"]:
         assert refusal(case["source"], case["target"], aliases) == case["reason"], case["case_id"]
 
 
+def test_supplement_rejects_modified_base_when_run_alone() -> None:
+    with TemporaryDirectory() as directory:
+        base = Path(directory) / "v1.json"
+        base.write_bytes((FIXTURES / "v1.json").read_bytes() + b"\n")
+        # Keep the standalone fixture check runnable without pytest.
+        with TestCase().assertRaisesRegex(AssertionError, r"v1\.json digest does not match the pinned contract"):  # noqa: PT027
+            check_pinned_supplement(base)
+
+
 def test_refuse_source_metadata_that_conflicts_with_an_alias() -> None:
-    document = json.loads((FIXTURES / "v1.json").read_bytes())
+    document = load_pinned_base(FIXTURES / "v1.json")
     aliases = {identity(alias): alias for alias in document["aliases"]}
     source, target = (document["profiles"][key] for key in ("100", "grams"))
     for field, value, reason in (
@@ -153,4 +172,5 @@ if __name__ == "__main__":
     test_pinned_impact_contract()
     test_round_log_evidence()
     test_pinned_supplement_refusals()
+    test_supplement_rejects_modified_base_when_run_alone()
     test_refuse_source_metadata_that_conflicts_with_an_alias()

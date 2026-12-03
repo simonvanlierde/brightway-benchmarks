@@ -1,0 +1,165 @@
+{
+  "fixture_version": 2,
+  "contract_version": "0.2-pilot.1",
+  "extends_sha256": "fa32e3df5862fcdcb5487dfd12e5b13600c41589cf4213da63165d48a7e87234",
+  "refusals": [
+    {
+      "case_id": "unknown-unit-spelling",
+      "source": {
+        "source_system": "synthetic",
+        "source_release": "1",
+        "source_id": "100",
+        "source_label": "GWP (100 years)",
+        "source_unit": "mg{CO2-eq}",
+        "ucum_code": "kg{CO2-eq}",
+        "provenance": "https://example.org/impact-pilot/observation/100",
+        "functional_unit": "one completed run",
+        "boundary": "operational electricity"
+      },
+      "target": {
+        "source_system": "synthetic",
+        "source_release": "1",
+        "source_id": "100",
+        "source_label": "GWP (100 years)",
+        "source_unit": "g CO₂e",
+        "ucum_code": "g{CO2-eq}",
+        "provenance": "https://example.org/impact-pilot/observation/100",
+        "functional_unit": "one completed run",
+        "boundary": "operational electricity"
+      },
+      "reason": "unit_mismatch"
+    },
+    {
+      "case_id": "blank-boundary",
+      "source": {
+        "source_system": "synthetic",
+        "source_release": "1",
+        "source_id": "100",
+        "source_label": "GWP (100 years)",
+        "source_unit": "kg CO₂e",
+        "ucum_code": "kg{CO2-eq}",
+        "provenance": "https://example.org/impact-pilot/observation/100",
+        "functional_unit": "one completed run",
+        "boundary": " "
+      },
+      "target": {
+        "source_system": "synthetic",
+        "source_release": "1",
+        "source_id": "100",
+        "source_label": "GWP (100 years)",
+        "source_unit": "g CO₂e",
+        "ucum_code": "g{CO2-eq}",
+        "provenance": "https://example.org/impact-pilot/observation/100",
+        "functional_unit": "one completed run",
+        "boundary": " "
+      },
+      "reason": "boundary_mismatch"
+    },
+    {
+      "case_id": "blank-functional-unit",
+      "source": {
+        "source_system": "synthetic",
+        "source_release": "1",
+        "source_id": "100",
+        "source_label": "GWP (100 years)",
+        "source_unit": "kg CO₂e",
+        "ucum_code": "kg{CO2-eq}",
+        "provenance": "https://example.org/impact-pilot/observation/100",
+        "functional_unit": " ",
+        "boundary": "operational electricity"
+      },
+      "target": {
+        "source_system": "synthetic",
+        "source_release": "1",
+        "source_id": "100",
+        "source_label": "GWP (100 years)",
+        "source_unit": "g CO₂e",
+        "ucum_code": "g{CO2-eq}",
+        "provenance": "https://example.org/impact-pilot/observation/100",
+        "functional_unit": " ",
+        "boundary": "operational electricity"
+      },
+      "reason": "functional_unit_mismatch"
+    },
+    {
+      "case_id": "omitted-source-release",
+      "source": {
+        "source_system": "synthetic",
+        "source_id": "100",
+        "source_label": "GWP (100 years)",
+        "source_unit": "kg CO₂e",
+        "ucum_code": "kg{CO2-eq}",
+        "provenance": "https://example.org/impact-pilot/observation/100",
+        "functional_unit": "one completed run",
+        "boundary": "operational electricity"
+      },
+      "target": {
+        "source_system": "synthetic",
+        "source_release": "1",
+        "source_id": "100",
+        "source_label": "GWP (100 years)",
+        "source_unit": "g CO₂e",
+        "ucum_code": "g{CO2-eq}",
+        "provenance": "https://example.org/impact-pilot/observation/100",
+        "functional_unit": "one completed run",
+        "boundary": "operational electricity"
+      },
+      "reason": "unresolved_identity"
+    },
+    {
+      "case_id": "omitted-source-id",
+      "source": {
+        "source_system": "synthetic",
+        "source_release": "1",
+        "source_label": "GWP (100 years)",
+        "source_unit": "kg CO₂e",
+        "ucum_code": "kg{CO2-eq}",
+        "provenance": "https://example.org/impact-pilot/observation/100",
+        "functional_unit": "one completed run",
+        "boundary": "operational electricity"
+      },
+      "target": {
+        "source_system": "synthetic",
+        "source_release": "1",
+        "source_id": "100",
+        "source_label": "GWP (100 years)",
+        "source_unit": "g CO₂e",
+        "ucum_code": "g{CO2-eq}",
+        "provenance": "https://example.org/impact-pilot/observation/100",
+        "functional_unit": "one completed run",
+        "boundary": "operational electricity"
+      },
+      "reason": "unresolved_identity"
+    },
+    {
+      "case_id": "omitted-boundary",
+      "source": {
+        "source_system": "synthetic",
+        "source_release": "1",
+        "source_id": "100",
+        "source_label": "GWP (100 years)",
+        "source_unit": "kg CO₂e",
+        "ucum_code": "kg{CO2-eq}",
+        "provenance": "https://example.org/impact-pilot/observation/100",
+        "functional_unit": "one completed run"
+      },
+      "target": {
+        "source_system": "synthetic",
+        "source_release": "1",
+        "source_id": "100",
+        "source_label": "GWP (100 years)",
+        "source_unit": "g CO₂e",
+        "ucum_code": "g{CO2-eq}",
+        "provenance": "https://example.org/impact-pilot/observation/100",
+        "functional_unit": "one completed run",
+        "boundary": "operational electricity"
+      },
+      "reason": "boundary_mismatch"
+    }
+  ],
+  "legacy_projection_mutations": [
+    "value",
+    "source_unit",
+    "provenance"
+  ]
+}

@@ -379,6 +379,17 @@ biosphere3's, and each file is scanned before it is zipped: a UUID that is not n
 build. Uploading stays a manual step: create a new version of the record, check the DataCite
 fields, then publish.
 
+## Replay the synthetic impact contract
+
+Run `python3 tests/test_impact_conformance.py` from the checkout. The fixture
+pins ecotally's `0.2-pilot.1` contract by SHA-256. The test checks the allowed
+scaling and all refusal reasons without importing ecotally, Brightway or Pint.
+A digest-pinned v2 supplement checks unfamiliar unit spellings, incomplete
+source keys and missing or blank scope without altering v1. The test also
+runs the energy summary on two synthetic round-log samples and checks the
+above-idle result, sample range and input digest. It does not write
+a benchmark result or change the energy history policy.
+
 ## Environment variables
 
 `scripts/box.sh` passes every `BWBENCH_*` variable into the box.

@@ -1,0 +1,476 @@
+{
+  "contract_version": "0.2-pilot.1",
+  "aliases": [
+    {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "100",
+      "quantity_kind": "https://example.org/impact-pilot/characterised-impact",
+      "category": "climate_change",
+      "indicator": "https://example.org/impact-pilot/gwp100",
+      "indicator_version": "1",
+      "implementation": "https://example.org/impact-pilot/implementation/A",
+      "ucum_codes": [
+        "kg{CO2-eq}",
+        "g{CO2-eq}"
+      ]
+    },
+    {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "20",
+      "quantity_kind": "https://example.org/impact-pilot/characterised-impact",
+      "category": "climate_change",
+      "indicator": "https://example.org/impact-pilot/gwp20",
+      "indicator_version": "1",
+      "implementation": "https://example.org/impact-pilot/implementation/A",
+      "ucum_codes": [
+        "kg{CO2-eq}",
+        "g{CO2-eq}"
+      ]
+    },
+    {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "100-B",
+      "quantity_kind": "https://example.org/impact-pilot/characterised-impact",
+      "category": "climate_change",
+      "indicator": "https://example.org/impact-pilot/gwp100",
+      "indicator_version": "1",
+      "implementation": "https://example.org/impact-pilot/implementation/B",
+      "ucum_codes": [
+        "kg{CO2-eq}",
+        "g{CO2-eq}"
+      ]
+    },
+    {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "100-v2",
+      "quantity_kind": "https://example.org/impact-pilot/characterised-impact",
+      "category": "climate_change",
+      "indicator": "https://example.org/impact-pilot/gwp100",
+      "indicator_version": "2",
+      "implementation": "https://example.org/impact-pilot/implementation/A",
+      "ucum_codes": [
+        "kg{CO2-eq}",
+        "g{CO2-eq}"
+      ]
+    },
+    {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "cancer",
+      "quantity_kind": "https://example.org/impact-pilot/characterised-impact",
+      "category": "human_toxicity_cancer",
+      "indicator": "https://example.org/impact-pilot/ef-cancer",
+      "indicator_version": "1",
+      "implementation": "https://example.org/impact-pilot/implementation/A",
+      "ucum_codes": [
+        "{CTUh}"
+      ]
+    },
+    {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "noncancer",
+      "quantity_kind": "https://example.org/impact-pilot/characterised-impact",
+      "category": "human_toxicity_non_cancer",
+      "indicator": "https://example.org/impact-pilot/ef-noncancer",
+      "indicator_version": "1",
+      "implementation": "https://example.org/impact-pilot/implementation/A",
+      "ucum_codes": [
+        "{CTUh}"
+      ]
+    },
+    {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "volume",
+      "quantity_kind": "https://example.org/impact-pilot/physical-volume",
+      "category": "water",
+      "indicator": "https://example.org/impact-pilot/water-volume",
+      "indicator_version": "1",
+      "implementation": "https://example.org/impact-pilot/implementation/A",
+      "ucum_codes": [
+        "m3"
+      ]
+    },
+    {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "scarcity",
+      "quantity_kind": "https://example.org/impact-pilot/characterised-impact",
+      "category": "water_use",
+      "indicator": "https://example.org/impact-pilot/water-deprivation",
+      "indicator_version": "1",
+      "implementation": "https://example.org/impact-pilot/implementation/A",
+      "ucum_codes": [
+        "m3{world-eq}"
+      ]
+    },
+    {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "ef-acid",
+      "quantity_kind": "https://example.org/impact-pilot/characterised-impact",
+      "category": "acidification",
+      "indicator": "https://example.org/impact-pilot/ef-acidification",
+      "indicator_version": "1",
+      "implementation": "https://example.org/impact-pilot/implementation/A",
+      "ucum_codes": [
+        "mol{H+-eq}"
+      ]
+    },
+    {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "stepwise-acid",
+      "quantity_kind": "https://example.org/impact-pilot/characterised-impact",
+      "category": "acidification",
+      "indicator": "https://example.org/impact-pilot/stepwise-acidification",
+      "indicator_version": "1",
+      "implementation": "https://example.org/impact-pilot/implementation/A",
+      "ucum_codes": [
+        "mol{H+-eq}"
+      ]
+    }
+  ],
+  "profiles": {
+    "100": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "100",
+      "source_label": "GWP (100 years)",
+      "source_unit": "kg CO₂e",
+      "ucum_code": "kg{CO2-eq}",
+      "provenance": "https://example.org/impact-pilot/observation/100",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    },
+    "20": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "20",
+      "source_label": "GWP (20 years)",
+      "source_unit": "kg CO₂e",
+      "ucum_code": "kg{CO2-eq}",
+      "provenance": "https://example.org/impact-pilot/observation/20",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    },
+    "100-B": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "100-B",
+      "source_label": "GWP (100 years)",
+      "source_unit": "kg CO₂e",
+      "ucum_code": "kg{CO2-eq}",
+      "provenance": "https://example.org/impact-pilot/observation/100-B",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    },
+    "100-v2": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "100-v2",
+      "source_label": "GWP (100 years)",
+      "source_unit": "kg CO₂e",
+      "ucum_code": "kg{CO2-eq}",
+      "provenance": "https://example.org/impact-pilot/observation/100-v2",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    },
+    "cancer": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "cancer",
+      "source_label": "EF cancer",
+      "source_unit": "CTUh",
+      "ucum_code": "{CTUh}",
+      "provenance": "https://example.org/impact-pilot/observation/cancer",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    },
+    "noncancer": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "noncancer",
+      "source_label": "EF non-cancer",
+      "source_unit": "CTUh",
+      "ucum_code": "{CTUh}",
+      "provenance": "https://example.org/impact-pilot/observation/noncancer",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    },
+    "volume": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "volume",
+      "source_label": "Water volume",
+      "source_unit": "m³",
+      "ucum_code": "m3",
+      "provenance": "https://example.org/impact-pilot/observation/volume",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    },
+    "scarcity": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "scarcity",
+      "source_label": "Water deprivation",
+      "source_unit": "m³ world eq deprived",
+      "ucum_code": "m3{world-eq}",
+      "provenance": "https://example.org/impact-pilot/observation/scarcity",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    },
+    "ef-acid": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "ef-acid",
+      "source_label": "Acidification",
+      "source_unit": "mol H+ eq",
+      "ucum_code": "mol{H+-eq}",
+      "provenance": "https://example.org/impact-pilot/observation/ef-acid",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    },
+    "stepwise-acid": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "stepwise-acid",
+      "source_label": "Acidification",
+      "source_unit": "mol H+ eq",
+      "ucum_code": "mol{H+-eq}",
+      "provenance": "https://example.org/impact-pilot/observation/stepwise-acid",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    },
+    "grams": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "100",
+      "source_label": "GWP (100 years)",
+      "source_unit": "g CO₂e",
+      "ucum_code": "g{CO2-eq}",
+      "provenance": "https://example.org/impact-pilot/observation/100",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    },
+    "unknown": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": null,
+      "source_label": "Carbon footprint",
+      "source_unit": "kg CO₂e",
+      "ucum_code": "kg{CO2-eq}",
+      "provenance": "https://example.org/impact-pilot/observation/100",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    },
+    "other-release": {
+      "source_system": "synthetic",
+      "source_release": "2",
+      "source_id": "100",
+      "source_label": "GWP (100 years)",
+      "source_unit": "kg CO₂e",
+      "ucum_code": "kg{CO2-eq}",
+      "provenance": "https://example.org/impact-pilot/observation/100",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    },
+    "other-system": {
+      "source_system": "unmapped",
+      "source_release": "1",
+      "source_id": "100",
+      "source_label": "GWP (100 years)",
+      "source_unit": "kg CO₂e",
+      "ucum_code": "kg{CO2-eq}",
+      "provenance": "https://example.org/impact-pilot/observation/100",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    },
+    "other-boundary": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "100",
+      "source_label": "GWP (100 years)",
+      "source_unit": "kg CO₂e",
+      "ucum_code": "kg{CO2-eq}",
+      "provenance": "https://example.org/impact-pilot/observation/100",
+      "functional_unit": "one completed run",
+      "boundary": "whole life"
+    },
+    "other-fu": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "100",
+      "source_label": "GWP (100 years)",
+      "source_unit": "kg CO₂e",
+      "ucum_code": "kg{CO2-eq}",
+      "provenance": "https://example.org/impact-pilot/observation/100",
+      "functional_unit": "one hour",
+      "boundary": "operational electricity"
+    },
+    "wrong-unit": {
+      "source_system": "synthetic",
+      "source_release": "1",
+      "source_id": "100",
+      "source_label": "GWP (100 years)",
+      "source_unit": "joules",
+      "ucum_code": "J",
+      "provenance": "https://example.org/impact-pilot/observation/100",
+      "functional_unit": "one completed run",
+      "boundary": "operational electricity"
+    }
+  },
+  "observation": {
+    "value": -1.25,
+    "low": -1.5,
+    "high": -1.0,
+    "draws": [
+      {
+        "draw_id": "b",
+        "value": -1.5
+      },
+      {
+        "draw_id": "a",
+        "value": -1.0
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "scale-kg-g",
+      "source": "100",
+      "target": "grams",
+      "expected": {
+        "status": "scaled",
+        "observation": {
+          "value": -1250.0,
+          "low": -1500.0,
+          "high": -1000.0,
+          "draws": [
+            {
+              "draw_id": "b",
+              "value": -1500.0
+            },
+            {
+              "draw_id": "a",
+              "value": -1000.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "20-to-100",
+      "source": "20",
+      "target": "100",
+      "expected": {
+        "status": "refused",
+        "reason": "indicator_mismatch"
+      }
+    },
+    {
+      "case_id": "cancer-to-noncancer",
+      "source": "cancer",
+      "target": "noncancer",
+      "expected": {
+        "status": "refused",
+        "reason": "indicator_mismatch"
+      }
+    },
+    {
+      "case_id": "volume-to-scarcity",
+      "source": "volume",
+      "target": "scarcity",
+      "expected": {
+        "status": "refused",
+        "reason": "quantity_mismatch"
+      }
+    },
+    {
+      "case_id": "ef-acid-to-stepwise-acid",
+      "source": "ef-acid",
+      "target": "stepwise-acid",
+      "expected": {
+        "status": "refused",
+        "reason": "indicator_mismatch"
+      }
+    },
+    {
+      "case_id": "unknown-to-100",
+      "source": "unknown",
+      "target": "100",
+      "expected": {
+        "status": "refused",
+        "reason": "unresolved_identity"
+      }
+    },
+    {
+      "case_id": "other-release-to-100",
+      "source": "other-release",
+      "target": "100",
+      "expected": {
+        "status": "refused",
+        "reason": "unresolved_identity"
+      }
+    },
+    {
+      "case_id": "other-system-to-100",
+      "source": "other-system",
+      "target": "100",
+      "expected": {
+        "status": "refused",
+        "reason": "unresolved_identity"
+      }
+    },
+    {
+      "case_id": "100-to-100-B",
+      "source": "100",
+      "target": "100-B",
+      "expected": {
+        "status": "refused",
+        "reason": "implementation_mismatch"
+      }
+    },
+    {
+      "case_id": "100-to-100-v2",
+      "source": "100",
+      "target": "100-v2",
+      "expected": {
+        "status": "refused",
+        "reason": "indicator_mismatch"
+      }
+    },
+    {
+      "case_id": "100-to-other-boundary",
+      "source": "100",
+      "target": "other-boundary",
+      "expected": {
+        "status": "refused",
+        "reason": "boundary_mismatch"
+      }
+    },
+    {
+      "case_id": "100-to-other-fu",
+      "source": "100",
+      "target": "other-fu",
+      "expected": {
+        "status": "refused",
+        "reason": "functional_unit_mismatch"
+      }
+    },
+    {
+      "case_id": "wrong-unit-to-100",
+      "source": "wrong-unit",
+      "target": "100",
+      "expected": {
+        "status": "refused",
+        "reason": "unit_mismatch"
+      }
+    }
+  ]
+}

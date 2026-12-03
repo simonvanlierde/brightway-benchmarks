@@ -47,6 +47,10 @@ def refusal(
         code = profile.get("ucum_code")
         if code not in alias["ucum_codes"] or RAW_UNITS.get(raw, raw) != code:
             return "unit_mismatch"
+        if profile.get("source_category") is not None and profile["source_category"] != alias["category"]:
+            return "indicator_mismatch"
+        if profile.get("source_quantity") is not None and profile["source_quantity"] != alias.get("source_quantity"):
+            return "quantity_mismatch"
     if left is None or right is None:
         return "unresolved_identity"
     checks = [
@@ -133,7 +137,20 @@ def test_pinned_supplement_refusals() -> None:
         assert refusal(case["source"], case["target"], aliases) == case["reason"], case["case_id"]
 
 
+def test_refuse_source_metadata_that_conflicts_with_an_alias() -> None:
+    document = json.loads((FIXTURES / "v1.json").read_bytes())
+    aliases = {identity(alias): alias for alias in document["aliases"]}
+    source, target = (document["profiles"][key] for key in ("100", "grams"))
+    for field, value, reason in (
+        ("source_category", "water_scarcity", "indicator_mismatch"),
+        ("source_quantity", "energy", "quantity_mismatch"),
+    ):
+        assert refusal(source | {field: value}, target, aliases) == reason
+        assert refusal(source, target | {field: value}, aliases) == reason
+
+
 if __name__ == "__main__":
     test_pinned_impact_contract()
     test_round_log_evidence()
     test_pinned_supplement_refusals()
+    test_refuse_source_metadata_that_conflicts_with_an_alias()

@@ -134,7 +134,7 @@ tabulate==0.7.7
 terminado==0.18.1
 threadpoolctl==3.0.0
 tinycss2==1.5.1
-tornado==6.6.1
+tornado==6.6.2
 tqdm==4.21.0
 traitlets==5.16.1
 typing-extensions==4.14.1

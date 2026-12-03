@@ -837,9 +837,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/60/45/c7b5c3168458db8
 
 [[packages]]
 name = "tornado"
-version = "6.6.1"
-sdist = { url = "https://files.pythonhosted.org/packages/64/2b/8ff2b41620cbba0eeb0862fed21dcaa5a2ad36c6dd9bb465f9ff7a147be2/tornado-6.6.1.tar.gz", upload-time = 2026-11-09T21:09:22Z, size = 623388, hashes = { sha256 = "28e6311402af59c8b02e3fa0f5e7d8eb465b25081381803b127d97e6a4395d5a" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/77/d3/ef3a4d38d1a72c52ad07483ed760dbb93027d28f19c3a2d98148abdd63e1/tornado-6.6.1-cp311-abi3-macosx_10_9_universal2.whl", upload-time = 2026-11-09T21:08:22Z, size = 533249, hashes = { sha256 = "a8d3e6acde5a80d13b13b5e4c7c226ca682f31d0a62b6c33cea038714bc2de1b" } }]
+version = "6.6.2"
+sdist = { url = "https://files.pythonhosted.org/packages/d9/6b/2d39e2981c79955ae24297126a381653932c737d67fb9344759798a1fe50/tornado-6.6.2.tar.gz", upload-time = 2026-12-02T19:31:21Z, size = 633019, hashes = { sha256 = "1e33a35c0c4add27f741305ba03a8730db5d15d2198c7bb85101843822bd1595" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/6f/c2/0f5e29b1e9c0f99d60d1f1aa8f2451023dd116cd05f33f304074c4a79c58/tornado-6.6.2-cp311-abi3-macosx_10_9_universal2.whl", upload-time = 2026-12-02T19:30:18Z, size = 541296, hashes = { sha256 = "c1df9d6fec69771228f74a597e1d06b54828f6270ab67226c3ccbd27b5d6b86f" } }]
 
 [[packages]]
 name = "tqdm"

@@ -2,28 +2,51 @@
 
 import hashlib
 import json
+import runpy
 from decimal import Decimal
 from pathlib import Path
-from statistics import median
 from typing import Any
 
 FIXTURES = Path(__file__).parent / "fixtures" / "impact-conformance"
 CONTRACT_DIGEST = "fa32e3df5862fcdcb5487dfd12e5b13600c41589cf4213da63165d48a7e87234"
-SOURCE_FIELDS = ("source_system", "source_release", "source_id")
+SUPPLEMENT_DIGEST = "988408ff065b92a1146da2dc945567c141b5ee0a6c718590e623b23892f75a2a"
+RAW_UNITS = {
+    "kg CO₂e": "kg{CO2-eq}",
+    "g CO₂e": "g{CO2-eq}",
+    "CTUh": "{CTUh}",
+    "m³": "m3",
+    "m³ world eq deprived": "m3{world-eq}",
+    "mol H+ eq": "mol{H+-eq}",
+}
 GRAMS = {"kg{CO2-eq}": Decimal(1000), "g{CO2-eq}": Decimal(1)}
 
 
-def identity(record: dict[str, Any]) -> tuple[str, str, str | None]:
+def present(value: str | None) -> bool:
+    return value is not None and bool(value.strip())
+
+
+def identity(record: dict[str, Any]) -> tuple[str | None, str | None, str | None]:
     """Use a producer's release-qualified ID, never its display label."""
-    system, release, source_id = (record[key] for key in SOURCE_FIELDS)
+    system, release, source_id = (record.get(key) for key in ("source_system", "source_release", "source_id"))
     return system, release, source_id
 
 
 def refusal(
-    source: dict[str, Any], target: dict[str, Any], aliases: dict[tuple[str, str, str | None], dict[str, Any]]
+    source: dict[str, Any],
+    target: dict[str, Any],
+    aliases: dict[tuple[str | None, str | None, str | None], dict[str, Any]],
 ) -> str | None:
     """Independent, fixture-only comparison of the declared compatibility grounds."""
-    left, right = aliases.get(identity(source)), aliases.get(identity(target))
+    left, right = (
+        aliases.get(key) if all(present(part) for part in key) else None for key in (identity(source), identity(target))
+    )
+    for profile, alias in ((source, left), (target, right)):
+        if alias is None:
+            continue
+        raw = profile["source_unit"]
+        code = profile.get("ucum_code")
+        if code not in alias["ucum_codes"] or RAW_UNITS.get(raw, raw) != code:
+            return "unit_mismatch"
     if left is None or right is None:
         return "unresolved_identity"
     checks = [
@@ -34,12 +57,11 @@ def refusal(
             "indicator_mismatch",
         ),
         (left["implementation"] == right["implementation"], "implementation_mismatch"),
-        (source["boundary"] == target["boundary"] and source["boundary"] is not None, "boundary_mismatch"),
+        (source.get("boundary") == target.get("boundary") and present(source.get("boundary")), "boundary_mismatch"),
         (
-            source["functional_unit"] == target["functional_unit"] and source["functional_unit"] is not None,
+            source.get("functional_unit") == target.get("functional_unit") and present(source.get("functional_unit")),
             "functional_unit_mismatch",
         ),
-        (source["ucum_code"] in left["ucum_codes"] and target["ucum_code"] in right["ucum_codes"], "unit_mismatch"),
     ]
     return next((reason for ok, reason in checks if not ok), None)
 
@@ -76,19 +98,17 @@ def test_round_log_evidence() -> None:
     """Two original synthetic round-log samples retain their measurement boundary."""
     path = FIXTURES / "rounds.jsonl"
     log = path.read_bytes()
-    rows = [json.loads(line) for line in log.splitlines()]
-    assert {(row["case"], row["env"]) for row in rows} == {("synthetic.first_score", "synthetic")}
-    # This fixture represents only package energy above idle, as in the optional adapter.
-    idle_w = 2
-    values = [row["energy_j"] - idle_w * row["wall"] for row in rows]
+    summarize = runpy.run_path(str(FIXTURES.parents[2] / "scripts" / "energy_summary.py"))["rows"]
+    (row,) = summarize(path, idle_w=2)
+    assert row.joules == 13
     evidence = {
-        "source_run": (rows[0]["case"], rows[0]["env"]),
+        "source_run": (row.case, row.env),
         "digest": hashlib.sha256(log).hexdigest(),
         "boundary": "CPU package above idle",
         "unit": "J",
-        "value": median(values),
-        "sample_range": (min(values), max(values)),
-        "n": len(values),
+        "value": row.above,
+        "sample_range": (row.low, row.high),
+        "n": row.n,
     }
     assert evidence == {
         "source_run": ("synthetic.first_score", "synthetic"),
@@ -101,6 +121,19 @@ def test_round_log_evidence() -> None:
     }
 
 
+def test_pinned_supplement_refusals() -> None:
+    contents = (FIXTURES / "v2.json").read_bytes()
+    assert hashlib.sha256(contents).hexdigest() == SUPPLEMENT_DIGEST
+    supplement = json.loads(contents)
+    assert supplement["fixture_version"] == 2
+    assert supplement["extends_sha256"] == CONTRACT_DIGEST
+    original = json.loads((FIXTURES / "v1.json").read_bytes())
+    aliases = {identity(alias): alias for alias in original["aliases"]}
+    for case in supplement["refusals"]:
+        assert refusal(case["source"], case["target"], aliases) == case["reason"], case["case_id"]
+
+
 if __name__ == "__main__":
     test_pinned_impact_contract()
     test_round_log_evidence()
+    test_pinned_supplement_refusals()

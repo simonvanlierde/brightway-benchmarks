@@ -384,8 +384,10 @@ fields, then publish.
 Run `python3 tests/test_impact_conformance.py` from the checkout. The fixture
 pins ecotally's `0.2-pilot.1` contract by SHA-256. The test checks the allowed
 scaling and all refusal reasons without importing ecotally, Brightway or Pint.
-It also reads two synthetic round-log samples and checks the package-only
-boundary, idle subtraction, sample range and source digest. It does not write
+A digest-pinned v2 supplement checks unfamiliar unit spellings, incomplete
+source keys and missing or blank scope without altering v1. The test also
+runs the energy summary on two synthetic round-log samples and checks the
+above-idle result, sample range and input digest. It does not write
 a benchmark result or change the energy history policy.
 
 ## Environment variables

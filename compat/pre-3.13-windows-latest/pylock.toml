@@ -238,9 +238,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/ab/6e/81d47999aebc1b1
 
 [[packages]]
 name = "idna"
-version = "3.20"
-sdist = { url = "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz", upload-time = 2026-09-17T14:11:04Z, size = 216463, hashes = { sha256 = "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl", upload-time = 2026-09-17T14:11:03Z, size = 69583, hashes = { sha256 = "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c" } }]
+version = "3.21"
+sdist = { url = "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz", upload-time = 2026-12-04T01:41:56Z, size = 225738, hashes = { sha256 = "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl", upload-time = 2026-12-04T01:41:55Z, size = 69750, hashes = { sha256 = "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7" } }]
 
 [[packages]]
 name = "inflate64"
@@ -272,9 +272,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/06/1f/e56e6060d8607af
 
 [[packages]]
 name = "ipython-pygments-lexers"
-version = "1.1.1"
-sdist = { url = "https://files.pythonhosted.org/packages/ef/4c/5dd1d8af08107f88c7f741ead7a40854b8ac24ddf9ae850afbcf698aa552/ipython_pygments_lexers-1.1.1.tar.gz", upload-time = 2025-01-17T11:24:34Z, size = 8393, hashes = { sha256 = "09c0138009e56b6854f9535736f4171d855c8c08a563a0dcd8022f78355c7e81" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/d9/33/1f075bf72b0b747cb3288d011319aaf64083cf2efef8354174e3ed4540e2/ipython_pygments_lexers-1.1.1-py3-none-any.whl", upload-time = 2025-01-17T11:24:33Z, size = 8074, hashes = { sha256 = "a9462224a505ade19a605f71f8fa63c2048833ce50abc86768a0d81d876dc81c" } }]
+version = "1.2.0"
+sdist = { url = "https://files.pythonhosted.org/packages/14/80/39a908d732c42694677cae5fa8d4023483f8b2fb4a0f62aec404a18be4fc/ipython_pygments_lexers-1.2.0.tar.gz", upload-time = 2026-12-03T14:19:55Z, size = 9319, hashes = { sha256 = "d610f5400a7a0d81db15fb96b0a066d422b574b1f1af7c93910435b5f4a34d68" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/af/01/dcd28874ec2754588980cba7d957322b08e1ce916373353fa9a41433a979/ipython_pygments_lexers-1.2.0-py3-none-any.whl", upload-time = 2026-12-03T14:19:54Z, size = 8746, hashes = { sha256 = "6e3bff09c54a4f39050fcf99b4da5e07442831ba14cd1d1537728adf5222ad1f" } }]
 
 [[packages]]
 name = "ipywidgets"
@@ -499,9 +499,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/7b/08/2759efbffc56437
 
 [[packages]]
 name = "pydantic-settings"
-version = "2.16.3"
-sdist = { url = "https://files.pythonhosted.org/packages/59/28/227c843eedd29bd78e132e5aafa420d83154b10465c312f9c21ff2eaf77d/pydantic_settings-2.16.3.tar.gz", upload-time = 2026-11-13T11:18:30Z, size = 311716, hashes = { sha256 = "10e36f616623ebb586c05ca3d3cd22927146869db413d4f14c20c514442a1337" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/4c/26/3e68379ca313b6aa58e11fbd8b28d5c6f1b9f4428d70222ba021a76797ec/pydantic_settings-2.16.3-py3-none-any.whl", upload-time = 2026-11-13T11:18:28Z, size = 82679, hashes = { sha256 = "d1db16a2d34006323a1b42c0640898da58adfbad7ec30baaa9e2b18aafc08999" } }]
+version = "2.16.4"
+sdist = { url = "https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz", upload-time = 2026-12-03T10:49:00Z, size = 318325, hashes = { sha256 = "673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/d3/35/b4540541f66c9bd9508e44e1147af2032a43bed1f279a696c22dfa4e0e4e/pydantic_settings-2.16.4-py3-none-any.whl", upload-time = 2026-12-03T10:48:59Z, size = 85055, hashes = { sha256 = "4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75" } }]
 
 [[packages]]
 name = "pyecospold"
@@ -523,9 +523,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/d9/11/80f3b55f77309b1
 
 [[packages]]
 name = "pyparsing"
-version = "3.3.3"
-sdist = { url = "https://files.pythonhosted.org/packages/e4/11/b213bebff182584360cb8d17c72c1677fec5c5c228de439e63bcf8ab1c8f/pyparsing-3.3.3.tar.gz", upload-time = 2026-09-20T20:59:05Z, size = 1050487, hashes = { sha256 = "928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl", upload-time = 2026-09-20T20:59:04Z, size = 126420, hashes = { sha256 = "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4" } }]
+version = "3.3.4rc1"
+sdist = { url = "https://files.pythonhosted.org/packages/aa/16/2c9d693643254bcdf1f4702c79bdbb300dbf49514d5380abd8284366f03d/pyparsing-3.3.4rc1.tar.gz", upload-time = 2026-12-04T01:23:44Z, size = 1054657, hashes = { sha256 = "f4c61c2123cc1fcb2a2d04ee23940cfac15d176ab36eb9e38efca27c36e57139" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/f1/fb/92a44b0e054557c4f1c93100463ec343d9f0ccefb21d9144255f2ecf47b2/pyparsing-3.3.4rc1-py3-none-any.whl", upload-time = 2026-12-04T01:23:42Z, size = 124640, hashes = { sha256 = "9017adb6a7d298ad8a4ec1e394dcf197b85089806b0bed0b9f6ae2ce833e532b" } }]
 
 [[packages]]
 name = "pyppmd"
@@ -736,11 +736,11 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/d1/00/0e0da784245c93c
 
 [[packages]]
 name = "wcwidth"
-version = "0.9.5"
-sdist = { url = "https://files.pythonhosted.org/packages/8e/da/d59374b2c893ae70a41fdb064637ccef218f25df8c67e5431a96708235d9/wcwidth-0.9.5.tar.gz", upload-time = 2026-11-21T21:40:03Z, size = 1020887, hashes = { sha256 = "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80" } }
+version = "0.9.6"
+sdist = { url = "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz", upload-time = 2026-12-03T15:41:31Z, size = 1029157, hashes = { sha256 = "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c" } }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4c/f8/f192d5bb1ef6d373ab68e6797480bdc07f43650b8badecf61b96f046b598/wcwidth-0.9.5-cp310-abi3-win_amd64.whl", upload-time = 2026-11-21T21:39:33Z, size = 619979, hashes = { sha256 = "83392b339571c9f1161a360079229c65099c96801433fb71757ab183ce9742b0" } },
-    { url = "https://files.pythonhosted.org/packages/ca/77/61587cff9534a911b3116009f42de1edb2fa12bbb7c45ca92c4a415993f1/wcwidth-0.9.5-py3-none-any.whl", upload-time = 2026-11-21T21:40:02Z, size = 329353, hashes = { sha256 = "ef205150ff317032d633de2d8ca26d03dc8d5ba6a00294f6acfd1d0cfe1365d6" } },
+    { url = "https://files.pythonhosted.org/packages/79/81/c60d05fc0430850c8d0c775aca04aec293c021ab072f7261337a64eeff8b/wcwidth-0.9.6-cp310-abi3-win_amd64.whl", upload-time = 2026-12-03T15:41:02Z, size = 620547, hashes = { sha256 = "b5ed974aa361ba250d70d00aa03d6d5ba3badfb3c966c9243cc10c3ef7e0621d" } },
+    { url = "https://files.pythonhosted.org/packages/d0/fa/11b9b721d6e4026b4552b5f344e1c115b08684bfb42824d790c060434799/wcwidth-0.9.6-py3-none-any.whl", upload-time = 2026-12-03T15:41:29Z, size = 329650, hashes = { sha256 = "a1e564ff7fc57c735e8d798048c2be7ccad6f6e8caa5e2e44979ec56b98aa85c" } },
 ]
 
 [[packages]]
@@ -772,9 +772,9 @@ wheels = [
 
 [[packages]]
 name = "xarray"
-version = "2026.9.0"
-sdist = { url = "https://files.pythonhosted.org/packages/ff/f5/781c70b234f54e0401f4f7c4427a7486da38d50dbb138c7d7c55144b3d86/xarray-2026.9.0.tar.gz", upload-time = 2026-09-29T23:06:25Z, size = 3176922, hashes = { sha256 = "6abc69694c22fa1f0fb2f357ff4e41d88beb4477ed71091f944b7dbf67ed54fe" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/3f/44/3159af4fb3c868970a412e294320ed6bb1a9fbdfa6431050eda8e0b34b6e/xarray-2026.9.0-py3-none-any.whl", upload-time = 2026-09-29T23:06:23Z, size = 1445445, hashes = { sha256 = "fe349fa871628b1a0a5217af3fe1283a2862d5485156e6eda354fffb81c3bb7c" } }]
+version = "2026.12.0"
+sdist = { url = "https://files.pythonhosted.org/packages/a2/b7/ab70e74ea8f2f54e3234b0cd55da6d08c7a9fc631bca6af16dd4650819b1/xarray-2026.12.0.tar.gz", upload-time = 2026-12-03T09:11:46Z, size = 3289150, hashes = { sha256 = "1daa1b3e66faf64499048192d11c5e636e76c20ffa396ff25d9cad93232a3e89" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/c9/86/7b319474e87a4bfc5446363b6195b9177404d18c60e8cec036c99339f3d6/xarray-2026.12.0-py3-none-any.whl", upload-time = 2026-12-03T09:11:44Z, size = 1537359, hashes = { sha256 = "3fd23e27b7eb5d61d49db8fd6aa533338b97432984969ca39df2c2af9f18e78d" } }]
 
 [[packages]]
 name = "xlrd"

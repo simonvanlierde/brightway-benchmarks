@@ -195,9 +195,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/18/86/1fa1eb651ca26bb
 
 [[packages]]
 name = "dynamic-characterization"
-version = "2.0.0"
-sdist = { url = "https://files.pythonhosted.org/packages/26/97/8119a08816a4cefac49dfbdef5e4cab21ddcb63128bcea43901be56a6299/dynamic_characterization-2.0.0.tar.gz", upload-time = 2026-12-01T11:34:00Z, size = 327731, hashes = { sha256 = "97774f63a7b1f6c1f3df0f402bf4dc82e7927663b6f481e310e7edcaaeb9ea9f" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/52/6c/a21fc9f429f2fea46a062f389528cbdcd0ce8017cbcf15029380bd19bf72/dynamic_characterization-2.0.0-py3-none-any.whl", upload-time = 2026-12-01T11:33:59Z, size = 375047, hashes = { sha256 = "062dd4428d7f7ce256c3df26bea02003b66f3ef15414a4f7a2b4f077793f60a3" } }]
+version = "2.0.1"
+sdist = { url = "https://files.pythonhosted.org/packages/81/08/4a68edf4b7629f5379312ab9ba2b0f0c1010cb56db5521b02b6e6829e0bd/dynamic_characterization-2.0.1.tar.gz", upload-time = 2026-12-04T20:18:00Z, size = 329271, hashes = { sha256 = "4679fa5d92ff81ae3e744393caf69aa628452a32255a7120702be85cd535f7fb" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/56/31/185294ed2a23a151a9a58bbaac7a42ff067b946228feb3af71cc40edc016/dynamic_characterization-2.0.1-py3-none-any.whl", upload-time = 2026-12-04T20:17:59Z, size = 375249, hashes = { sha256 = "49367fdee841fee875b70e971b3ce40f78f7677c1ae1286f6affcbe32ec2adc1" } }]
 
 [[packages]]
 name = "ecoinvent-interface"

@@ -421,6 +421,7 @@ a benchmark result or change the energy history policy.
 | `BWBENCH_SOLVER` | unset | Experimental solver; its environment sets it |
 | `BWBENCH_STACK` | set by `scripts/asv.sh` | Stack hash; don't set it |
 | `BWBENCH_COMMIT` | checked-out commit | Commit recorded with results |
+| `BWBENCH_IMAGE_ID` | set by `scripts/box.sh` | Box image ID recorded in each result's fingerprint; don't set it |
 | `BWBENCH_HIDE` | unset | Modules (comma-separated) `bwbench compare` hides from a case, such as `pypardiso` for its SuperLU arm; it sets it |
 | `BWBENCH_PROFILE_WITH` | set by `just profile` | Packages installed on top, for the profile's name; don't set it |
 | `BWBENCH_RAPL` | `/sys/class/powercap/intel-rapl:0` | RAPL counter folder for energy runs; the tests point it at a fake |

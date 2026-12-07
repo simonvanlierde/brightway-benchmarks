@@ -18,6 +18,7 @@ Before a large pull request, such as a new feature or a change to how something 
 open an issue and agree on the change there first. A small fix needs no issue. A pull
 request outside what the project sets out to do is closed with a link to this section.
 
+<<<<<<< before updating
 ## Report a finding
 
 Each `###` entry in [docs/findings.md](../docs/findings.md) says how to rerun it. It links
@@ -161,15 +162,67 @@ hand. Zenodo archives each published release from `CITATION.cff`. To check a dow
 
 Every commit in a pull request carries a `Signed-off-by:` line, which says you wrote the
 change or have the right to submit it under the BSD 3-Clause license: the
+=======
+## Set up and check
+
+[DEVELOPMENT.md](../DEVELOPMENT.md) says how to install the tools, the dependencies
+and the git hooks. `just check` runs the checks CI runs, and `just fmt` fixes and
+formats.
+
+uv locks only releases at least a week old. If `just check` fails on
+a security fix newer than that, add the package to `exclude-newer-package` under `[tool.uv]` in `pyproject.toml`,
+and remove it a week later ([how](https://github.com/simonvanlierde/project-templates/blob/main/docs/tooling.md#dependencies)).
+
+## Write commits and pull requests
+
+- **Commits** follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
+  `type(scope): summary`, in the imperative, lower case, with no period. Add a body only
+  when the change needs one, with a bullet per logical chunk.
+- **The pull request title** becomes the squash commit subject, so it follows the same rule.
+- **Both are checked** against [`committed.toml`](../committed.toml): a commit-msg
+  hook (installed by `prek install`) refuses a commit message that breaks the rule, and
+  the `pull request title` check fails a pull request whose title does. Lower case isn't
+  checked. A revert is titled `revert: <original subject>`: rename the
+  `Revert "..."` title that GitHub's Revert button writes.
+- **The pull request body** has the shape of
+  [the pull request template](pull_request_template.md): what it fixes and why, three or
+  four bullets, a `Tested:` line with the proof (the command and its result, or a test
+  that fails without the change), and a `Not checked:` line with what did not run and why,
+  and any design choice or security path that only a person can judge. "Nothing" is fine.
+- **The changelog** ([CHANGELOG.md](../CHANGELOG.md)) follows
+  [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Write each entry for
+  the people who use the project, not as a commit subject. Mark breaking changes
+  **Breaking**, and put upgrade steps first under the version.
+- **The release notes** are that version's changelog section.
+
+## Tests and code style
+
+A pull request that adds or changes behaviour adds or updates the tests for it, and
+`just check` passes before it merges. A bug fix comes with a test that failed before the
+fix.
+
+The code follows the style the linters enforce, and `just fmt` applies most of it:
+
+- Python: [Ruff](https://docs.astral.sh/ruff/) for lint and format, ty for types.
+
+## Sign off your commits
+
+Every commit in a pull request has a `Signed-off-by:` line, which says you wrote the
+change or have the right to submit it under this project's license: the
+>>>>>>> after updating
 [Developer Certificate of Origin 1.1](https://developercertificate.org/). `git commit -s`
 adds the line, and the commit-msg hook refuses a commit without it.
 
-To add it to commits you already made, run `git fetch origin`, then
-`git rebase --signoff origin/main`. That works in a clone of this repository, where `origin`
-is the only remote. If you work from a fork, use the remote that points at this repository
-(often `upstream`) in place of `origin`. If you have not pushed the branch yet, that is all.
-If you pushed it already, update it with `git push --force-with-lease`, which refuses to
-overwrite work you have not seen. Do not use a plain `git push --force`.
+To sign off commits you already made:
+
+```sh
+git fetch origin
+git rebase --signoff origin/main
+```
+
+From a fork, use the remote pointing at this repository (often `upstream`) instead of `origin`.
+If you already pushed the branch, update it with `git push --force-with-lease`. Do not use
+plain `git push --force`, which can overwrite work you have not seen.
 
 The `dco` workflow checks every pull request from a fork and fails on a commit without the line. Pull requests from a branch in this repository skip it: pushing that branch already needed write access.
 

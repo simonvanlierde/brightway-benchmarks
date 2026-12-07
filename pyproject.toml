@@ -54,6 +54,7 @@ packages = ["src/bwbench"]
 # the author's own packages.
 # Set here, not user-wide, so every machine writes the same uv.lock.
 [tool.uv]
+required-version = ">=0.13.9"
 exclude-newer = "1 week"
 
 # NOTE: self-contained ruff config, deliberately not extended from any shared base.

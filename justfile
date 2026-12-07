@@ -8,8 +8,12 @@ import? 'just/python.just'
 default:
     @just --list
 
+<<<<<<< before updating
 # `just hooks` runs the git hooks, as the checks workflow does.
 # What the python and ui workflows run, without the browser tests (`cd ui && pnpm run e2e`).
+=======
+# Run local stack checks. GitHub Actions also runs jobs that are not part of this recipe.
+>>>>>>> after updating
 check:
     @just py-check
     @if just --show local-check >/dev/null 2>&1; then just local-check; fi
@@ -19,9 +23,10 @@ fmt:
     @just py-fmt
 
 # The checks workflow skips the hooks in its SKIP list, which the stack workflows run
-# instead. Here they all run, so this can fail where the checks workflow passes.
+# instead. Here those run too, so this can fail where the checks workflow passes. The
+# hooks marked `stages: [pre-push]` run before a push instead, and in the stack's check recipe.
 
-# Run every git hook over the whole repo, not just staged files.
+# Run commit-stage hooks over the whole repo. Some hooks rewrite files.
 hooks:
     prek run -a
 
@@ -37,13 +42,17 @@ citation:
 release version:
     #!/usr/bin/env bash
     set -euo pipefail
-    version={{ version }}
+    version={{ quote(version) }}
     [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "not a version: $version" >&2; exit 1; }
     tag=v$version
     repo=https://github.com/simonvanlierde/brightway-benchmarks
+<<<<<<< before updating
     # The release workflow refuses a tag that differs from pyproject.toml, after the tag exists.
     grep "^version = \"$version\"$" pyproject.toml >/dev/null ||
         { echo "set version = \"$version\" in pyproject.toml (and uv.lock) first" >&2; exit 1; }
+=======
+    [ "$(uv version --short --no-sync --directory .)" = "$version" ] || { echo "pyproject.toml is not at $version" >&2; exit 1; }
+>>>>>>> after updating
     # citesync fails while the manifests and citation files disagree. Run it before any file changes.
     prek run citesync --all-files
     git fetch --quiet origin main
@@ -52,6 +61,10 @@ release version:
     if git show origin/main:CHANGELOG.md | grep "^## \[$version\] - " >/dev/null; then
         .github/scripts/tag-release.sh "$version"
         echo "Archive it in Software Heritage: https://archive.softwareheritage.org/save/ (git, $repo). The README badge then links to the SWHID."
+        exit 0
+    fi
+    if grep "^## \[$version\] - " CHANGELOG.md >/dev/null; then
+        echo "Review the release, run just review-stamp, merge both commits to main, then run: just release $version"
         exit 0
     fi
     prev=$(sed -n 's/^## \[\([0-9][0-9.]*\)\].*/\1/p' CHANGELOG.md | head -1)
@@ -70,7 +83,13 @@ release version:
     cp "$tmp" CHANGELOG.md
     git add CHANGELOG.md
     git commit -s -m "chore: release $version" -- CHANGELOG.md
-    echo "Merge this commit to main, then run: just release $version"
+    echo "Review the release, run just review-stamp, merge both commits to main, then run: just release $version"
+
+# Record that the release review covered every file in HEAD. Run it after the last review pass is clean and merge it: the tag step refuses a main that changed since.
+review-stamp:
+    .github/scripts/review-stamp.sh >.github/release-review
+    git add .github/release-review
+    if git diff --cached --quiet -- .github/release-review; then echo "The release review stamp already matches HEAD: nothing to commit"; else git commit -s -m "chore: record the release review" -- .github/release-review; fi
 
 # Protect the default branch (no deletion, no force-push, linear history, PRs squash-merged after the always-on checks pass and one approval) and the v* tags. Turn on secret scanning with push protection, private vulnerability reporting, CodeQL default setup and Dependabot alerts. Safe to rerun.
 repo-settings:

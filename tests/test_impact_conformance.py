@@ -1,4 +1,4 @@
-"""Replay a synthetic impact contract without importing ecotally or Brightway."""
+"""Replay a synthetic impact contract with the standard library only, importing no LCA or units package."""
 
 import hashlib
 import json
@@ -21,7 +21,8 @@ RAW_UNITS = {
     "mol H+ eq": "mol{H+-eq}",
 }
 GRAMS = {"kg{CO2-eq}": Decimal(1000), "g{CO2-eq}": Decimal(1)}
-REQUIRED_TEXT = ("source_system", "source_label", "source_unit", "provenance")
+# A blank source_unit is well formed: it is the producer's spelling, refused later as a unit mismatch.
+REQUIRED_TEXT = ("source_system", "source_label", "provenance")
 OPTIONAL_TEXT = (
     "source_release",
     "source_id",
@@ -31,6 +32,8 @@ OPTIONAL_TEXT = (
     "functional_unit",
     "boundary",
 )
+METHOD_KINDS = ("measured", "modelled", "estimated")
+KNOWN_FIELDS = {*REQUIRED_TEXT, *OPTIONAL_TEXT, "source_unit", "method_kind", "flags"}
 
 
 def present(value: object) -> bool:
@@ -38,11 +41,18 @@ def present(value: object) -> bool:
 
 
 def well_formed(profile: object) -> bool:
-    """A profile is an object with nonblank required text and text or null in the optional fields."""
+    """An object with known fields only, nonblank required text, text or null elsewhere, and valid labels."""
+    if not isinstance(profile, dict) or not set(profile) <= KNOWN_FIELDS:
+        return False
+    flags = profile.get("flags") or []
     return (
-        isinstance(profile, dict)
-        and all(present(profile.get(key)) for key in REQUIRED_TEXT)
+        all(present(profile.get(key)) for key in REQUIRED_TEXT)
+        and isinstance(profile.get("source_unit"), str)
         and all(isinstance(profile.get(key), (str, type(None))) for key in OPTIONAL_TEXT)
+        and profile.get("method_kind") in (*METHOD_KINDS, None)
+        and isinstance(flags, list)
+        and all(present(flag) for flag in flags)
+        and len(set(flags)) == len(flags)
     )
 
 
@@ -84,6 +94,11 @@ def refusal(
             "indicator_mismatch",
         ),
         (left["implementation"] == right["implementation"], "implementation_mismatch"),
+        (
+            None in (source.get("method_kind"), target.get("method_kind"))
+            or source["method_kind"] == target["method_kind"],
+            "method_kind_mismatch",
+        ),
         (source.get("boundary") == target.get("boundary") and present(source.get("boundary")), "boundary_mismatch"),
         (
             source.get("functional_unit") == target.get("functional_unit") and present(source.get("functional_unit")),
@@ -200,6 +215,10 @@ def test_refuse_malformed_profiles() -> None:
 
     malformed: dict[str, Any] = {  # Any: a decoded JSON profile need not be an object.
         "no source_unit": without("source_unit"),
+        "extra field": source | {"colour": "blue"},
+        "unknown method kind": source | {"method_kind": "Measured"},
+        "duplicate flags": source | {"flags": ["a", "a"]},
+        "blank flag": source | {"flags": [" "]},
         "no source_label": without("source_label"),
         "no provenance": without("provenance"),
         "blank source_system": source | {"source_system": " "},
@@ -211,9 +230,24 @@ def test_refuse_malformed_profiles() -> None:
     for case, profile in malformed.items():
         assert refusal(profile, target, aliases) == "malformed_profile", case
         assert refusal(target, profile, aliases) == "malformed_profile", case
+    # Labels the runtime accepts: no flags, an empty list, and a blank unit spelling, which it refuses
+    # as a unit mismatch rather than a malformed profile.
+    assert refusal(source | {"flags": []}, target | {"flags": None}, aliases) is None
+    assert refusal(source | {"source_unit": " "}, target, aliases) == "unit_mismatch"
     numeric_boundary = {"boundary": 1}
     assert refusal(source | numeric_boundary, target | numeric_boundary, aliases) == "malformed_profile"
     assert refusal(source, target, aliases) is None
+
+
+def test_refuse_different_method_kinds() -> None:
+    """Two profiles that both name a method kind must name the same one; flags are never compared."""
+    document = load_pinned_base(FIXTURES / "v1.json")
+    aliases = {identity(alias): alias for alias in document["aliases"]}
+    source, target = (document["profiles"][key] for key in ("100", "grams"))
+    measured, estimated = {"method_kind": "measured"}, {"method_kind": "estimated"}
+    assert refusal(source | measured, target | estimated, aliases) == "method_kind_mismatch"
+    assert refusal(source | measured, target | measured | {"flags": ["other caveat"]}, aliases) is None
+    assert refusal(source | measured, target, aliases) is None
 
 
 def test_scale_grams_to_kilograms() -> None:
@@ -238,4 +272,5 @@ if __name__ == "__main__":
     test_supplement_rejects_modified_base_when_run_alone()
     test_refuse_source_metadata_that_conflicts_with_an_alias()
     test_refuse_malformed_profiles()
+    test_refuse_different_method_kinds()
     test_scale_grams_to_kilograms()

@@ -21,10 +21,29 @@ RAW_UNITS = {
     "mol H+ eq": "mol{H+-eq}",
 }
 GRAMS = {"kg{CO2-eq}": Decimal(1000), "g{CO2-eq}": Decimal(1)}
+REQUIRED_TEXT = ("source_system", "source_label", "source_unit", "provenance")
+OPTIONAL_TEXT = (
+    "source_release",
+    "source_id",
+    "source_category",
+    "source_quantity",
+    "ucum_code",
+    "functional_unit",
+    "boundary",
+)
 
 
-def present(value: str | None) -> bool:
-    return value is not None and bool(value.strip())
+def present(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def well_formed(profile: object) -> bool:
+    """A profile is an object with nonblank required text and text or null in the optional fields."""
+    return (
+        isinstance(profile, dict)
+        and all(present(profile.get(key)) for key in REQUIRED_TEXT)
+        and all(isinstance(profile.get(key), (str, type(None))) for key in OPTIONAL_TEXT)
+    )
 
 
 def identity(record: dict[str, Any]) -> tuple[str | None, str | None, str | None]:
@@ -39,6 +58,8 @@ def refusal(
     aliases: dict[tuple[str | None, str | None, str | None], dict[str, Any]],
 ) -> str | None:
     """Independent, fixture-only comparison of the declared compatibility grounds."""
+    if not (well_formed(source) and well_formed(target)):
+        return "malformed_profile"
     left, right = (
         aliases.get(key) if all(present(part) for part in key) else None for key in (identity(source), identity(target))
     )
@@ -168,9 +189,53 @@ def test_refuse_source_metadata_that_conflicts_with_an_alias() -> None:
         assert refusal(source, target | {field: value}, aliases) == reason
 
 
+def test_refuse_malformed_profiles() -> None:
+    """A malformed profile is refused with a reason; it neither raises nor compares."""
+    document = load_pinned_base(FIXTURES / "v1.json")
+    aliases = {identity(alias): alias for alias in document["aliases"]}
+    source, target = (document["profiles"][key] for key in ("100", "grams"))
+
+    def without(key: str) -> dict[str, Any]:
+        return {k: v for k, v in source.items() if k != key}
+
+    malformed: dict[str, Any] = {  # Any: a decoded JSON profile need not be an object.
+        "no source_unit": without("source_unit"),
+        "no source_label": without("source_label"),
+        "no provenance": without("provenance"),
+        "blank source_system": source | {"source_system": " "},
+        "numeric source_release": source | {"source_release": 1.2},
+        "numeric source_unit": source | {"source_unit": 1},
+        "list boundary": source | {"boundary": ["operational electricity"]},
+        "not an object": [],
+    }
+    for case, profile in malformed.items():
+        assert refusal(profile, target, aliases) == "malformed_profile", case
+        assert refusal(target, profile, aliases) == "malformed_profile", case
+    numeric_boundary = {"boundary": 1}
+    assert refusal(source | numeric_boundary, target | numeric_boundary, aliases) == "malformed_profile"
+    assert refusal(source, target, aliases) is None
+
+
+def test_scale_grams_to_kilograms() -> None:
+    """The pinned observation scales from g to kg by an exact factor of 1/1000."""
+    document = load_pinned_base(FIXTURES / "v1.json")
+    aliases = {identity(alias): alias for alias in document["aliases"]}
+    source, target = (document["profiles"][key] for key in ("grams", "100"))
+    assert refusal(source, target, aliases) is None
+    factor = GRAMS[source["ucum_code"]] / GRAMS[target["ucum_code"]]
+    assert factor == Decimal("0.001")
+    observation = document["observation"]
+    scaled = {key: observation[key] * factor for key in ("value", "low", "high")}
+    assert scaled == {"value": Decimal("-0.00125"), "low": Decimal("-0.0015"), "high": Decimal("-0.001")}
+    # A binary64 producer divides by 1000 once; multiplying by 0.001 can land one ulp off.
+    assert float(Decimal(9) * factor) == 9.0 / 1000 != 9.0 * 0.001
+
+
 if __name__ == "__main__":
     test_pinned_impact_contract()
     test_round_log_evidence()
     test_pinned_supplement_refusals()
     test_supplement_rejects_modified_base_when_run_alone()
     test_refuse_source_metadata_that_conflicts_with_an_alias()
+    test_refuse_malformed_profiles()
+    test_scale_grams_to_kilograms()

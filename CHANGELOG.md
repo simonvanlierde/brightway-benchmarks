@@ -9,6 +9,13 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- [Energy per first score](docs/findings.md#energy-per-first-score) now rests on 30 samples per
+  solver: on generator v5, PyPardiso used 46 J of CPU package energy above idle (44.3–48.7 J),
+  about 3.3 mg CO2e on the 2025 Dutch grid mix, against 54 J for UMFPACK and 102 J for SuperLU.
+  The energy is measured, CPU package only; the climate figure is modelled from Ember's grid
+  factor and covers electricity use only. Other EF 3.1 impact categories are not reported,
+  because their per-kWh factors come from licensed inventory databases. The run's round log is in
+  `docs/data/`, and a test recomputes the finding's numbers from it.
 - Each result's fingerprint (version 2) records the box image's ID (`sha256:…`) and the data
   the cases ran on: the generator version, and the USEEIO and BAFU releases with their archive
   checksums and LCIA methods. Results with a version 1 fingerprint stay valid.

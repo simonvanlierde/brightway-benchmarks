@@ -1,4 +1,9 @@
-"""Replay a synthetic impact contract with the standard library only, importing no LCA or units package."""
+"""Replay a synthetic impact contract with the standard library only, importing no LCA or units package.
+
+The oracle knows only the unit spellings in `RAW_UNITS`, the ones the pinned fixtures use, so its unit
+checks agree with a producer for those spellings only. A producer that accepts other spellings of the same
+UCUM code (an alias such as `kg CO2-Eq`) can scale a pair this oracle refuses as `unit_mismatch`.
+"""
 
 import hashlib
 import json
@@ -44,7 +49,8 @@ def well_formed(profile: object) -> bool:
     """An object with known fields only, nonblank required text, text or null elsewhere, and valid labels."""
     if not isinstance(profile, dict) or not set(profile) <= KNOWN_FIELDS:
         return False
-    flags = profile.get("flags") or []
+    flags = profile.get("flags")
+    flags = [] if flags is None else flags
     return (
         all(present(profile.get(key)) for key in REQUIRED_TEXT)
         and isinstance(profile.get("source_unit"), str)
@@ -226,6 +232,10 @@ def test_refuse_malformed_profiles() -> None:
         "numeric source_unit": source | {"source_unit": 1},
         "list boundary": source | {"boundary": ["operational electricity"]},
         "not an object": [],
+        "empty text flags": source | {"flags": ""},
+        "zero flags": source | {"flags": 0},
+        "false flags": source | {"flags": False},
+        "object flags": source | {"flags": {}},
     }
     for case, profile in malformed.items():
         assert refusal(profile, target, aliases) == "malformed_profile", case

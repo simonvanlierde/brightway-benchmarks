@@ -45,29 +45,40 @@ Rerun: [`bench_lca.SingleScore`](../benchmarks/bench_bw2calc/bench_lca.py).
 **On generator v5, a first score used a median of 46 J above idle with PyPardiso, 54 J with UMFPACK and 102 J with SuperLU (measured, CPU package only).**
 **On the Dutch grid mix of 2025 that is about 3.3, 3.8 and 7.2 mg CO2e per score (modelled, electricity use only).**
 
+A first score is one call of `bench_lca.first_score` with the `LCA` class: it builds the matrices
+from the data packages, factorizes, solves and characterizes one demand with one method, after
+one warm-up call that is not measured. Setup and the score check fall outside each sample.
+
 Measured: the 30 November 2026 run read the CPU package's energy counter (Intel RAPL) over 30 first
 scores per solver, with bw2calc 3.1.0, Python 3.13, one thread pinned to efficiency cores, and the
-synthetic ecoinvent-sized profile. Each round ran the three solvers in the same order, then rested
-10 seconds; the order was not randomized. Setup and the score check fall outside each sample.
+synthetic ecoinvent-sized profile.
+Each round ran SuperLU, PyPardiso and UMFPACK in that fixed order, then rested 10 seconds.
+The order was not randomized, against the energy-experiment protocol that
+[decision 0008](decisions/0008-energy-stays-local.md) cites.
 
 Machine: Intel(R) Core(TM) i9-14900KF, microcode 0x137, Linux 7.0.0-44-generic.
 Idle, five minutes each: 5.17 W before the samples and 5.46 W after, a drift of +0.29 W (+5.5%).
+That drift is above the 3% the [nightly canary](../scripts/canary.py) lets a workload's time move, and the after baseline holds one five-second reading of 8.56 W, so the energy above idle lies between the "median J above idle" and "with the idle after" columns.
 
-Each sample subtracts the idle power measured before the samples times its own elapsed time. The
-column "with the idle after" subtracts the later baseline instead, which shows what the drift can
-move. Package °C is the lowest and highest temperature at the end of a sample.
+Each sample subtracts the idle power measured before the samples times its own elapsed time.
+The column "with the idle after" subtracts the later baseline instead. Package °C is the lowest and
+highest temperature at the end of a sample.
 
 | Solver | Samples | Median package J | Median J above idle | Range above idle | With the idle after | Package °C | Modelled mg CO2e |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| PyPardiso | 30 | 58.2 | 46.3 | 44.3–48.7 | 45.6 | 39–44 | 3.26 |
-| UMFPACK, PyPI build | 30 | 67.0 | 53.9 | 50.5–56.5 | 53.1 | 41–54 | 3.79 |
-| SuperLU (SciPy) | 30 | 127.2 | 101.6 | 97.6–108.4 | 100.2 | 39–51 | 7.16 |
+| PyPardiso | 30 | 58.2 | 46.3 | 44.3–48.7 | 45.6 | 39–44 | 3.3 |
+| UMFPACK, PyPI build | 30 | 67.0 | 53.9 | 50.5–56.5 | 53.1 | 41–54 | 3.8 |
+| SuperLU (SciPy) | 30 | 127.2 | 101.6 | 97.6–108.4 | 100.2 | 39–51 | 7.2 |
+
+The three ranges above idle are apart with either baseline, so in this run, with this fixed order, PyPardiso used the least, then UMFPACK, then SuperLU. Between PyPardiso and UMFPACK the closest samples are 4% apart: a randomized order is needed to rule out that the position in the round, not the solver, made that gap.
 
 The climate column multiplies the energy above idle by the lifecycle emissions intensity of
 Dutch electricity generation in 2025, 253.645 g CO2e/kWh, from
-[Ember's yearly electricity data](https://ember-energy.org/data/yearly-electricity-data/)
-(release of 1 December 2026, read 8 December 2026, CC BY 4.0). For PyPardiso:
-46.27 J ÷ 3,600,000 J/kWh × 253.645 g CO2e/kWh = 3.26 mg CO2e.
+Ember (2026), [Yearly electricity data](https://ember-energy.org/data/yearly-electricity-data/):
+the row Netherlands, 2025, Total generation, column "Emissions intensity (gCO2e/kWh)". Release
+of 1 December 2026, read 8 December 2026,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). For PyPardiso:
+46.27 J ÷ 3,600,000 J/kWh × 253.645 g CO2e/kWh = 3.3 mg CO2e.
 It covers the electricity of the calculation only, not making the hardware, and uses the average
 of what Dutch plants generated, without imports, grid losses or a marginal mix. Only climate
 change is reported: per-kWh factors for the other EF 3.1 impact categories come from licensed
@@ -80,8 +91,7 @@ What these numbers do not support:
   machine at the wall draws more.
 - Other hardware. The figures hold for this CPU and microcode, on efficiency cores; a performance
   core, another CPU or the real ecoinvent matrix would give other numbers.
-- A ranking where ranges overlap. Here the three ranges above idle are apart with either idle
-  baseline, so the order holds for this machine and run only.
+- Rankings on other machines or runs.
 
 [Measurement and idle subtraction](running.md#energy-per-operation).
 Data: [round log, idle baselines and machine](data/energy-n30-2026-11-30/). `tests/test_findings.py`
@@ -296,10 +306,9 @@ on one runner with bw2calc 3.1.0 and PyPardiso 0.4.7.
 Linux instruction check: `just codspeed bw2calc bw2calc==3.0.0 pypardiso`.
 
 In a seven-pair [MultiScores run](../benchmarks/bench_bw2calc/bench_lca.py)
-on the ecoinvent-sized generator v5 profile, with energy measured as in
-[Energy per first score](#energy-per-first-score), setting the MKL library path explicitly cut median time from
-2.489 to 2.401 s for 10 demands. Median paired energy savings above idle were
-0.06 J, with a range of −4.22 to +3.84 J.
+on the ecoinvent-sized generator v5 profile, run on 22 November 2026, setting the MKL library
+path explicitly cut median time from 2.489 to 2.401 s for 10 demands. Median paired energy savings
+above idle were 0.06 J, with a range of −4.22 to +3.84 J.
 
 ### Two upstream crashes skip cases
 

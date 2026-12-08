@@ -1,6 +1,6 @@
 {
- "date": "2026-12-07",
- "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
+ "date": "2026-12-08",
+ "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
  "cells": [
   {
    "column": "latest",
@@ -8,9 +8,9 @@
    "os": "macos-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
-    "dir": "compat/latest-3.13-macos-latest/2026-12-05",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
+    "dir": "compat/latest-3.13-macos-latest/2026-12-08",
     "latest": "compat/latest-3.13-macos-latest",
     "files": [
      "requirements.txt",
@@ -33,9 +33,9 @@
    "os": "ubuntu-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
-    "dir": "compat/latest-3.13-ubuntu-latest/2026-12-05",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
+    "dir": "compat/latest-3.13-ubuntu-latest/2026-12-08",
     "latest": "compat/latest-3.13-ubuntu-latest",
     "files": [
      "requirements.txt",
@@ -58,9 +58,9 @@
    "os": "windows-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
-    "dir": "compat/latest-3.13-windows-latest/2026-12-05",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
+    "dir": "compat/latest-3.13-windows-latest/2026-12-08",
     "latest": "compat/latest-3.13-windows-latest",
     "files": [
      "requirements.txt",
@@ -83,9 +83,9 @@
    "os": "macos-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
-    "dir": "compat/latest-3.14-macos-latest/2026-12-05",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
+    "dir": "compat/latest-3.14-macos-latest/2026-12-08",
     "latest": "compat/latest-3.14-macos-latest",
     "files": [
      "requirements.txt",
@@ -108,9 +108,9 @@
    "os": "ubuntu-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
-    "dir": "compat/latest-3.14-ubuntu-latest/2026-12-05",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
+    "dir": "compat/latest-3.14-ubuntu-latest/2026-12-08",
     "latest": "compat/latest-3.14-ubuntu-latest",
     "files": [
      "requirements.txt",
@@ -133,9 +133,9 @@
    "os": "windows-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
-    "dir": "compat/latest-3.14-windows-latest/2026-12-05",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
+    "dir": "compat/latest-3.14-windows-latest/2026-12-08",
     "latest": "compat/latest-3.14-windows-latest",
     "files": [
      "requirements.txt",
@@ -158,8 +158,8 @@
    "os": "macos-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
     "dir": "compat/floors-3.13-macos-latest/2026-12-05",
     "latest": "compat/floors-3.13-macos-latest",
     "files": [
@@ -183,8 +183,8 @@
    "os": "ubuntu-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
     "dir": "compat/floors-3.13-ubuntu-latest/2026-12-05",
     "latest": "compat/floors-3.13-ubuntu-latest",
     "files": [
@@ -208,8 +208,8 @@
    "os": "windows-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
     "dir": "compat/floors-3.13-windows-latest/2026-12-05",
     "latest": "compat/floors-3.13-windows-latest",
     "files": [
@@ -233,8 +233,8 @@
    "os": "macos-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
     "dir": "compat/floors-3.14-macos-latest/2026-12-05",
     "latest": "compat/floors-3.14-macos-latest",
     "files": [
@@ -258,8 +258,8 @@
    "os": "ubuntu-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
     "dir": "compat/floors-3.14-ubuntu-latest/2026-12-05",
     "latest": "compat/floors-3.14-ubuntu-latest",
     "files": [
@@ -283,8 +283,8 @@
    "os": "windows-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
     "dir": "compat/floors-3.14-windows-latest/2026-12-05",
     "latest": "compat/floors-3.14-windows-latest",
     "files": [
@@ -308,9 +308,9 @@
    "os": "macos-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
-    "dir": "compat/pre-3.13-macos-latest/2026-12-05",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
+    "dir": "compat/pre-3.13-macos-latest/2026-12-08",
     "latest": "compat/pre-3.13-macos-latest",
     "files": [
      "requirements.txt",
@@ -323,7 +323,7 @@
      "bw2io": "0.9.17",
      "bw_graph_tools": "0.10",
      "bw_timex": "1.4.1",
-     "numpy": "2.5.5"
+     "numpy": "2.6.0rc1"
     }
    }
   },
@@ -333,9 +333,9 @@
    "os": "ubuntu-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
-    "dir": "compat/pre-3.13-ubuntu-latest/2026-12-05",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
+    "dir": "compat/pre-3.13-ubuntu-latest/2026-12-08",
     "latest": "compat/pre-3.13-ubuntu-latest",
     "files": [
      "requirements.txt",
@@ -348,7 +348,7 @@
      "bw2io": "0.9.17",
      "bw_graph_tools": "0.10",
      "bw_timex": "1.4.1",
-     "numpy": "2.5.5"
+     "numpy": "2.6.0rc1"
     }
    }
   },
@@ -358,9 +358,9 @@
    "os": "windows-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
-    "dir": "compat/pre-3.13-windows-latest/2026-12-05",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
+    "dir": "compat/pre-3.13-windows-latest/2026-12-08",
     "latest": "compat/pre-3.13-windows-latest",
     "files": [
      "requirements.txt",
@@ -373,7 +373,7 @@
      "bw2io": "0.9.17",
      "bw_graph_tools": "0.10",
      "bw_timex": "1.4.1",
-     "numpy": "2.5.5"
+     "numpy": "2.6.0rc1"
     }
    }
   },
@@ -383,9 +383,9 @@
    "os": "macos-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
-    "dir": "compat/pre-3.14-macos-latest/2026-12-05",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
+    "dir": "compat/pre-3.14-macos-latest/2026-12-08",
     "latest": "compat/pre-3.14-macos-latest",
     "files": [
      "requirements.txt",
@@ -398,7 +398,7 @@
      "bw2io": "0.9.17",
      "bw_graph_tools": "0.10",
      "bw_timex": "1.4.1",
-     "numpy": "2.5.5"
+     "numpy": "2.6.0rc1"
     }
    }
   },
@@ -408,9 +408,9 @@
    "os": "ubuntu-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
-    "dir": "compat/pre-3.14-ubuntu-latest/2026-12-05",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
+    "dir": "compat/pre-3.14-ubuntu-latest/2026-12-08",
     "latest": "compat/pre-3.14-ubuntu-latest",
     "files": [
      "requirements.txt",
@@ -423,7 +423,7 @@
      "bw2io": "0.9.17",
      "bw_graph_tools": "0.10",
      "bw_timex": "1.4.1",
-     "numpy": "2.5.5"
+     "numpy": "2.6.0rc1"
     }
    }
   },
@@ -433,9 +433,9 @@
    "os": "windows-latest",
    "today": "success",
    "green": {
-    "date": "2026-12-07",
-    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/47838593434",
-    "dir": "compat/pre-3.14-windows-latest/2026-12-05",
+    "date": "2026-12-08",
+    "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/48086503665",
+    "dir": "compat/pre-3.14-windows-latest/2026-12-08",
     "latest": "compat/pre-3.14-windows-latest",
     "files": [
      "requirements.txt",
@@ -448,7 +448,7 @@
      "bw2io": "0.9.17",
      "bw_graph_tools": "0.10",
      "bw_timex": "1.4.1",
-     "numpy": "2.5.5"
+     "numpy": "2.6.0rc1"
     }
    }
   },

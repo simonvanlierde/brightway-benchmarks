@@ -49,7 +49,7 @@ ipython==7.6.0
 ipython-genutils==0.2.0
 ipywidgets==7.5.0
 isoduration==20.11.0
-jedi==0.20.1
+jedi==0.20.2
 jinja2==3.1.6
 jsonpointer==3.12
 jsonschema==4.0.1
@@ -87,7 +87,7 @@ overrides==7.7.0
 packaging==24.0
 pandas==2.3.3
 pandocfilters==1.5.1
-parso==0.8.7
+parso==0.8.8
 peewee==4.0.1
 pickleshare==0.7.5
 pillow==13.0.0

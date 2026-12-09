@@ -39,8 +39,16 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "26"
-          cache: pnpm
-          cache-dependency-path: ui/pnpm-lock.yaml
+          package-manager-cache: false
+
+      - id: pnpm-store
+        run: |
+          store=$(pnpm store path --silent)
+          echo "path=$store" >>"$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ui/pnpm-lock.yaml', 'ui/package.json', 'ui/pnpm-workspace.yaml') }}
 
       - run: pnpm install --frozen-lockfile
       # Fails when the committed types are stale.

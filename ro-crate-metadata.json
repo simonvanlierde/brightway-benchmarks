@@ -16,7 +16,7 @@
       "@type": "Dataset",
       "name": "brightway-benchmarks results",
       "description": "asv timings of the Brightway stack on seeded synthetic LCA systems, with lock files.",
-      "datePublished": "2026-12-08",
+      "datePublished": "2026-12-09",
       "license": {
         "@id": "https://spdx.org/licenses/BSD-3-Clause"
       },
@@ -1243,6 +1243,9 @@
           "@id": "canary/pinned-x86-1/20261208T180531Z.json"
         },
         {
+          "@id": "canary/pinned-x86-1/20261209T180532Z.json"
+        },
+        {
           "@id": "matrix_utils/benchmarks.json"
         },
         {
@@ -2022,6 +2025,9 @@
         },
         {
           "@id": "canary/pinned-x86-1/20261208T180531Z.json"
+        },
+        {
+          "@id": "canary/pinned-x86-1/20261209T180532Z.json"
         },
         {
           "@id": "matrix_utils/pinned-x86-1/versions-0e4121f85ed4d6bafea72abeb49c3f40.txt"
@@ -5764,6 +5770,11 @@
     },
     {
       "@id": "canary/pinned-x86-1/20261208T180531Z.json",
+      "@type": "File",
+      "description": "one night of the machine's canary (scripts/canary.py)"
+    },
+    {
+      "@id": "canary/pinned-x86-1/20261209T180532Z.json",
       "@type": "File",
       "description": "one night of the machine's canary (scripts/canary.py)"
     },

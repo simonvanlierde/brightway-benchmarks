@@ -116,7 +116,9 @@ def refusal(
 
 
 def scale_factor(source: dict[str, Any], target: dict[str, Any]) -> Decimal:
-    return GRAMS[source["ucum_code"]] / GRAMS[target["ucum_code"]]
+    """Equal codes scale unchanged, as the producer does; unequal codes outside `GRAMS` raise KeyError."""
+    unit, to = source["ucum_code"], target["ucum_code"]
+    return Decimal(1) if unit == to else GRAMS[unit] / GRAMS[to]
 
 
 def load_pinned_base(path: Path) -> dict[str, Any]:
@@ -242,6 +244,8 @@ def test_refuse_malformed_profiles() -> None:
         "no source_label": without("source_label"),
         "no provenance": without("provenance"),
         "blank source_system": source | {"source_system": " "},
+        "numeric source_system": source | {"source_system": 1},
+        "numeric flag": source | {"flags": [1]},
         "numeric source_release": source | {"source_release": 1.2},
         "numeric source_unit": source | {"source_unit": 1},
         "list boundary": source | {"boundary": ["operational electricity"]},
@@ -282,12 +286,17 @@ def test_refuse_different_method_kinds() -> None:
     for case in statements["kind_comparisons"]:
         source, target = profile("100", case["source_kind"]), profile("grams", case["target_kind"])
         assert refusal(source, target, aliases) == case["reason"], case["case_id"]
+    other = profile("grams", "estimated") | {"boundary": "other-boundary"}
+    assert refusal(profile("100", "measured"), other, aliases) == "method_kind_mismatch"
     measured = profile("grams", "measured") | {"flags": ["other caveat"]}
     assert refusal(profile("100", "measured"), measured, aliases) is None
 
 
 def test_rescale_pinned_values() -> None:
-    """Each pinned value converts by the exact unit factor; Decimal matches the producer's single rounding."""
+    """Each pinned value converts by the exact unit factor.
+
+    Decimal matches the producer's single rounding for these pinned values.
+    """
     document = load_pinned_base(FIXTURES / "v1.json")
     aliases = {identity(alias): alias for alias in document["aliases"]}
     for case in load_pinned_statements(FIXTURES / "v3.json")["rescaling"]:
@@ -311,6 +320,13 @@ def test_scale_grams_to_kilograms() -> None:
     assert float(Decimal(9) * factor) == 9.0 / 1000 != 9.0 * 0.001
 
 
+def test_scale_factor_by_unit_code() -> None:
+    """Equal non-mass codes scale unchanged; unequal codes the oracle cannot convert are refused."""
+    assert scale_factor({"ucum_code": "{CTUh}"}, {"ucum_code": "{CTUh}"}) == 1
+    with TestCase().assertRaises(KeyError):  # noqa: PT027
+        scale_factor({"ucum_code": "m3"}, {"ucum_code": "{CTUh}"})
+
+
 if __name__ == "__main__":
     test_pinned_impact_contract()
     test_round_log_evidence()
@@ -322,3 +338,4 @@ if __name__ == "__main__":
     test_refuse_different_method_kinds()
     test_rescale_pinned_values()
     test_scale_grams_to_kilograms()
+    test_scale_factor_by_unit_code()

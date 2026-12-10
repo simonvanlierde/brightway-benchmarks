@@ -1,0 +1,193 @@
+{
+  "fixture_version": 3,
+  "contract_version": "0.2-pilot.2",
+  "extends_sha256": "988408ff065b92a1146da2dc945567c141b5ee0a6c718590e623b23892f75a2a",
+  "observations": [
+    {
+      "case_id": "bare-point",
+      "observation": {
+        "value": 1.25
+      },
+      "rejected_for": "missing_statement"
+    },
+    {
+      "case_id": "null-unknown",
+      "observation": {
+        "value": 1.25,
+        "unknown": null
+      },
+      "rejected_for": "missing_statement"
+    },
+    {
+      "case_id": "draws-only",
+      "observation": {
+        "value": 1.0,
+        "draws": [
+          {
+            "draw_id": "a",
+            "value": 1.0
+          }
+        ]
+      },
+      "rejected_for": "missing_statement"
+    },
+    {
+      "case_id": "bounds-without-basis",
+      "observation": {
+        "value": 1.0,
+        "low": 0.5,
+        "high": 2.0
+      },
+      "rejected_for": "missing_basis"
+    },
+    {
+      "case_id": "free-text-basis",
+      "observation": {
+        "value": 1.0,
+        "low": 0.5,
+        "high": 2.0,
+        "basis": "whatever"
+      },
+      "rejected_for": "invalid_basis"
+    },
+    {
+      "case_id": "sample-range-without-n",
+      "observation": {
+        "value": 1.0,
+        "low": 0.5,
+        "high": 2.0,
+        "basis": "sample-range"
+      },
+      "rejected_for": "missing_n"
+    },
+    {
+      "case_id": "unknown-with-draws",
+      "observation": {
+        "value": 1.0,
+        "unknown": true,
+        "draws": [
+          {
+            "draw_id": "a",
+            "value": 1.0
+          }
+        ]
+      },
+      "rejected_for": "draws_with_unknown"
+    },
+    {
+      "case_id": "wide-range-of-one-sample",
+      "observation": {
+        "value": 1.0,
+        "low": 0.5,
+        "high": 2.0,
+        "basis": "sample-range",
+        "n": 1
+      },
+      "rejected_for": "single_sample_range"
+    },
+    {
+      "case_id": "bounds-with-basis",
+      "observation": {
+        "value": 1.0,
+        "low": 0.5,
+        "high": 2.0,
+        "basis": "p05-p95",
+        "n": 1000
+      }
+    },
+    {
+      "case_id": "sample-range-with-n",
+      "observation": {
+        "value": 1.0,
+        "low": 0.5,
+        "high": 2.0,
+        "basis": "sample-range",
+        "n": 2
+      }
+    },
+    {
+      "case_id": "explicit-unknown",
+      "observation": {
+        "value": 1.25,
+        "unknown": true
+      }
+    },
+    {
+      "case_id": "distribution",
+      "observation": {
+        "value": 1.0,
+        "distribution_json": "{\"type\":\"normal\",\"loc\":1.0,\"scale\":0.1}"
+      }
+    }
+  ],
+  "method_kinds": [
+    "measured",
+    "modelled",
+    "estimated"
+  ],
+  "kind_comparisons": [
+    {
+      "case_id": "measured-to-estimated",
+      "source_kind": "measured",
+      "target_kind": "estimated",
+      "reason": "method_kind_mismatch"
+    },
+    {
+      "case_id": "modelled-to-measured",
+      "source_kind": "modelled",
+      "target_kind": "measured",
+      "reason": "method_kind_mismatch"
+    },
+    {
+      "case_id": "same-kind",
+      "source_kind": "measured",
+      "target_kind": "measured",
+      "reason": null
+    },
+    {
+      "case_id": "target-unlabelled",
+      "source_kind": "measured",
+      "target_kind": null,
+      "reason": null
+    }
+  ],
+  "source": {
+    "source_system": "synthetic",
+    "source_release": "1",
+    "source_id": "100",
+    "source_label": "GWP (100 years)",
+    "source_unit": "kg CO₂e",
+    "ucum_code": "kg{CO2-eq}",
+    "provenance": "https://example.org/impact-pilot/observation/100",
+    "functional_unit": "one completed run",
+    "boundary": "operational electricity",
+    "method_kind": "modelled",
+    "flags": [
+      "factor uncertainty unknown",
+      "synthetic inputs, not measured"
+    ]
+  },
+  "rescaling": [
+    {
+      "case_id": "g-to-kg-divides-once",
+      "source": "grams",
+      "target": "100",
+      "value": 9.0,
+      "expected": 0.009
+    },
+    {
+      "case_id": "g-to-kg-negative",
+      "source": "grams",
+      "target": "100",
+      "value": -13.0,
+      "expected": -0.013
+    },
+    {
+      "case_id": "kg-to-g",
+      "source": "100",
+      "target": "grams",
+      "value": 0.009,
+      "expected": 9.0
+    }
+  ]
+}

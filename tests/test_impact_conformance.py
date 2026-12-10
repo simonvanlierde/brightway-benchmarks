@@ -17,6 +17,7 @@ from unittest import TestCase
 FIXTURES = Path(__file__).parent / "fixtures" / "impact-conformance"
 CONTRACT_DIGEST = "fa32e3df5862fcdcb5487dfd12e5b13600c41589cf4213da63165d48a7e87234"
 SUPPLEMENT_DIGEST = "988408ff065b92a1146da2dc945567c141b5ee0a6c718590e623b23892f75a2a"
+STATEMENTS_DIGEST = "af539a88ef034c85a0ff0a50456b64dca23b6aaf73ec3b07a1b9330f1b3f32af"
 RAW_UNITS = {
     "kg CO₂e": "kg{CO2-eq}",
     "g CO₂e": "g{CO2-eq}",
@@ -114,9 +115,21 @@ def refusal(
     return next((reason for ok, reason in checks if not ok), None)
 
 
+def scale_factor(source: dict[str, Any], target: dict[str, Any]) -> Decimal:
+    return GRAMS[source["ucum_code"]] / GRAMS[target["ucum_code"]]
+
+
 def load_pinned_base(path: Path) -> dict[str, Any]:
     contents = path.read_bytes()
     assert hashlib.sha256(contents).hexdigest() == CONTRACT_DIGEST, "v1.json digest does not match the pinned contract"
+    return json.loads(contents, parse_float=Decimal)
+
+
+def load_pinned_statements(path: Path) -> dict[str, Any]:
+    contents = path.read_bytes()
+    assert hashlib.sha256(contents).hexdigest() == STATEMENTS_DIGEST, (
+        "v3.json digest does not match the pinned contract"
+    )
     return json.loads(contents, parse_float=Decimal)
 
 
@@ -136,7 +149,7 @@ def test_pinned_impact_contract() -> None:
             assert case["expected"] == {"status": "refused", "reason": result}, case["case_id"]
             continue
         scaled += 1
-        factor = GRAMS[source["ucum_code"]] / GRAMS[target["ucum_code"]]
+        factor = scale_factor(source, target)
         expected = case["expected"]
         assert expected["status"] == "scaled"
         actual = {key: observation[key] * factor for key in ("value", "low", "high")}
@@ -212,6 +225,7 @@ def test_refuse_source_metadata_that_conflicts_with_an_alias() -> None:
 
 def test_refuse_malformed_profiles() -> None:
     """A malformed profile is refused with a reason; it neither raises nor compares."""
+    # The producer raises on these profiles; the oracle returns a reason instead, so one table checks both sides.
     document = load_pinned_base(FIXTURES / "v1.json")
     aliases = {identity(alias): alias for alias in document["aliases"]}
     source, target = (document["profiles"][key] for key in ("100", "grams"))
@@ -249,15 +263,37 @@ def test_refuse_malformed_profiles() -> None:
     assert refusal(source, target, aliases) is None
 
 
+def test_pinned_statements() -> None:
+    statements = load_pinned_statements(FIXTURES / "v3.json")
+    assert statements["fixture_version"] == 3
+    assert statements["extends_sha256"] == SUPPLEMENT_DIGEST
+    assert tuple(statements["method_kinds"]) == METHOD_KINDS
+
+
 def test_refuse_different_method_kinds() -> None:
     """Two profiles that both name a method kind must name the same one; flags are never compared."""
     document = load_pinned_base(FIXTURES / "v1.json")
     aliases = {identity(alias): alias for alias in document["aliases"]}
-    source, target = (document["profiles"][key] for key in ("100", "grams"))
-    measured, estimated = {"method_kind": "measured"}, {"method_kind": "estimated"}
-    assert refusal(source | measured, target | estimated, aliases) == "method_kind_mismatch"
-    assert refusal(source | measured, target | measured | {"flags": ["other caveat"]}, aliases) is None
-    assert refusal(source | measured, target, aliases) is None
+    statements = load_pinned_statements(FIXTURES / "v3.json")
+
+    def profile(key: str, kind: str | None) -> dict[str, Any]:
+        return document["profiles"][key] | ({"method_kind": kind} if kind else {})
+
+    for case in statements["kind_comparisons"]:
+        source, target = profile("100", case["source_kind"]), profile("grams", case["target_kind"])
+        assert refusal(source, target, aliases) == case["reason"], case["case_id"]
+    measured = profile("grams", "measured") | {"flags": ["other caveat"]}
+    assert refusal(profile("100", "measured"), measured, aliases) is None
+
+
+def test_rescale_pinned_values() -> None:
+    """Each pinned value converts by the exact unit factor; Decimal matches the producer's single rounding."""
+    document = load_pinned_base(FIXTURES / "v1.json")
+    aliases = {identity(alias): alias for alias in document["aliases"]}
+    for case in load_pinned_statements(FIXTURES / "v3.json")["rescaling"]:
+        source, target = (document["profiles"][case[key]] for key in ("source", "target"))
+        assert refusal(source, target, aliases) is None, case["case_id"]
+        assert case["value"] * scale_factor(source, target) == case["expected"], case["case_id"]
 
 
 def test_scale_grams_to_kilograms() -> None:
@@ -266,7 +302,7 @@ def test_scale_grams_to_kilograms() -> None:
     aliases = {identity(alias): alias for alias in document["aliases"]}
     source, target = (document["profiles"][key] for key in ("grams", "100"))
     assert refusal(source, target, aliases) is None
-    factor = GRAMS[source["ucum_code"]] / GRAMS[target["ucum_code"]]
+    factor = scale_factor(source, target)
     assert factor == Decimal("0.001")
     observation = document["observation"]
     scaled = {key: observation[key] * factor for key in ("value", "low", "high")}
@@ -282,5 +318,7 @@ if __name__ == "__main__":
     test_supplement_rejects_modified_base_when_run_alone()
     test_refuse_source_metadata_that_conflicts_with_an_alias()
     test_refuse_malformed_profiles()
+    test_pinned_statements()
     test_refuse_different_method_kinds()
+    test_rescale_pinned_values()
     test_scale_grams_to_kilograms()

@@ -63,12 +63,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/43/65/318323f98dbee45d4
 wheels = [{ url = "https://files.pythonhosted.org/packages/88/c6/92fcd42f1ba33e1184263f25bfabf3d27c383410470f169e4b8163bf9c17/beautifulsoup4-4.15.0-py3-none-any.whl", upload-time = 2026-06-07T16:44:21Z, size = 109924, hashes = { sha256 = "d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9" } }]
 
 [[packages]]
-name = "bleach"
-version = "6.4.0"
-sdist = { url = "https://files.pythonhosted.org/packages/48/3c/e12ac860709702bd5ebeb9b56a4fe334f1001246ee1b8f2b7ee28912df7d/bleach-6.4.0.tar.gz", upload-time = 2026-06-05T13:01:13Z, size = 204857, hashes = { sha256 = "4202482733d85cedd04e59fcb2f89f4e4c7c385a78d3c3c23c30446843a37452" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/58/9d/40b6267367182187139a4000b82a3b287d84d745bccd808e75d916920e9d/bleach-6.4.0-py3-none-any.whl", upload-time = 2026-06-05T13:01:12Z, size = 165109, hashes = { sha256 = "4b6b6a54fff2e69a3dde9d21cc6301220bee3c3cb792187d11403fd795031081" } }]
-
-[[packages]]
 name = "blinker"
 version = "1.5"
 sdist = { url = "https://files.pythonhosted.org/packages/2b/12/82786486cefb68685bb1c151730f510b0f4e5d621d77f245bc0daf9a6c64/blinker-1.5.tar.gz", upload-time = 2022-07-17T17:40:05Z, size = 27022, hashes = { sha256 = "923e5e2f69c155f2cc42dafbbd70e16e3fde24d2d4aa2ab72fbe386238892462" } }
@@ -461,9 +455,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/36/c9/94d73e5a01c5b92
 
 [[packages]]
 name = "nbconvert"
-version = "7.17.2"
-sdist = { url = "https://files.pythonhosted.org/packages/53/6a/252c7620305a9661205aed7a2a4b3592f5207bfca56ad11b7dea2c5ec2f6/nbconvert-7.17.2.tar.gz", upload-time = 2026-10-12T09:11:19Z, size = 865989, hashes = { sha256 = "344a218e8595117ce37396ed025d994f146d076226ebac59255a2fa085ab24d8" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/81/fd/a8d457af68848a8e5c12dd1d84ff35c415db471af78280e0703db4efbb12/nbconvert-7.17.2-py3-none-any.whl", upload-time = 2026-10-12T09:11:17Z, size = 262094, hashes = { sha256 = "6a143c11c00bf831604da4b1be4347d36ea52367057eb920135d69bc2862fed2" } }]
+version = "7.18.0"
+sdist = { url = "https://files.pythonhosted.org/packages/4f/99/14c162f597fe1829b688abcfe6fa51b32bf11f256929f251350fe20ff736/nbconvert-7.18.0.tar.gz", upload-time = 2026-12-10T13:29:30Z, size = 875839, hashes = { sha256 = "f747dcacabe96a73c5ed119517bb393f66bc505574c8cd10d7bbe03db1a0cf4e" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/5c/3d/cb2692e9c8a7ea4207586c71ab62077365ca0a4db4d7da989b2db899a7fc/nbconvert-7.18.0-py3-none-any.whl", upload-time = 2026-12-10T13:29:27Z, size = 266361, hashes = { sha256 = "c4162cfa558ac93d9db35accbb5cf0519ec535e68815330a0953223fea8ed46d" } }]
 
 [[packages]]
 name = "nbformat"
@@ -849,21 +843,15 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/a4/95/d2616129c971d98
 
 [[packages]]
 name = "terminado"
-version = "0.18.1"
-sdist = { url = "https://files.pythonhosted.org/packages/8a/11/965c6fd8e5cc254f1fe142d547387da17a8ebfd75a3455f637c663fb38a0/terminado-0.18.1.tar.gz", upload-time = 2024-03-12T14:34:39Z, size = 32701, hashes = { sha256 = "de09f2c4b85de4765f7714688fff57d3e75bad1f909b589fde880460c753fd2e" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/6a/9e/2064975477fdc887e47ad42157e214526dcad8f317a948dee17e1659a62f/terminado-0.18.1-py3-none-any.whl", upload-time = 2024-03-12T14:34:36Z, size = 14154, hashes = { sha256 = "a4468e1b37bb318f8a86514f65814e1afc977cf29b3992a4500d9dd305dcceb0" } }]
+version = "0.19.0"
+sdist = { url = "https://files.pythonhosted.org/packages/80/1f/d0c49992ee34a211110ff0e1b3fbfbea52dac0a43774bf54690375fdf102/terminado-0.19.0.tar.gz", upload-time = 2026-12-09T19:03:55Z, size = 46854, hashes = { sha256 = "735bfd8122589505f79e3a4f4145b980bbcc2217fe8355afb07f157507e549a4" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/5a/4f/feeca4e73d7b4493f8ba7dad936d0a7f66b6c818320aaa4b4bd66b2b5748/terminado-0.19.0-py3-none-any.whl", upload-time = 2026-12-09T19:03:52Z, size = 21570, hashes = { sha256 = "ffaf84487b91737eb0a5e761786b6fdfba1d8f24f7b659c9a1d56bd31050882a" } }]
 
 [[packages]]
 name = "threadpoolctl"
 version = "3.0.0"
 sdist = { url = "https://files.pythonhosted.org/packages/99/29/1a048829f9cdb14b98e676bf9970afb7c2b9d27e6403eb820322ba476d36/threadpoolctl-3.0.0.tar.gz", upload-time = 2021-10-01T12:20:48Z, size = 32322, hashes = { sha256 = "d03115321233d0be715f0d3a5ad1d6c065fe425ddc2d671ca8e45e9fd5d7a52a" } }
 wheels = [{ url = "https://files.pythonhosted.org/packages/ff/fe/8aaca2a0db7fd80f0b2cf8a16a034d3eea8102d58ff9331d2aaf1f06766a/threadpoolctl-3.0.0-py3-none-any.whl", upload-time = 2021-10-01T12:20:19Z, size = 14040, hashes = { sha256 = "4fade5b3b48ae4b1c30f200b28f39180371104fccc642e039e0f2435ec8cc211" } }]
-
-[[packages]]
-name = "tinycss2"
-version = "1.5.1"
-sdist = { url = "https://files.pythonhosted.org/packages/a3/ae/2ca4913e5c0f09781d75482874c3a95db9105462a92ddd303c7d285d3df2/tinycss2-1.5.1.tar.gz", upload-time = 2025-11-23T10:29:10Z, size = 88195, hashes = { sha256 = "d339d2b616ba90ccce58da8495a78f46e55d4d25f9fd71dfd526f07e7d53f957" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/60/45/c7b5c3168458db837e8ceab06dc77824e18202679d0463f0e8f002143a97/tinycss2-1.5.1-py3-none-any.whl", upload-time = 2025-11-23T10:29:08Z, size = 28404, hashes = { sha256 = "3415ba0f5839c062696996998176c4a3751d18b7edaaeeb658c9ce21ec150661" } }]
 
 [[packages]]
 name = "tornado"
@@ -882,6 +870,12 @@ name = "traitlets"
 version = "5.16.1"
 sdist = { url = "https://files.pythonhosted.org/packages/2c/2e/a7fbfe268c8a3b32546930c0297c101d65a4a14c304ad5790a9f478f0e4e/traitlets-5.16.1.tar.gz", upload-time = 2026-08-03T08:32:36Z, size = 166137, hashes = { sha256 = "ed900c2b631aa3a112811139fa97b8d2c3bad5e989656bba4b7e52c7852c18c1" } }
 wheels = [{ url = "https://files.pythonhosted.org/packages/ad/66/0d785f0bc5e4315a96c989bb476d0fc07ea4f85132550c7b156ca2035d52/traitlets-5.16.1-py3-none-any.whl", upload-time = 2026-08-03T08:32:34Z, size = 86211, hashes = { sha256 = "f775618166caa0396c8e337099240f2bd3e5e917d203b2e6fbe21a58d3cb1f6b" } }]
+
+[[packages]]
+name = "turbohtml"
+version = "1.16.5"
+sdist = { url = "https://files.pythonhosted.org/packages/1c/01/26e22b3c8ee5d42ff39c6d1a70bfd3529baed3c99991ac4e67e9e9a0e165/turbohtml-1.16.5.tar.gz", upload-time = 2026-11-23T18:36:39Z, size = 5790541, hashes = { sha256 = "2d098eb40fceaa7db0e1b32bdf816d08b693d20c75cea2a0eb97adc0179148b0" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/1b/0c/6dd4fff915d27a8a94d6258af67d6192672c4867877bb15a171ad7db7623/turbohtml-1.16.5-cp314-cp314-manylinux_2_28_x86_64.whl", upload-time = 2026-11-23T18:36:41Z, size = 2304461, hashes = { sha256 = "21a13b559e99696ad534ff044d1757d627a0d8463caa44fb0b2dc9cd637905f4" } }]
 
 [[packages]]
 name = "typing-extensions"
@@ -932,12 +926,6 @@ name = "webcolors"
 version = "25.10.0"
 sdist = { url = "https://files.pythonhosted.org/packages/1d/7a/eb316761ec35664ea5174709a68bbd3389de60d4a1ebab8808bfc264ed67/webcolors-25.10.0.tar.gz", upload-time = 2025-10-31T07:51:03Z, size = 53491, hashes = { sha256 = "62abae86504f66d0f6364c2a8520de4a0c47b80c03fc3a5f1815fedbef7c19bf" } }
 wheels = [{ url = "https://files.pythonhosted.org/packages/e2/cc/e097523dd85c9cf5d354f78310927f1656c422bd7b2613b2db3e3f9a0f2c/webcolors-25.10.0-py3-none-any.whl", upload-time = 2025-10-31T07:51:01Z, size = 14905, hashes = { sha256 = "032c727334856fc0b968f63daa252a1ac93d33db2f5267756623c210e57a4f1d" } }]
-
-[[packages]]
-name = "webencodings"
-version = "0.6.1"
-sdist = { url = "https://files.pythonhosted.org/packages/d5/a0/8fd707bcb776a7be556bad06a2ea5fb9bd519df78ef8e26f70ccf0f38bff/webencodings-0.6.1.tar.gz", upload-time = 2026-08-15T14:22:57Z, size = 15001, hashes = { sha256 = "565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/77/c6/040cbc72480d789a5f40d63fb484d3106554c4dfa2d2b70ad5022057750f/webencodings-0.6.1-py3-none-any.whl", upload-time = 2026-08-15T14:22:56Z, size = 8745, hashes = { sha256 = "7fab6269c8bf237c657876b52058ccb182e861518d1c695c1a9aaa8c1c105d5b" } }]
 
 [[packages]]
 name = "websocket-client"

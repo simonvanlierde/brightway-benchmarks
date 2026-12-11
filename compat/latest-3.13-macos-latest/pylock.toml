@@ -122,12 +122,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/72/b6/c57ebdbe3026187e4
 wheels = [{ url = "https://files.pythonhosted.org/packages/15/16/3ceaa904610155a49cc984dc575c93437d6f69757f4ebf05decc19ed88e2/bw2parameters-1.1.0-py3-none-any.whl", upload-time = 2023-04-18T08:53:27Z, size = 15238, hashes = { sha256 = "ea32c262a45a58f51cc97bc88595d4d23e6a936a476087b3fbf22a0227ebd1d8" } }]
 
 [[packages]]
-name = "cachebox"
-version = "6.2.12"
-sdist = { url = "https://files.pythonhosted.org/packages/4d/43/d897a124ccfcf5fed769af04ea5c6c51ae4b5283a520483275b2542e0e12/cachebox-6.2.12.tar.gz", upload-time = 2026-12-09T12:24:00Z, size = 289891, hashes = { sha256 = "562acfdca605eeb90186e403e82aad1c92c8639159531b2d159e7e7c439dacf3" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/83/b1/26b90f59d850c99d1c119a54a351bfd052a29cf7db0d509ae26dc2f34173/cachebox-6.2.12-cp313-cp313-macosx_11_0_arm64.whl", upload-time = 2026-12-09T12:21:43Z, size = 481000, hashes = { sha256 = "bc176cb2e9e11902921aac117037fd0adb48ce032dbd39fab0dbfc53b39ef7e7" } }]
-
-[[packages]]
 name = "certifi"
 version = "2026.11.20"
 sdist = { url = "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz", upload-time = 2026-11-20T23:37:49Z, size = 128901, hashes = { sha256 = "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e" } }
@@ -163,9 +157,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/e7/05/c19819d5e3d9529
 
 [[packages]]
 name = "deepdiff"
-version = "9.2.1"
-sdist = { url = "https://files.pythonhosted.org/packages/f9/da/6ac44e4e37c46643adc3230674517079f7c130c04597df2bb714f3dc5c57/deepdiff-9.2.1.tar.gz", upload-time = 2026-11-18T20:37:27Z, size = 410282, hashes = { sha256 = "6ca37d0c19b6cc75808239992172c9c26942192445073a01a7e58138f5f3594c" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/d6/44/baa39e4928d5e16c925d1c4c33f0e9c86462c24869afa27000b8b6d49176/deepdiff-9.2.1-py3-none-any.whl", upload-time = 2026-11-18T20:37:25Z, size = 201457, hashes = { sha256 = "d96257cc07065bd6355153ec5643a3258802717ae8476ec711fb81cd069d8e5c" } }]
+version = "9.3.0"
+sdist = { url = "https://files.pythonhosted.org/packages/de/93/969a24b9afbf3db3a27520d27615bf2142bcb0792a50b9832b490d2b633d/deepdiff-9.3.0.tar.gz", upload-time = 2026-12-11T17:40:50Z, size = 410200, hashes = { sha256 = "9564b630bf16cdd82e1574ba936964dddc1bfe5eb33da75c33bdd39195c9128b" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/9b/b5/a9e24b8fa2dca63d7afc93fa35bb662f2f5f8cc3164b641e5268426d8701/deepdiff-9.3.0-py3-none-any.whl", upload-time = 2026-12-11T17:40:48Z, size = 200736, hashes = { sha256 = "076ad16c55adeb15b37daa7d6091733d9311a6c857dcdedec5d9d4f019860fce" } }]
 
 [[packages]]
 name = "deprecated"
@@ -232,9 +226,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/ab/6e/81d47999aebc1b1
 
 [[packages]]
 name = "idna"
-version = "3.21"
-sdist = { url = "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz", upload-time = 2026-12-04T01:41:56Z, size = 225738, hashes = { sha256 = "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl", upload-time = 2026-12-04T01:41:55Z, size = 69750, hashes = { sha256 = "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7" } }]
+version = "3.22"
+sdist = { url = "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz", upload-time = 2026-12-10T23:00:32Z, size = 227462, hashes = { sha256 = "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl", upload-time = 2026-12-10T23:00:31Z, size = 70668, hashes = { sha256 = "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4" } }]
 
 [[packages]]
 name = "inflate64"

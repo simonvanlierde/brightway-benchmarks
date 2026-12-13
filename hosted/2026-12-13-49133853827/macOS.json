@@ -1,0 +1,932 @@
+{
+ "format": "bwbench-ratios/1",
+ "tier": "hosted",
+ "machine": "GitHub macos26",
+ "created": "2026-12-13T16:25:27Z",
+ "source": {
+  "commit": "27c04ad67cb53576fcad6fed4a2c65840805d7e7",
+  "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/49133853827"
+ },
+ "rounds": 20,
+ "repeats": 3,
+ "seed": 3166116999,
+ "resamples": 10000,
+ "fingerprint": {
+  "version": 2,
+  "os": "Darwin",
+  "kernel": "25.6.0",
+  "arch": "arm64",
+  "cpu_model": "Apple M1 (Virtual)",
+  "core_type": null,
+  "smt": false,
+  "governor": null,
+  "power_profile": null,
+  "python": "CPython 3.13.17",
+  "blas": null,
+  "lock": null,
+  "image": null,
+  "data": null
+ },
+ "comparisons": [
+  {
+   "id": "solvers",
+   "case": "bench_lca.SingleScore.time_first_score",
+   "params": {
+    "size": "smoke",
+    "cls": "LCA"
+   },
+   "baseline": "superlu",
+   "arms": {
+    "superlu": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc",
+      "scikit-umfpack"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-umfpack": "0.4.2"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Darwin",
+      "kernel": "25.6.0",
+      "arch": "arm64",
+      "cpu_model": "Apple M1 (Virtual)",
+      "core_type": null,
+      "smt": false,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.17",
+      "blas": "accelerate unknown",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "87e9fdc35f32395af87ee29335a54584a8f71932953f419c7d3c91eb09da0a0c"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.002471041000006835,
+      0.0023809159999927942,
+      0.0021505419999812148,
+      0.0029234170000052018,
+      0.002139666000005036,
+      0.0031639999999981683,
+      0.0020407920000025115,
+      0.001921917000004214,
+      0.0021392920000096183,
+      0.002088041000007479,
+      0.0024203749999855972,
+      0.002113916000013205,
+      0.00205850000000396,
+      0.002558665999998766,
+      0.0022659580000095048,
+      0.0022049579999929847,
+      0.002253999999993539,
+      0.0023094590000027893,
+      0.0034788749999847823,
+      0.001949999999993679
+     ],
+     "missing": null
+    },
+    "umfpack": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc",
+      "scikit-umfpack"
+     ],
+     "solver": "umfpack",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-umfpack": "0.4.2"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Darwin",
+      "kernel": "25.6.0",
+      "arch": "arm64",
+      "cpu_model": "Apple M1 (Virtual)",
+      "core_type": null,
+      "smt": false,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.17",
+      "blas": "accelerate unknown",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "87e9fdc35f32395af87ee29335a54584a8f71932953f419c7d3c91eb09da0a0c"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.0020112090000168337,
+      0.002252791000017851,
+      0.002330083000003924,
+      0.0026084579999974267,
+      0.0026429170000028535,
+      0.0021329170000115028,
+      0.002457249999991973,
+      0.0025047089999929995,
+      0.002223332999989225,
+      0.0036742079999783073,
+      0.002352957999988803,
+      0.0028217079999990347,
+      0.0028840829999978723,
+      0.0023342920000004597,
+      0.002481540999980325,
+      0.0022112089999950513,
+      0.0025618749999978263,
+      0.0024907499999926586,
+      0.0024789999999939027,
+      0.003946207999973694
+     ],
+     "missing": null
+    },
+    "pypardiso": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc",
+      "scikit-umfpack"
+     ],
+     "solver": null,
+     "versions": {},
+     "fingerprint": {
+      "version": 2,
+      "os": "Darwin",
+      "kernel": "25.6.0",
+      "arch": "arm64",
+      "cpu_model": "Apple M1 (Virtual)",
+      "core_type": null,
+      "smt": false,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.17",
+      "blas": "accelerate unknown",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "87e9fdc35f32395af87ee29335a54584a8f71932953f419c7d3c91eb09da0a0c"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [],
+     "missing": "PyPardiso requires Intel MKL, which has no Apple Silicon build"
+    },
+    "accelerate": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc",
+      "scikit-umfpack"
+     ],
+     "solver": null,
+     "versions": {},
+     "fingerprint": {
+      "version": 2,
+      "os": "Darwin",
+      "kernel": "25.6.0",
+      "arch": "arm64",
+      "cpu_model": "Apple M1 (Virtual)",
+      "core_type": null,
+      "smt": false,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.17",
+      "blas": "accelerate unknown",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "87e9fdc35f32395af87ee29335a54584a8f71932953f419c7d3c91eb09da0a0c"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [],
+     "missing": "the case failed:     assert_reached() /     ~~~~~~~~~~~~~~^^ /   File \"~/work/_temp/ratio-work/.bwbench-stage/bwbench/solvers.py\", line 179, in assert_reached /     raise AssertionError(msg) / AssertionError: bw2calc never called the patched accelerate: its solver names have moved"
+    }
+   },
+   "ratios": [
+    {
+     "candidate": "umfpack",
+     "ratio": 1.0911938790833922,
+     "ci95": [
+      0.9742517119234047,
+      1.23021228802451
+     ],
+     "seconds": {
+      "baseline": 0.002229478999993262,
+      "candidate": 0.002480270499987114
+     },
+     "missing": null
+    },
+    {
+     "candidate": "pypardiso",
+     "ratio": null,
+     "ci95": null,
+     "seconds": null,
+     "missing": "candidate missing"
+    },
+    {
+     "candidate": "accelerate",
+     "ratio": null,
+     "ci95": null,
+     "seconds": null,
+     "missing": "candidate missing"
+    }
+   ]
+  },
+  {
+   "id": "install-path",
+   "case": "bench_lca.SingleScore.time_first_score",
+   "params": {
+    "size": "smoke",
+    "cls": "LCA"
+   },
+   "baseline": "pypi",
+   "arms": {
+    "pypi": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Darwin",
+      "kernel": "25.6.0",
+      "arch": "arm64",
+      "cpu_model": "Apple M1 (Virtual)",
+      "core_type": null,
+      "smt": false,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.17",
+      "blas": "accelerate unknown",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "5d9c883951b2354d60251de2d4f7a41e8bdadd1fb08eb48aab4ca05c5081502d"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.0028503750000083983,
+      0.0026689160000046286,
+      0.0026508340000077624,
+      0.00210200000000782,
+      0.003434290999990708,
+      0.007020249999982298,
+      0.002798541999993631,
+      0.0024509170000328595,
+      0.0022574170000098093,
+      0.00248820799998839,
+      0.004827625000018543,
+      0.0032250840000074277,
+      0.005743917000017973,
+      0.0021133340000005774,
+      0.0022969579999880807,
+      0.002601542000036261,
+      0.0022034170000324593,
+      0.0015519159999826115,
+      0.0020078329999932976,
+      0.002452542000014546
+     ],
+     "missing": null
+    },
+    "conda-forge": {
+     "installer": "pixi",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.0.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-umfpack": "0.4.2"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Darwin",
+      "kernel": "25.6.0",
+      "arch": "arm64",
+      "cpu_model": "Apple M1 (Virtual)",
+      "core_type": null,
+      "smt": false,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.18",
+      "blas": "libblas-3.11.0-12_h51639a9_openblas",
+      "lock": {
+       "name": "pixi.lock",
+       "sha256": "b418048684b45368da936d67a2495b3883a97aa4534322f982980bda2c093867"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.0028246660000093016,
+      0.0016736670000057075,
+      0.0031488749999937227,
+      0.002044834000002993,
+      0.0029924170000015238,
+      0.0024379590000194185,
+      0.0026098750000187465,
+      0.003501833999990822,
+      0.005335166999998364,
+      0.00554400000004307,
+      0.0022934160000431802,
+      0.00548987499996656,
+      0.006776791999982379,
+      0.0023391250000486252,
+      0.002501666999989993,
+      0.0019446250000214604,
+      0.002636166999991474,
+      0.0024750000000040018,
+      0.0018262499999650572,
+      0.0022748749999550455
+     ],
+     "missing": null
+    }
+   },
+   "ratios": [
+    {
+     "candidate": "conda-forge",
+     "ratio": 1.038041503158577,
+     "ci95": [
+      0.8408428883866689,
+      1.2627106101393872
+     ],
+     "seconds": {
+      "baseline": 0.0025448750000123255,
+      "candidate": 0.00255577100000437
+     },
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "python",
+   "case": "bench_lca.SingleScore.time_first_score",
+   "params": {
+    "size": "smoke",
+    "cls": "LCA"
+   },
+   "baseline": "3.13",
+   "arms": {
+    "3.13": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Darwin",
+      "kernel": "25.6.0",
+      "arch": "arm64",
+      "cpu_model": "Apple M1 (Virtual)",
+      "core_type": null,
+      "smt": false,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.17",
+      "blas": "accelerate unknown",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "5d9c883951b2354d60251de2d4f7a41e8bdadd1fb08eb48aab4ca05c5081502d"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.002271875000019463,
+      0.0023765830000002097,
+      0.002370792000021993,
+      0.003507541000033143,
+      0.002187042000002748,
+      0.0022787500000163163,
+      0.0018650830000410679,
+      0.0021265419999849655,
+      0.0019034999999689717,
+      0.0052027500000235705,
+      0.0038198330000227543,
+      0.002272499999946831,
+      0.0016814580000072965,
+      0.0020464159999846743,
+      0.0029490000000009786,
+      0.001928208000038012,
+      0.0021602909999955955,
+      0.0025059170000076847,
+      0.0017623340000341159,
+      0.0020721669999943515
+     ],
+     "missing": null
+    },
+    "3.12": {
+     "installer": "uv",
+     "python": "3.12",
+     "requirements": [
+      "bw2calc"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Darwin",
+      "kernel": "25.6.0",
+      "arch": "arm64",
+      "cpu_model": "Apple M1 (Virtual)",
+      "core_type": null,
+      "smt": false,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.12.10",
+      "blas": "accelerate unknown",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "5d9c883951b2354d60251de2d4f7a41e8bdadd1fb08eb48aab4ca05c5081502d"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.002406833000009101,
+      0.005500208999990264,
+      0.0032113750000348773,
+      0.0027333329999805756,
+      0.00219012500002691,
+      0.0020728329999997186,
+      0.001643875000013395,
+      0.00377933300001132,
+      0.0024913330000231326,
+      0.0022861249999550637,
+      0.002337750000037886,
+      0.0023289169999998194,
+      0.0020514170000183185,
+      0.0016254579999781527,
+      0.0018722089999982927,
+      0.002110500000014781,
+      0.0018587499999966894,
+      0.0021087499999907777,
+      0.0019195419999959995,
+      0.0018407499999852917
+     ],
+     "missing": null
+    },
+    "3.14": {
+     "installer": "uv",
+     "python": "3.14",
+     "requirements": [
+      "bw2calc"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Darwin",
+      "kernel": "25.6.0",
+      "arch": "arm64",
+      "cpu_model": "Apple M1 (Virtual)",
+      "core_type": null,
+      "smt": false,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.14.10",
+      "blas": "accelerate unknown",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "5d9c883951b2354d60251de2d4f7a41e8bdadd1fb08eb48aab4ca05c5081502d"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.004443583000011131,
+      0.0037705409999944095,
+      0.0023708329999863054,
+      0.0019046250000087639,
+      0.0022842089999812742,
+      0.0018141250000098808,
+      0.0023522909999655894,
+      0.002588749999972606,
+      0.003160540999999739,
+      0.004154625000012402,
+      0.0016752079999946545,
+      0.0018247919999794249,
+      0.0019078330000183996,
+      0.002208542000005309,
+      0.0020382079999876623,
+      0.002382374999967851,
+      0.0020069159999707153,
+      0.002256124999973963,
+      0.0016762500000027103,
+      0.004097083999965889
+     ],
+     "missing": null
+    },
+    "3.15": {
+     "installer": "uv",
+     "python": "3.15",
+     "requirements": [
+      "bw2calc"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Darwin",
+      "kernel": "25.6.0",
+      "arch": "arm64",
+      "cpu_model": "Apple M1 (Virtual)",
+      "core_type": null,
+      "smt": false,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.15.2",
+      "blas": "accelerate unknown",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "5d9c883951b2354d60251de2d4f7a41e8bdadd1fb08eb48aab4ca05c5081502d"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.001777415999981713,
+      0.0029298340000423195,
+      0.0025857079999695998,
+      0.005224666000003708,
+      0.002003666999996767,
+      0.0017721670000128142,
+      0.0017799169999648257,
+      0.0020739579999826674,
+      0.002414375000000746,
+      0.0024042499999836764,
+      0.0018503750000036234,
+      0.0021082079999814596,
+      0.001701666999963436,
+      0.0021899590000202807,
+      0.0020512919999760015,
+      0.002115874999958578,
+      0.0019589169999676415,
+      0.002338375000022097,
+      0.0022007910000070297,
+      0.0026045000000181062
+     ],
+     "missing": null
+    }
+   },
+   "ratios": [
+    {
+     "candidate": "3.12",
+     "ratio": 0.9770373616906601,
+     "ci95": [
+      0.8333939112939115,
+      1.149384559724141
+     ],
+     "seconds": {
+      "baseline": 0.0022294585000111056,
+      "candidate": 0.0021503125000208456
+     },
+     "missing": null
+    },
+    {
+     "candidate": "3.14",
+     "ratio": 1.0254185574324364,
+     "ci95": [
+      0.8643756283804646,
+      1.209759262205677
+     ],
+     "seconds": {
+      "baseline": 0.0022294585000111056,
+      "candidate": 0.0022701669999776186
+     },
+     "missing": null
+    },
+    {
+     "candidate": "3.15",
+     "ratio": 0.941653749620234,
+     "ci95": [
+      0.8211999865281514,
+      1.0628822093964443
+     ],
+     "seconds": {
+      "baseline": 0.0022294585000111056,
+      "candidate": 0.0021120414999700188
+     },
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "bw2calc-release",
+   "case": "bench_lca.SingleScore.time_first_score",
+   "params": {
+    "size": "smoke",
+    "cls": "LCA"
+   },
+   "baseline": "previous",
+   "arms": {
+    "previous": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc<4.2.0"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.1.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Darwin",
+      "kernel": "25.6.0",
+      "arch": "arm64",
+      "cpu_model": "Apple M1 (Virtual)",
+      "core_type": null,
+      "smt": false,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.17",
+      "blas": "accelerate unknown",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "1115bf6fdda8dac63beb7938b30344ab264f87500dd09fd078a16dde725c7d18"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.0021947089999798663,
+      0.0021452080000017304,
+      0.0019157079999558846,
+      0.0027220829999805574,
+      0.0020594169999981204,
+      0.003221750000022894,
+      0.0021997080000346614,
+      0.0016872500000317814,
+      0.0019889170000055856,
+      0.0021211669999843252,
+      0.001873916000022291,
+      0.00201804099998526,
+      0.0018239170000242666,
+      0.001601790999984587,
+      0.0015748749999602296,
+      0.0017023339999013842,
+      0.001689374999955362,
+      0.003075542000033238,
+      0.0022316670000464,
+      0.0039875840000149765
+     ],
+     "missing": null
+    },
+    "latest": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc==4.2.0"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Darwin",
+      "kernel": "25.6.0",
+      "arch": "arm64",
+      "cpu_model": "Apple M1 (Virtual)",
+      "core_type": null,
+      "smt": false,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.17",
+      "blas": "accelerate unknown",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "5d9c883951b2354d60251de2d4f7a41e8bdadd1fb08eb48aab4ca05c5081502d"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.0025978749999922,
+      0.0021137090000138414,
+      0.0026427080000530623,
+      0.0023971669999696132,
+      0.0016853340000011485,
+      0.0019402080000077149,
+      0.0016096250000146028,
+      0.001836334000017814,
+      0.001574374999961492,
+      0.004233249999970212,
+      0.0021587080000244896,
+      0.001723625000067841,
+      0.00493270799995571,
+      0.0016673750000109067,
+      0.0022215420000293307,
+      0.0022787079999488924,
+      0.0020074579999800335,
+      0.0020227500000373766,
+      0.0023741669999708392,
+      0.001731083999970906
+     ],
+     "missing": null
+    }
+   },
+   "ratios": [
+    {
+     "candidate": "latest",
+     "ratio": 1.0256167788088766,
+     "ci95": [
+      0.8626502281839561,
+      1.2225363320521987
+     ],
+     "seconds": {
+      "baseline": 0.00203872899999169,
+      "candidate": 0.002068229500025609
+     },
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "bw2data-release",
+   "case": "bench_write.DatabaseWrite.time_write",
+   "params": {
+    "size": "smoke"
+   },
+   "baseline": "previous",
+   "arms": {
+    "previous": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2data<4.8",
+      "bw2calc"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "bw2data": "4.7",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Darwin",
+      "kernel": "25.6.0",
+      "arch": "arm64",
+      "cpu_model": "Apple M1 (Virtual)",
+      "core_type": null,
+      "smt": false,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.17",
+      "blas": "accelerate unknown",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "dec798a25950dc154112b52bb2348146978b3093b5242dc28873d3bc0f8ef7f4"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.06465475000004517,
+      0.0696370420000676,
+      0.0759937909999735,
+      0.07771437500002776,
+      0.06721916599997257,
+      0.05904883299990615,
+      0.06161304200008999,
+      0.05698537499995382,
+      0.06352629200000592,
+      0.05249491699998998,
+      0.06104183300010391,
+      0.0644737919999443,
+      0.06339404100003776,
+      0.056085790999986784,
+      0.0656147920000194,
+      0.08446566700001767,
+      0.0644622500000196,
+      0.06862808300002143,
+      0.058667166999953224,
+      0.05534704199999396
+     ],
+     "missing": null
+    },
+    "latest": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2data==4.8",
+      "bw2calc"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "bw2data": "4.8",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Darwin",
+      "kernel": "25.6.0",
+      "arch": "arm64",
+      "cpu_model": "Apple M1 (Virtual)",
+      "core_type": null,
+      "smt": false,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.17",
+      "blas": "accelerate unknown",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "29e34cbb741714d2708f45b149a44e7bd99befba40dedaa559e10171e7dccb51"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.05522216700001081,
+      0.05816479099996741,
+      0.08973895799999809,
+      0.0649492499999269,
+      0.07518804100004672,
+      0.057544084000028306,
+      0.060284874999979365,
+      0.051375291999988804,
+      0.0851494170000251,
+      0.060741333000009945,
+      0.09366720799994255,
+      0.057226499999956104,
+      0.05808145899993633,
+      0.061300415999994584,
+      0.059835124999949585,
+      0.058503625000071224,
+      0.07759124999995493,
+      0.053526457999964805,
+      0.0559478750000153,
+      0.052397375000055035
+     ],
+     "missing": null
+    }
+   },
+   "ratios": [
+    {
+     "candidate": "latest",
+     "ratio": 0.9868000862044314,
+     "ci95": [
+      0.9113027802293524,
+      1.0732384275235625
+     ],
+     "seconds": {
+      "baseline": 0.06399427100001276,
+      "candidate": 0.059169375000010405
+     },
+     "missing": null
+    }
+   ]
+  }
+ ]
+}

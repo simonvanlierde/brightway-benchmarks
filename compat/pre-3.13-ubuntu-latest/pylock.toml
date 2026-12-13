@@ -34,9 +34,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a
 
 [[packages]]
 name = "backports-zstd"
-version = "1.8.1"
-sdist = { url = "https://files.pythonhosted.org/packages/ca/2d/a9b1e917540d1eb27b322bb6c8dc986841052ea315ac864cad1852e2bc8f/backports_zstd-1.8.1.tar.gz", upload-time = 2026-11-26T07:34:14Z, size = 1026187, hashes = { sha256 = "c8929bf0ce07c020bc330442fae266c8ef112cae269f85457e8cf857cab57200" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/e0/f8/e8cad17e17426f36546f282fd48d79ac065487403637448c2728640c1aa6/backports_zstd-1.8.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-11-26T07:33:34Z, size = 494590, hashes = { sha256 = "5678ee9af18cd24340b381e0bfd8619f733733098723d31961f6b02e558ef987" } }]
+version = "1.9.0"
+sdist = { url = "https://files.pythonhosted.org/packages/8e/e5/241430e573ebe55e03d2d1405b2c9e61a79ced7a0220046f870f25c039b8/backports_zstd-1.9.0.tar.gz", upload-time = 2026-12-13T10:46:04Z, size = 1034323, hashes = { sha256 = "18d072683dbfb748642acb90a42a115d67486892828ef39601d1ccd35e7bbe66" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/2e/cf/2e18f0f30d8507522544feb0a27e3b4ee45ad5a5ea9dcb1d6d397ee81d3a/backports_zstd-1.9.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-12-13T10:45:29Z, size = 496553, hashes = { sha256 = "5a557737da63ece172a0d7265fda2818d2dfdb4f4764cf4ec996c6657f42da20" } }]
 
 [[packages]]
 name = "blinker"
@@ -781,6 +781,6 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/1a/62/c8d562e7766786b
 
 [[packages]]
 name = "xlsxwriter"
-version = "3.3.5"
-sdist = { url = "https://files.pythonhosted.org/packages/bf/48/7f8ca4313f31fd49cd2461eb7e73cf5d18689a5f723f2eba15a32eadeb95/xlsxwriter-3.3.5.tar.gz", upload-time = 2026-11-29T23:54:54Z, size = 240090, hashes = { sha256 = "428f41ab403564b0c4572112aa1f6ff92bbe2a4a75eb2f18e4e631b8d3645808" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/a8/30/c896baec721610b0c594ff3660387c21227c8fa0ed05610cae036c90447e/xlsxwriter-3.3.5-py3-none-any.whl", upload-time = 2026-11-29T23:54:53Z, size = 192819, hashes = { sha256 = "655bd84020f3edbff5b5b6bd188d0b9865064c999aafccdae63e44d3f9dadf7e" } }]
+version = "3.3.6"
+sdist = { url = "https://files.pythonhosted.org/packages/af/4b/252b80b5a382c0539a7083c44e18475db9e4cd116b7b46e0735529c63909/xlsxwriter-3.3.6.tar.gz", upload-time = 2026-12-13T12:58:03Z, size = 242274, hashes = { sha256 = "eca2c42e07de1b00a7c32154661c7b52b198cb0efa37774e3d2c4b5d79125593" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/37/50/eb5f73b3291f1ef6a66b670e2f2dc3f091e419585ba3c0be7520c9ee50fc/xlsxwriter-3.3.6-py3-none-any.whl", upload-time = 2026-12-13T12:58:02Z, size = 194556, hashes = { sha256 = "685797489e0a88470efa96c433ff463e0991edd136ca85f99811f549947efe0b" } }]

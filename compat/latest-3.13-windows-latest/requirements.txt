@@ -10,7 +10,7 @@ brotli==1.2.1
 bw-graph-tools==0.10
 bw-migrations==0.2
 bw-processing==2.0
-bw-simapro-csv==0.5
+bw-simapro-csv==0.6
 bw-temporalis==1.4.0
 bw-timex==1.4.1
 bw2analyzer==0.11.8
@@ -69,7 +69,7 @@ parso==0.8.8
 peewee==4.5.3
 pillow==13.0.0
 pint==0.26.2
-platformdirs==4.15.0
+platformdirs==4.15.1
 pluggy==1.7.0
 prompt-toolkit==3.0.53
 psutil==7.2.2
@@ -111,13 +111,13 @@ tbb==2023.2.0
 tcmlib==1.6.0
 texttable==1.7.5
 threadpoolctl==3.8.0
-tqdm==4.70.1
+tqdm==4.70.2
 traitlets==5.16.1
 typing-extensions==4.16.0
 typing-inspection==0.4.5
 tzdata==2026.6
 umf==1.2.0
-urllib3==2.8.0
+urllib3==2.8.1
 voluptuous==0.16.0
 wcwidth==0.9.6
 wheel==0.48.0

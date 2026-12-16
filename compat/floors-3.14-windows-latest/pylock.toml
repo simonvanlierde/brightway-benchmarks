@@ -94,9 +94,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/b2/7d/16623cd6ed1b392
 
 [[packages]]
 name = "bw-simapro-csv"
-version = "0.5"
-sdist = { url = "https://files.pythonhosted.org/packages/54/6a/bdeea4dd84cf287d8789000ea5b1515a206e7098c482129760ad521f8b4e/bw_simapro_csv-0.5.tar.gz", upload-time = 2026-09-01T07:06:24Z, size = 39351, hashes = { sha256 = "359f53ef4eccaec36a3c8fc02acec92b30d61a8b5ff60d758799720b4d920a9f" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/ba/a0/add5aea2ea81c82c61412a321ababeb21c16949a599d24f496c14e1a4542/bw_simapro_csv-0.5-py3-none-any.whl", upload-time = 2026-09-01T07:06:23Z, size = 41574, hashes = { sha256 = "5ba2c80ae41f0421742a33a56ba457d1e9c90a7e080559c9099b70e1d79a361c" } }]
+version = "0.6"
+sdist = { url = "https://files.pythonhosted.org/packages/16/8e/5181912a1ca86a7335e7d055de2edc24a50bf1528056bddb36722bc3b111/bw_simapro_csv-0.6.tar.gz", upload-time = 2026-12-15T08:25:30Z, size = 34911, hashes = { sha256 = "d1ab26e4b61febe0f30d713f5ee7d42dd770f02494a4f19f613e1407369a5823" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/1f/e8/cc1656b31af4f270e1bbd9dd8d3d31dba6510a1a818d40ceb6d32585bc26/bw_simapro_csv-0.6-py3-none-any.whl", upload-time = 2026-12-15T08:25:29Z, size = 41760, hashes = { sha256 = "c118f7fd79413be9e535a10606595ce9569e8d375d94f7d136c9d6bbebb05b0e" } }]
 
 [[packages]]
 name = "bw-temporalis"
@@ -572,9 +572,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc5368
 
 [[packages]]
 name = "prometheus-client"
-version = "0.26.0"
-sdist = { url = "https://files.pythonhosted.org/packages/52/73/f1334c29c2af4cd9dba6c7817e61b611bd0215e2eb5565c6064a4de18802/prometheus_client-0.26.0.tar.gz", upload-time = 2026-07-24T19:36:41Z, size = 92910, hashes = { sha256 = "04a91bcf94e2cf74a44a1a874d651a2e853ed354b6e822f3b7487751465d5c2b" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/eb/a3/b69efbf4143b5b9859b977770bbbabcc2796b702fa69dc40271e45cd5a56/prometheus_client-0.26.0-py3-none-any.whl", upload-time = 2026-07-24T19:36:40Z, size = 64494, hashes = { sha256 = "fa93d06737aa02bacd05794768508bb97d2fbee28cb3bca04eaae92f0ca953d6" } }]
+version = "0.27.0"
+sdist = { url = "https://files.pythonhosted.org/packages/1d/30/09679b96a81c4a2e908013d5a55fbbcfa053879bc7d921a79242a1fcefa0/prometheus_client-0.27.0.tar.gz", upload-time = 2026-12-15T21:17:30Z, size = 103828, hashes = { sha256 = "31d444c2b0ede36066a749b48b81cd7ef7f9243a0b3a8a13834f1dd51ffb78d0" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/05/34/796475cef46aab6d8090366a4a1518d3c4c4c468eeb1623c080198499603/prometheus_client-0.27.0-py3-none-any.whl", upload-time = 2026-12-15T21:17:29Z, size = 68529, hashes = { sha256 = "1698cdc725dec6256cc9e7080217907ac8dd6cc7fa580eefd11af72c9db10b78" } }]
 
 [[packages]]
 name = "prompt-toolkit"
@@ -701,9 +701,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/dc/7c/6a8a13dbedc3ae2
 
 [[packages]]
 name = "pyyaml"
-version = "6.0.4"
-sdist = { url = "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz", upload-time = 2026-11-20T23:37:05Z, size = 136336, hashes = { sha256 = "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/b4/b5/e5cf6ca786f8a5b9bd91e01fe8f2113300bc5628fcfdd3ca02d271970824/pyyaml-6.0.4-cp314-cp314-win_amd64.whl", upload-time = 2026-11-20T23:36:44Z, size = 157525, hashes = { sha256 = "1d2f08c122727c86f8303bb1dd45159ca1de1f2d68798e671ec46974e321008e" } }]
+version = "6.0.5"
+sdist = { url = "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz", upload-time = 2026-12-15T00:32:42Z, size = 139350, hashes = { sha256 = "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/f5/a6/6228daf3b34fcc1a168870ccb88caa62eebf29b526970da7ec22ed2571c7/pyyaml-6.0.5-cp314-cp314-win_amd64.whl", upload-time = 2026-12-15T00:32:20Z, size = 158137, hashes = { sha256 = "141dbb7ddd9207ca020721adc8e4ab8ace1e05303a9c92d0d22f1a40201d30e1" } }]
 
 [[packages]]
 name = "pyzmq"
@@ -867,9 +867,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/ad/66/0d785f0bc5e4315
 
 [[packages]]
 name = "turbohtml"
-version = "1.17.2"
-sdist = { url = "https://files.pythonhosted.org/packages/73/c2/b0ef2e33c952aa333f6a754cb7c0ea941c6b49e582dd6ad116a44c4a9e56/turbohtml-1.17.2.tar.gz", upload-time = 2026-12-13T03:21:42Z, size = 5814869, hashes = { sha256 = "495879ad7f6fac97338a4c8c683238e8181d7f6feee9d7dded5e30d8cb4bc0ec" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/aa/fe/30bcf5c4175957d4f68dd508746848027ed90228f45b9f0f98e8b2c71d7e/turbohtml-1.17.2-cp314-cp314-win_amd64.whl", upload-time = 2026-12-13T03:21:43Z, size = 1986975, hashes = { sha256 = "3697474003507d1d8caa0185d6db3d9bd8ddb317cb9fc26dbd238de83f28f0ce" } }]
+version = "1.17.3"
+sdist = { url = "https://files.pythonhosted.org/packages/99/cc/8347d75bebaa0db017ff75ef96b2c6f26887c169d007c52451db0866f217/turbohtml-1.17.3.tar.gz", upload-time = 2026-12-15T02:16:36Z, size = 5815832, hashes = { sha256 = "06ab9828ee12a3fefe634d01e8accc5a199475e68451fe0d7ccd517a6a94a259" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/7b/0c/e1d0cec7afee6531d0c795c9872ef44bbd780a3bc8af0bf98d5db483e712/turbohtml-1.17.3-cp314-cp314-win_amd64.whl", upload-time = 2026-12-15T02:17:16Z, size = 1987573, hashes = { sha256 = "40167096ea5109e5314a14e0d17d1e804111cbc43d9304227bd3298d3d441c67" } }]
 
 [[packages]]
 name = "typing-extensions"

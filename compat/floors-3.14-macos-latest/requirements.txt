@@ -59,7 +59,7 @@ jupyterlab-pygments==0.3.0
 kiwisolver==1.5.1
 loguru==0.3.0
 lxml==6.0.1
-markdown-it-py==4.3.0
+markdown-it-py==4.4.0
 markupsafe==3.0.4
 matplotlib==3.10.5
 matrix-utils==1.0
@@ -100,7 +100,7 @@ pydantic-core==2.41.1
 pydantic-settings==2.0.0
 pyecospold==4.0.0
 pygments==2.21.0
-pyparsing==3.3.3
+pyparsing==3.3.4
 pyrsistent==0.20.0
 pytest==9.2.0
 pytest-codspeed==5.0.3

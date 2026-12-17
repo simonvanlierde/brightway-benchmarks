@@ -244,13 +244,13 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf
 
 [[packages]]
 name = "intel-cmplr-lib-ur"
-version = "2026.2.1"
-wheels = [{ url = "https://files.pythonhosted.org/packages/93/0a/c70ed3254e4a930d40046c252faf4cc7de3f0605662a2ac5401004ce6ae6/intel_cmplr_lib_ur-2026.2.1-py2.py3-none-win_amd64.whl", upload-time = 2026-11-26T12:09:14Z, size = 676536, hashes = { sha256 = "595467ba78a063ea2db59ce339d4a3db9968e09a0314c4c2896dd33713714ed6" } }]
+version = "2026.3.0"
+wheels = [{ url = "https://files.pythonhosted.org/packages/cd/11/753eb3653061b36a3422d9a32b9387a8d65d6243fb17b8b2b6cff6279e26/intel_cmplr_lib_ur-2026.3.0-py2.py3-none-win_amd64.whl", upload-time = 2026-12-17T09:20:07Z, size = 1388435, hashes = { sha256 = "1ea9eda689b800b1cfe394da9aea5b9f0ecb4d14f3723f93d8d4e65ffe6b97c9" } }]
 
 [[packages]]
 name = "intel-openmp"
-version = "2026.2.1"
-wheels = [{ url = "https://files.pythonhosted.org/packages/0a/8a/f806005058d543abad76c2dc371b016b15e59808849e620a7f1e243c90f7/intel_openmp-2026.2.1-py2.py3-none-win_amd64.whl", upload-time = 2026-11-26T12:09:32Z, size = 23207007, hashes = { sha256 = "b965b716552c0060494c10313acdb9c0c3b3ccea456441536ed2114be380348c" } }]
+version = "2026.3.0"
+wheels = [{ url = "https://files.pythonhosted.org/packages/58/44/e486e8b7871eaa4b0ad325271eab0f5baaa4c964c13a190352edc3d7518a/intel_openmp-2026.3.0-py2.py3-none-win_amd64.whl", upload-time = 2026-12-17T09:19:51Z, size = 23257368, hashes = { sha256 = "8cfd19b6b5aac0f96e10ec40ed34930b0761142fb4f056e3a495d440ab559785" } }]
 
 [[packages]]
 name = "ipython"
@@ -344,8 +344,8 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be
 
 [[packages]]
 name = "mkl"
-version = "2026.2.2"
-wheels = [{ url = "https://files.pythonhosted.org/packages/14/8c/32402e3ed1d120e07cc66e936109c8c8b72ecac4933a952b8f9036d848d3/mkl-2026.2.2-py2.py3-none-win_amd64.whl", upload-time = 2026-11-26T12:09:56Z, size = 185223120, hashes = { sha256 = "70703b7420be0da05cf7d7dc84f910e2ef9c49479bd850d423389c19b9ac3c58" } }]
+version = "2026.3.0"
+wheels = [{ url = "https://files.pythonhosted.org/packages/45/20/f23a068cb474f3cb72ac180d5e7eedf6767b4c75a6e1704f52d0d9a6811d/mkl-2026.3.0-py2.py3-none-win_amd64.whl", upload-time = 2026-12-17T09:18:25Z, size = 182933164, hashes = { sha256 = "f8bc30732ace86d56da9665d8d6261f110242affb43eadf14d603f19089d28f3" } }]
 
 [[packages]]
 name = "morefs"
@@ -655,13 +655,13 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/99/55/db07de81b5c630d
 
 [[packages]]
 name = "tbb"
-version = "2023.2.0"
-wheels = [{ url = "https://files.pythonhosted.org/packages/d0/41/2aeac799ab57e81898c8cc24f503fe301e12f19758bb1fe34d522764d3bb/tbb-2023.2.0-py3-none-win_amd64.whl", upload-time = 2026-10-16T12:34:41Z, size = 430857, hashes = { sha256 = "b39121cbdaff350fc61a448766cbb26807c523491d66e364838c9feeb3c6a0eb" } }]
+version = "2023.3.0"
+wheels = [{ url = "https://files.pythonhosted.org/packages/b1/0d/2f9f97ed42fc6960ca3a638dbbddccc32243565f955fb6436f60ac75854b/tbb-2023.3.0-py3-none-win_amd64.whl", upload-time = 2026-12-17T09:21:48Z, size = 436888, hashes = { sha256 = "5c17113101423a7ca6e6b5054ee45645f552c0c29d55c497d382dadf1bd8060c" } }]
 
 [[packages]]
 name = "tcmlib"
-version = "1.6.0"
-wheels = [{ url = "https://files.pythonhosted.org/packages/d7/a5/996458475dcc65f20ec20c0e3d4bbc175c87750ff9bb703908c373b2497a/tcmlib-1.6.0-py2.py3-none-win_amd64.whl", upload-time = 2026-10-16T12:34:53Z, size = 371933, hashes = { sha256 = "7f65c0a6d56f2b1383b3022e873175f5025db00a5c7d0aaeb019300c25f5d482" } }]
+version = "1.7.0"
+wheels = [{ url = "https://files.pythonhosted.org/packages/dd/95/bde5f9c26b551f5c52d56da0d7c9f86d1b9dd8f12d3fc6916236e7a97ea7/tcmlib-1.7.0-py2.py3-none-win_amd64.whl", upload-time = 2026-12-17T09:22:16Z, size = 393446, hashes = { sha256 = "ffef1e8368f110a31096314fad3de2177a89f5b030fa79ed2d1674f83011d208" } }]
 
 [[packages]]
 name = "texttable"
@@ -707,8 +707,8 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4
 
 [[packages]]
 name = "umf"
-version = "1.2.0"
-wheels = [{ url = "https://files.pythonhosted.org/packages/8c/7c/f35fe9eaae40a31cb7eafdc5689c90f3ba267391b79d010b4bac9f832a4b/umf-1.2.0-py2.py3-none-win_amd64.whl", upload-time = 2026-10-16T12:33:40Z, size = 296227, hashes = { sha256 = "8aab76eb1404812e753fe916de45299ed3c460b227558a41df768c31a663c11e" } }]
+version = "1.3.0"
+wheels = [{ url = "https://files.pythonhosted.org/packages/81/20/2b3b04fefbd8e4f364e5fb933402356d44173fb5ad74b7ed143e1eaa63df/umf-1.3.0-py2.py3-none-win_amd64.whl", upload-time = 2026-12-17T09:20:26Z, size = 300517, hashes = { sha256 = "df274bee794e116d40049243b9e29036bd11091c8ee00f0d4dfca11dcfb93946" } }]
 
 [[packages]]
 name = "urllib3"

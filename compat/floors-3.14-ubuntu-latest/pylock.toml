@@ -415,8 +415,8 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/2c/f7/021d590d52c1ac2
 
 [[packages]]
 name = "mkl"
-version = "2026.2.2"
-wheels = [{ url = "https://files.pythonhosted.org/packages/79/bb/558b5279eaf1e830371d061c52dc81ed21fd15e15cb3bde14db00d8e7477/mkl-2026.2.2-py2.py3-none-manylinux_2_28_x86_64.whl", upload-time = 2026-11-26T12:08:56Z, size = 229090674, hashes = { sha256 = "da6a4d229212bd108929feab917e250bbed701320b84fdec47676e313c4e6152" } }]
+version = "2026.3.0"
+wheels = [{ url = "https://files.pythonhosted.org/packages/9b/bf/383e5de35435bf44813fe71b9b094f344752c99af456b5a65712e0f4f5f7/mkl-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl", upload-time = 2026-12-17T12:52:14Z, size = 229377731, hashes = { sha256 = "8ace7c0fe1681d6edd5e88caec97cea52cc573a82edbfefeb6ef263bb4e88034" } }]
 
 [[packages]]
 name = "mkl-service"
@@ -873,9 +873,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/ad/66/0d785f0bc5e4315
 
 [[packages]]
 name = "turbohtml"
-version = "1.17.3"
-sdist = { url = "https://files.pythonhosted.org/packages/99/cc/8347d75bebaa0db017ff75ef96b2c6f26887c169d007c52451db0866f217/turbohtml-1.17.3.tar.gz", upload-time = 2026-12-15T02:16:36Z, size = 5815832, hashes = { sha256 = "06ab9828ee12a3fefe634d01e8accc5a199475e68451fe0d7ccd517a6a94a259" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/88/b0/e9ab46c6e5ebc58a4b12935d427fb8b4de12baffe3b655debc770e258253/turbohtml-1.17.3-cp314-cp314-manylinux_2_28_x86_64.whl", upload-time = 2026-12-15T02:17:07Z, size = 2311403, hashes = { sha256 = "2a3ad1fe50234ddbae1578ac877a35d3bceaf65e14ab8f42e9a762f4bb34b362" } }]
+version = "1.17.4"
+sdist = { url = "https://files.pythonhosted.org/packages/48/fe/e9d769fe5575ba4273a813293e8669c95be624a4dbcf88657191cb3094c5/turbohtml-1.17.4.tar.gz", upload-time = 2026-12-18T01:29:37Z, size = 5816485, hashes = { sha256 = "4903a7674fa59a09fd319919c8ce6aa5bc27dd75e9154edf68f439de40dcaee9" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/03/e2/58445f58fc05528bc6334e5df9c142d07ce07006c3527e3388ee1d94ab6e/turbohtml-1.17.4-cp314-cp314-manylinux_2_28_x86_64.whl", upload-time = 2026-12-18T01:30:07Z, size = 2318074, hashes = { sha256 = "4d4706f2630a5b98d68cb57c95c6d3366ad77aae9fdd460b9622e154451e421a" } }]
 
 [[packages]]
 name = "typing-extensions"

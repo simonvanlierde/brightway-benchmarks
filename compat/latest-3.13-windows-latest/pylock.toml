@@ -433,9 +433,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/b7/d5/01ea71591a29e88
 
 [[packages]]
 name = "platformdirs"
-version = "4.15.1"
-sdist = { url = "https://files.pythonhosted.org/packages/a2/2d/ee27732f2e2f29a14cbeaebfb5ffd4cd35e1d4336116dfc868c66b8868e6/platformdirs-4.15.1.tar.gz", upload-time = 2026-12-15T00:35:16Z, size = 90190, hashes = { sha256 = "37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/7f/ce/807b8c140698bef8dcd0d878ac05772db37971ba7c31f735aaba62632987/platformdirs-4.15.1-py3-none-any.whl", upload-time = 2026-12-15T00:35:14Z, size = 95574, hashes = { sha256 = "0240841bd188c9faa801d410c660650f3996f9e88c630ac94a3e7d9649f0b630" } }]
+version = "4.16.0"
+sdist = { url = "https://files.pythonhosted.org/packages/b8/8d/c3b0840a40572d99481fdec63432d5c628be59b9757f1c94252c6196a8b6/platformdirs-4.16.0.tar.gz", upload-time = 2026-12-18T00:04:30Z, size = 90767, hashes = { sha256 = "95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/f3/6a/0fa5bfa0587d7d9285b6d07bfbd1b27bd73cfd934119bd58998e77550c4d/platformdirs-4.16.0-py3-none-any.whl", upload-time = 2026-12-18T00:04:29Z, size = 95660, hashes = { sha256 = "b1e850499b77dd0c1d949a34c72f54efa964c59e66eb94bcc9ea05ceeb33dc18" } }]
 
 [[packages]]
 name = "pluggy"
@@ -571,9 +571,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/01/c6/ca0ffa56004caa0
 
 [[packages]]
 name = "rapidfuzz"
-version = "3.14.7"
-sdist = { url = "https://files.pythonhosted.org/packages/9a/60/4556b7bbb1481b7dd6e74c5d6cade032a50eb9f85e755f006d7d9ab474f0/rapidfuzz-3.14.7.tar.gz", upload-time = 2026-12-01T20:15:26Z, size = 67704714, hashes = { sha256 = "a4d1f23f117ba0a74ad0fa68451fe0b823900554231370b9d1e6d5fb2642deec" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/93/cb/a79f0ea3fa6a1085dc29c92df4383c7fac6b810c6d4a27703616d680e5fd/rapidfuzz-3.14.7-cp313-cp313-win_amd64.whl", upload-time = 2026-12-01T20:13:24Z, size = 1693551, hashes = { sha256 = "e6b63ab52c203cf11d76c97d23caf25b39e684d3da358cdbce416e7d31e79ddc" } }]
+version = "4.0.1"
+sdist = { url = "https://files.pythonhosted.org/packages/6a/17/033148c9d1e6564ddd13b942ede94ce389ec21c6034bfcdcc4589e6d3b81/rapidfuzz-4.0.1.tar.gz", upload-time = 2026-12-18T05:27:15Z, size = 1981827, hashes = { sha256 = "e8605966c19d216f498e28e8f52ff9f9446dfb2df75666869bf5a8140d50216a" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/96/60/3150ddd6c4bdf3ac70fe7a88cc4c22696405b4826eb85e25961ccba273a4/rapidfuzz-4.0.1-cp313-cp313-win_amd64.whl", upload-time = 2026-12-18T05:25:32Z, size = 1987241, hashes = { sha256 = "ab6a03146411f100176a2b3bfaa7eb2b5ad429738f36f72a1a7f2bc850f270a9" } }]
 
 [[packages]]
 name = "rdflib"

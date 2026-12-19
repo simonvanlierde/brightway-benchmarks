@@ -151,11 +151,12 @@ def test_tail_hides_user_folders(monkeypatch: pytest.MonkeyPatch, home: str | No
     assert not USER_FOLDER.search(json.dumps(out))
 
 
-def test_tail_keeps_paths_when_home_is_the_root(monkeypatch: pytest.MonkeyPatch):
-    """`docker run --user` with no passwd entry gives HOME=/."""
-    monkeypatch.setattr(Path, "home", lambda: Path("/"))
-    proc = subprocess.CompletedProcess([], 1, "", "/usr/bin/python: /opt/x failed")
-    assert compare._tail(proc) == "/usr/bin/python: /opt/x failed"  # noqa: SLF001
+@pytest.mark.parametrize("home", ["/", "/home/x", "/home/x/"])
+def test_tail_keeps_paths_outside_home(monkeypatch: pytest.MonkeyPatch, home: str):
+    """`docker run --user` with no passwd entry gives HOME=/: no path is under a user's home then."""
+    monkeypatch.setattr(Path, "home", lambda: Path(home))
+    text = "/usr/bin/python: /opt/x failed in / and /usr/lib/"
+    assert compare._tail(subprocess.CompletedProcess([], 1, "", text)) == text  # noqa: SLF001
 
 
 def test_tail_drops_colour_codes_and_control_characters():

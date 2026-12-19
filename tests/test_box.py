@@ -290,7 +290,12 @@ def test_running_md_lists_every_bwbench_variable() -> None:
         for folder in ("src", "scripts", "benchmarks", "just")
         for f in (REPO / folder).rglob("*")
         if f.is_file() and f.suffix in {".py", ".sh", ".just", ""}
-        for m in re.findall(r"\bBWBENCH_[A-Z_]*[A-Z]\b", f.read_text(errors="ignore"))
+        for text in [f.read_text(errors="ignore")]
+        for m in [
+            *re.findall(r"\bBWBENCH_[A-Z_]*[A-Z]\b", text),
+            # knob("scenarios", ...) reads BWBENCH_SCENARIOS without spelling it out
+            *(f"BWBENCH_{k.upper()}" for k in re.findall(r"\bknob\(\s*\"([a-z_]+)\"", text)),
+        ]
         if not m.startswith("BWBENCH_RUNNER_")
     }
     running = (REPO / "docs" / "running.md").read_text()

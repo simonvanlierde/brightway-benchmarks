@@ -403,6 +403,7 @@ a benchmark result or change the energy history policy.
 | `BWBENCH_ITERATIONS` | `10` | Monte Carlo draws per case |
 | `BWBENCH_GROUPS` | `100,1000`; `100,1000,10000` when `BWBENCH_SIZES` holds anything but `smoke` alone | Resource groups (bw_processing, matrix_utils) |
 | `BWBENCH_ENTRIES` | `10000,100000` | bw_processing entries |
+| `BWBENCH_SCENARIOS` | `4,16` | Scenario counts for bw2calc's heating sweep |
 | `BWBENCH_STEPS` | `5,20` | bw_timex time steps |
 | `BWBENCH_SOLVERS` | `superlu,pypardiso,umfpack` (no `pypardiso` off x86_64) | Solver environments |
 | `BWBENCH_ROUNDS` | `2` | asv rounds per case |

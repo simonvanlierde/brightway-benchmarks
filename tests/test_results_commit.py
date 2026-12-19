@@ -147,6 +147,19 @@ def test_refuses_a_branch_that_diverged_from_origin(repo: Path, env: dict[str, s
     assert "rerun with --replay" in run.stderr
 
 
+def test_names_the_worktree_a_killed_run_left(repo: Path, env: dict[str, str], tmp_path: Path):
+    write(repo, "bw2calc/m/abc-env.json")
+    assert commit_results(repo, env).returncode == 0
+    # A SIGKILL skips the EXIT trap, so the run's worktree stays registered and holds the branch.
+    stale = tmp_path / "killed" / "results-branch"
+    git(repo, env, "worktree", "add", "-q", str(stale), "results")
+    write(repo, "bw2calc/m/def-env.json")
+    run = commit_results(repo, env)
+    assert run.returncode == 1
+    assert f"git worktree remove --force {stale}" in run.stderr
+    assert stale.is_dir(), "another run may still own it"
+
+
 def test_replay_puts_the_local_branch_on_origin(repo: Path, env: dict[str, str], tmp_path: Path):
     write(repo, "bw2calc/pinned-e0/a.json")
     assert commit_results(repo, env).returncode == 0

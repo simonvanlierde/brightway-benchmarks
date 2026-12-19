@@ -630,6 +630,9 @@ def export(results: Path, out: Path) -> dict:
 
 
 if __name__ == "__main__":
-    index = export(Path(sys.argv[1]), Path(sys.argv[2]))
+    results = Path(sys.argv[1])
+    if not any(results.glob("*/benchmarks.json")):  # an empty export would overwrite real data
+        sys.exit(f"export_ui: no */benchmarks.json under {results}: pass a checkout of the results branch")
+    index = export(results, Path(sys.argv[2]))
     counts = ", ".join(f"{len(index[k])} {k}" for k in ("groups", "benchmarks", "cases", "commits", "reports"))
     print(f"export_ui: {counts}", file=sys.stderr)

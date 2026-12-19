@@ -24,7 +24,7 @@ jobs:
       # request scores its check as missing without an error. The job's token raises the limit.
       APIKEY_GITHUB: x-access-token:${{ github.token }}
       # As in python.yml: uv checks packages against OSV's malware advisories only when it
-      # locks or syncs a project, not under uvx or `uv run --no-project --with`.
+      # syncs a project, not on uv lock alone, uvx or `uv run --no-project --with`.
       UV_MALWARE_CHECK: "1"
       UV_PREVIEW_FEATURES: malware-check
     steps:

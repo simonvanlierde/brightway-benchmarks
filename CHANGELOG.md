@@ -35,9 +35,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   synthetic ecoinvent-sized profile, and records each arm's peak resident memory on Linux and
   macOS. The comparisons page shows that peak RSS beside the ratio
   ([method.md](docs/method.md#hosted-ratios)).
-- On macOS, `bwbench compare` says when scikit-umfpack failed to build for lack of SWIG and
-  prints the `brew install suite-sparse swig` fix, in the terminal and in the arm's `missing`
-  reason. On Apple Silicon the PyPardiso arm is recorded as missing because MKL has no build there.
+- When scikit-umfpack fails to build, `bwbench compare` names the packages it needs, in the
+  terminal and in the arm's `missing` reason: `brew install suite-sparse swig` on macOS, and the
+  apt packages on Linux. On Apple Silicon the PyPardiso arm is recorded as missing because MKL has no build there.
 - bw2calc 4.0.0 joins the bw2calc history. [Make your Brightway faster](docs/faster.md) shows how
   to turn off UMFPACK's iterative refinement with `CalculationConfig(iterative_refinement=False)`.
 - A contributed Apple M1 run (`ratios/contributed/apple-m1/`) joins the comparisons page.
@@ -55,7 +55,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   13% idle before.
 - The box image installs its Debian packages from a dated snapshot.debian.org archive, each pinned
   to the version the current image holds, so a rebuild gets the same SuiteSparse and SWIG.
-- The Findings page lists its stories, and the Findings sidebar groups fold.
+- The Findings page lists its stories and no longer repeats a story's finding under Headlines.
+  Its sidebar groups fold.
+- A result file may hold at most 200 rounds, and `bwbench compare --rounds` refuses more.
 
 ### Fixed
 
@@ -76,8 +78,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   bw_processing 2.0's float64 amounts pass the same tolerance as older float32 ones.
 - The Setup page's floors column runs its cases. Every floors job failed before, at pytest's
   plugin load and on SciPy older than 1.15.
-- A benchmark killed at its timeout no longer leaves its temporary Brightway folder or a
-  partial USEEIO download behind.
+- When a benchmark is killed at its timeout, the next benchmark removes its leftovers: the
+  temporary Brightway folder and a partial USEEIO download over an hour old.
+- Back on the Across machines page returns to the Benchmarks overview instead of leaving the site.
+- A report that fails to load on the Benchmarks overview loads again the next time you open it.
+- Setup's solver tip names the release its figures come from.
+- A value at a unit boundary reads in the next unit up: "1.00 s", not "1000 ms".
+- `bwbench validate` no longer reruns the bootstrap for each duplicate ratio.
+- `bwbench compare --help` shows the full list of comparisons.
 
 ### Removed
 

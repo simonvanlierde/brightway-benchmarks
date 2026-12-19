@@ -60,12 +60,11 @@ finding, copy the HTML to `profiles/` and set the finding's `profile` in
 
 ### Preview and save results
 
-Run `just ui-serve` to preview the UI at `127.0.0.1:4400`. The export reads `results/`, which a
-fresh clone lacks: run a benchmark first, or check out the published results with
-`git fetch origin results && git worktree add --detach results origin/results`.
-To prepare site data, run `just site`
+Run `just ui-serve` to preview the UI at `127.0.0.1:4400`. To prepare site data, run `just site`
 for the compat archive and redirects, then `just ui-data site/data` for timing histories,
-guidance and ratios. Add new benchmark descriptions to
+guidance and ratios. `just ui-data` reads `results/`, which a fresh clone lacks: run a benchmark
+first, or check out the published results with
+`git fetch origin results && git worktree add --detach results FETCH_HEAD`. Add new benchmark descriptions to
 [`benchmarks/descriptions.toml`](../benchmarks/descriptions.toml). The export warns about missing entries.
 
 `just results-commit` saves timings on the local `results` branch. It needs
@@ -318,7 +317,7 @@ temporary folder, and runs them on your machine, outside any container. You need
 [uv](https://docs.astral.sh/uv/) and [git](https://git-scm.com/). scikit-umfpack has no
 wheels, so the UMFPACK arm builds it against SuiteSparse, which needs SWIG and a C compiler.
 Without them that arm is recorded as missing. On Debian or Ubuntu, run
-`sudo apt-get install libsuitesparse-dev swig gcc` first. On macOS, run
+`sudo apt-get install libsuitesparse-dev swig gcc pkg-config` first. On macOS, run
 `brew install suite-sparse swig` first. Then check that `command -v swig` finds it in the shell
 where you will run the benchmark. On Windows scikit-umfpack does not build, so the UMFPACK arm
 is always missing there. The Accelerate arm builds a small C file. It needs macOS 15.5

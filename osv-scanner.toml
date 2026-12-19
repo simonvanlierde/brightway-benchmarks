@@ -2,6 +2,16 @@
 # the date given. Each one needs a reason; when the date passes, check for a fixed release again.
 
 [[IgnoredVulns]]
-id = "GHSA-gcqx-w48m-w2h4"
-ignoreUntil = 2027-02-14
-reason = "deepmerge 4.3.1 is the latest release and has no fix. It is a build-time dependency of @sveltejs/vite-plugin-svelte (ui/pnpm-lock.yaml) that merges the build's own config, never site data, and ships nothing to the pages."
+id = "GHSA-2xp8-p559-r942"
+ignoreUntil = 2027-03-19
+reason = "Fixed in css-what 8.1.0, but svgo 4.1.0, the latest release, requires css-what ^7. It is a build-time dependency of astro through svgo (ui/pnpm-lock.yaml) that parses the selectors in the repo's own SVG files, never site data, and ships nothing to the pages."
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+ignoreUntil = 2027-03-19
+reason = "Fixed in css-what 8.1.0, but svgo 4.1.0, the latest release, requires css-what ^7. It is a build-time dependency of astro through svgo (ui/pnpm-lock.yaml) that parses the selectors in the repo's own SVG files, never site data, and ships nothing to the pages."
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+ignoreUntil = 2027-03-19
+reason = "Fixed in css-what 8.1.0, but svgo 4.1.0, the latest release, requires css-what ^7. It is a build-time dependency of astro through svgo (ui/pnpm-lock.yaml) that parses the selectors in the repo's own SVG files, never site data, and ships nothing to the pages."

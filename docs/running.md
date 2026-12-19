@@ -62,7 +62,9 @@ finding, copy the HTML to `profiles/` and set the finding's `profile` in
 
 Run `just ui-serve` to preview the UI at `127.0.0.1:4400`. To prepare site data, run `just site`
 for the compat archive and redirects, then `just ui-data site/data` for timing histories,
-guidance and ratios. Add new benchmark descriptions to
+guidance and ratios. `just ui-data` reads `results/`, which a fresh clone lacks: run a benchmark
+first, or check out the published results with
+`git fetch origin results && git worktree add --detach results FETCH_HEAD`. Add new benchmark descriptions to
 [`benchmarks/descriptions.toml`](../benchmarks/descriptions.toml). The export warns about missing entries.
 
 `just results-commit` saves timings on the local `results` branch. It needs
@@ -312,9 +314,13 @@ hosted measurements for that option.
 
 The run installs bw2calc and its solvers from PyPI into new virtual environments in a
 temporary folder, and runs them on your machine, outside any container. You need
-[uv](https://docs.astral.sh/uv/) and [git](https://git-scm.com/). On macOS, run
-`brew install suite-sparse swig` first, then check that `command -v swig` finds it in the shell
-where you will run the benchmark. The Accelerate arm builds a small C file. It needs macOS 15.5
+[uv](https://docs.astral.sh/uv/) and [git](https://git-scm.com/). scikit-umfpack has no
+wheels, so the UMFPACK arm builds it against SuiteSparse, which needs SWIG and a C compiler.
+Without them that arm is recorded as missing. On Debian or Ubuntu, run
+`sudo apt-get install libsuitesparse-dev swig gcc pkg-config` first. On macOS, run
+`brew install suite-sparse swig` first. Then check that `command -v swig` finds it in the shell
+where you will run the benchmark. On Windows scikit-umfpack does not build, so the UMFPACK arm
+is always missing there. The Accelerate arm builds a small C file. It needs macOS 15.5
 or newer and the Xcode Command Line Tools (`xcode-select --install`). Check the SDK version
 with `xcrun --sdk macosx --show-sdk-version`. With native Python on Apple Silicon the benchmark skips PyPardiso
 because its MKL wheels are unavailable there.
@@ -324,7 +330,7 @@ because its MKL wheels are unavailable there.
    the first run:
 
    ```sh
-   uvx --from git+https://github.com/simonvanlierde/brightway-benchmarks bwbench compare --machine "Apple M3 Pro" -o result.json
+   uvx --from git+https://github.com/simonvanlierde/brightway-benchmarks bwbench compare -o result.json
    ```
 
    To include the larger synthetic workload, pass both comparisons. It times the first score
@@ -339,10 +345,12 @@ because its MKL wheels are unavailable there.
    for the folder name. Add `install-path` to compare conda-forge with PyPI, which needs
    [pixi](https://pixi.sh).
 3. Fork this repository, then copy the file to
-   `ratios/contributed/<machine>/<date>.json`. `<machine>` is your label in lower case with
-   dashes (`apple-m3-pro`), and `<date>` is the day in the file's `created` field
-   (`2026-11-14`).
-4. Check it before you commit:
+   the root of a clone of your fork. From that folder, run
+   `uvx --from git+https://github.com/simonvanlierde/brightway-benchmarks bwbench validate --contribution result.json`.
+   It prints the path the file goes to, such as
+   `ratios/contributed/apple-m3-pro/2026-11-14.json`: your label in lower case with dashes,
+   then the day in the file's `created` field. Move the file there.
+4. Check it again from the clone's root before you commit:
 
    ```sh
    uvx --from git+https://github.com/simonvanlierde/brightway-benchmarks bwbench validate --contribution ratios/contributed/apple-m3-pro/2026-11-14.json

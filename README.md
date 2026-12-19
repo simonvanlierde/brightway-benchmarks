@@ -50,7 +50,8 @@ It gives install commands for uv, pip, conda and pixi, pinned to a dated set.
 
 You need Docker and [just](https://just.systems). These recipes run Brightway's code in a
 throwaway container, not on your machine. [How it works](docs/architecture.md#where-it-runs)
-lists where else it runs.
+lists where else it runs. Without Docker, you can still add your machine's solver ratios with
+`bwbench compare` ([Contribute a run](docs/running.md#contribute-a-run)).
 
 ```sh
 just smoke                                 # every package's oldest and latest release, small database

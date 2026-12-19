@@ -93,6 +93,9 @@ test("Setup's heading and intro draw before the viewer's script runs, and only o
   await expect(page.locator(".home-intro p")).toContainText("Every night we test which Brightway releases install");
   await page.goto("?page=explorer");
   await expect(page.locator(".home-intro")).toHaveCount(0);
+  // Counted once, at load: a retrying check would pass once something else drops it later.
+  await page.goto("?page=compare");
+  expect(await page.locator(".setup-column").count()).toBe(0);
 });
 
 test("the landing page is as tall as its content, with the footer in view after it", async ({ page }) => {

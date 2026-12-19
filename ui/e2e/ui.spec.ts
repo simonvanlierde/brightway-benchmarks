@@ -945,3 +945,31 @@ test("the page publishes a favicon and Open Graph metadata", async ({ page, requ
   expect(ogRes.status()).toBe(200);
   expect(ogRes.headers()["content-type"]).toBe("image/png");
 });
+
+test("the solver nudge names the release its figures come from", async ({ page }) => {
+  const data = await guidanceFixture();
+  if (!data.solverComparison) throw new Error("fixture lacks the solver comparison");
+  data.solverComparison.context = data.solverComparison.context.replace(/bw2calc \S+/, "bw2calc 9.9.0");
+  await page.route("**/data/guidance.json", (route) => route.fulfill({ json: data }));
+  await page.goto("");
+  const nudge = page.locator(".nudges li").filter({ hasText: "Which solver to install" });
+  await expect(nudge).toContainText("(bw2calc 9.9.0, 1 thread, synthetic ecoinvent)");
+});
+
+test("a report that failed once loads when the overview opens again", async ({ page }) => {
+  const failed = new Set<string>();
+  await page.route("**/data/reports/**", (route) => {
+    const url = route.request().url();
+    if (failed.has(url)) return route.continue();
+    failed.add(url);
+    return route.fulfill({ status: 503, body: "" });
+  });
+  await page.goto("?page=explorer");
+  await expect(page.getByRole("heading", { level: 1, name: "Benchmarks" })).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator(".sparkline")).toHaveCount(0);
+  const nav = page.getByRole("navigation", { name: "Main", exact: true });
+  await nav.getByRole("link", { name: "Setup", exact: true }).click();
+  await nav.getByRole("link", { name: "Benchmarks", exact: true }).click();
+  await expect(page.locator(".sparkline").first()).toBeVisible();
+});

@@ -196,3 +196,22 @@ test("following the comparisons link inside Benchmarks moves focus to the page",
   await expect(page.getByRole("heading", { level: 1, name: "Across machines" })).toBeVisible();
   await expect(page.locator("#main")).toBeFocused();
 });
+
+test("Back from Across machines returns to the Benchmarks overview", async ({ page }) => {
+  await page.goto("?page=explorer");
+  await page.getByRole("link", { name: "compare it across machines" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Across machines" })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole("heading", { level: 1, name: "Benchmarks" })).toBeVisible();
+});
+
+test("A row with peak memory shows it, and the key explains it", async ({ page }) => {
+  await page.route("**/data/ratios.json", async (route) => {
+    const data = await (await route.fetch()).json();
+    data.comparisons[0].candidates[0].rows[0].peak_rss_bytes = { baseline: 512 * 2 ** 20, candidate: 640 * 2 ** 20 };
+    await route.fulfill({ json: data });
+  });
+  await page.goto("?page=compare");
+  await expect(page.locator(".compare-key dt", { hasText: "Peak RSS" })).toHaveCount(1);
+  await expect(page.locator(".ratio-reading").getByText("Peak RSS 640 MiB against 512 MiB")).toHaveCount(1);
+});

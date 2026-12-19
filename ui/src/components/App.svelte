@@ -166,7 +166,12 @@ function go({ q: _handedOver, ...next }: View, focusPage = true) {
   const moved = pageOf(next) !== pageOf(view);
   // A link inside the explorer (to compare, or to a chart) changes the page's content but not its pageOf.
   const refocus = moved || next.page !== view.page || next.bench !== view.bench;
-  const push = next.bench !== view.bench || moved || next.platform !== view.platform || next.check !== view.check;
+  const push =
+    next.bench !== view.bench ||
+    moved ||
+    next.page !== view.page ||
+    next.platform !== view.platform ||
+    next.check !== view.check;
   view = next;
   const url = writeView(next) || location.pathname;
   if (push) history.pushState(null, "", url);
@@ -234,7 +239,8 @@ $effect(() => {
       (data) => {
         overview = new Map(overview).set(r.path, data);
       },
-      () => {}, // a missing report leaves its rows without a line
+      // A missing report leaves its rows without a line until the overview opens again.
+      () => requested.delete(r.path),
     );
   }
 });

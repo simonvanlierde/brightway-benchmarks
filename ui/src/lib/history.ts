@@ -238,14 +238,17 @@ export function scaleFor(unit: string, typical: number): [number, string] {
 
 /** VALUE in UNIT, to three significant figures, in its own best scale. */
 export function format(value: number, unit: string): string {
-  const [d, name] = scaleFor(unit, Math.abs(value));
+  // Scale by the value as it will print, so 999.7 ms reads "1.00 s", not "1000 ms".
+  const [d, name] = scaleFor(unit, Number(Math.abs(value).toPrecision(3)));
   return `${sig(value / d)} ${name}`;
 }
 
 /** Three significant figures, without exponent notation. */
 export function sig(x: number): string {
   if (x === 0 || !Number.isFinite(x)) return String(x);
-  const digits = Math.max(0, 2 - Math.floor(Math.log10(Math.abs(x))));
+  // Count digits on the rounded value, so 0.9997 reads "1.00", not "1.000".
+  const r = Number(x.toPrecision(3));
+  const digits = Math.max(0, 2 - Math.floor(Math.log10(Math.abs(r))));
   return x.toFixed(Math.min(digits, 6));
 }
 

@@ -163,7 +163,8 @@ $effect(() => {
 
 /** Show NEXT, and keep it in the URL; a new benchmark is a new history entry, a new setting is not. */
 function go({ q: _handedOver, ...next }: View, focusPage = true) {
-  const moved = pageOf(next) !== pageOf(view);
+  // Across machines is its own page inside the explorer; an old link's missing page is not a move.
+  const moved = pageOf(next) !== pageOf(view) || (next.page === "compare") !== (view.page === "compare");
   // A link inside the explorer (to compare, or to a chart) changes the page's content but not its pageOf.
   const refocus = moved || next.page !== view.page || next.bench !== view.bench;
   const push = next.bench !== view.bench || moved || next.platform !== view.platform || next.check !== view.check;
@@ -234,7 +235,8 @@ $effect(() => {
       (data) => {
         overview = new Map(overview).set(r.path, data);
       },
-      () => {}, // a missing report leaves its rows without a line
+      // A missing report leaves its rows without a line until the overview opens again.
+      () => requested.delete(r.path),
     );
   }
 });

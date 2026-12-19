@@ -67,7 +67,7 @@ const intro = setupIntro();
           (() => {
             const q = new URLSearchParams(location.search);
             const page = q.get("page");
-            const other = q.has("bench") || page === "explorer" || page === "changes" || (!page && (q.has("group") || q.has("direction")));
+            const other = q.has("bench") || page === "explorer" || page === "changes" || page === "compare" || (!page && (q.has("group") || q.has("direction")));
             if (other) document.currentScript.previousElementSibling.remove();
           })();
         </script>

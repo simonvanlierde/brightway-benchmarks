@@ -88,6 +88,8 @@ const comparison = $derived(guidance?.solverComparison);
 // The solver nudge quotes the comparison's own figures, so Setup and Benchmarks never disagree.
 const slowest = $derived(comparison?.rows.find((r) => r.label === "SuperLU"));
 const fastest = $derived(comparison?.rows.find((r) => r.label.startsWith("UMFPACK")));
+// The figures come from the latest release the export found, which its context names.
+const release = $derived(comparison?.context.match(/bw2calc [^\s·]+/)?.[0]);
 // The daily Python probe, as one line under the Python select; Benchmarks has its full table.
 const pythonSupport = $derived(guidance?.pythonSupport && supportTable(guidance.pythonSupport, false));
 const pythonNote = $derived(
@@ -176,7 +178,7 @@ $effect(() => {
     <h2 id="nudges-heading">From the benchmarks</h2>
     <ul>
       {#if slowest && fastest}
-        <li><a href={writeView({ page: "explorer", params: [] })} onclick={(e) => follow(e, { page: "explorer", params: [] })}>Which solver to install</a><span>One <code>LCA().lci()/lcia()</code> score (bw2calc 3.1.0, 1 thread, synthetic ecoinvent): {format(slowest.value, slowest.unit)} with SciPy's SuperLU, {format(fastest.value, fastest.unit)} with UMFPACK from conda-forge.</span></li>
+        <li><a href={writeView({ page: "explorer", params: [] })} onclick={(e) => follow(e, { page: "explorer", params: [] })}>Which solver to install</a><span>One <code>LCA().lci()/lcia()</code> score ({release ? `${release}, ` : ""}1 thread, synthetic ecoinvent): {format(slowest.value, slowest.unit)} with SciPy's SuperLU, {format(fastest.value, fastest.unit)} with UMFPACK from conda-forge.</span></li>
       {/if}
       {#each moves as rows, i (i)}
         {@const row = rows[0]}

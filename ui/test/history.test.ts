@@ -229,6 +229,23 @@ describe("numbers", () => {
     expect(format(3, "runs")).toBe("3.00 runs");
     expect(sig(1234.5)).toBe("1235");
     expect(sig(0.001234)).toBe("0.00123");
+    expect(sig(0.9997)).toBe("1.00");
+  });
+
+  // A value that rounds up to 1000 in one scale reads in the next one up.
+  it.each([
+    [999.7, "ns", "1.00 µs"],
+    [999_700, "ns", "1.00 ms"],
+    [999.7e6, "ns", "1.00 s"],
+    [999.4e6, "ns", "999 ms"],
+    [-999.7e6, "ns", "-1.00 s"],
+    [999.7e9, "ns", "1000 s"],
+    [999.7, "B", "1.00 kB"],
+    [999_700, "B", "1.00 MB"],
+    [999.7e6, "B", "1.00 GB"],
+    [999.7e9, "B", "1000 GB"],
+  ])("formats %d %s at the scale boundary as %s", (value, unit, text) => {
+    expect(format(value, unit)).toBe(text);
   });
 });
 

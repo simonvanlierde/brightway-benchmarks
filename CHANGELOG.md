@@ -31,6 +31,22 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   days and hardlinks identical files across the rest. asv never removes an environment whose
   matrix entry is gone, and installs the matrix packages with pip, which copies about 300 MB of
   numpy, scipy and pandas into each one: on the benchmark node, 62 stale environments held 37 GB.
+- `bwbench compare solvers-ecoinvent` times the solvers' first score and a second demand on the
+  synthetic ecoinvent-sized profile, and records each arm's peak resident memory on Linux and
+  macOS. The comparisons page shows that peak RSS beside the ratio
+  ([method.md](docs/method.md#hosted-ratios)).
+- On macOS, `bwbench compare` says when scikit-umfpack failed to build for lack of SWIG and
+  prints the `brew install suite-sparse swig` fix, in the terminal and in the arm's `missing`
+  reason. On Apple Silicon the PyPardiso arm is recorded as missing because MKL has no build there.
+- bw2calc 4.0.0 joins the bw2calc history. [Make your Brightway faster](docs/faster.md) shows how
+  to turn off UMFPACK's iterative refinement with `CalculationConfig(iterative_refinement=False)`.
+- A contributed Apple M1 run (`ratios/contributed/apple-m1/`) joins the comparisons page.
+- The Setup page's conda-forge column runs on macOS and Windows too, not only on Linux.
+- New findings: [PyPardiso's MKL search](docs/findings.md#every-new-lca-object-under-pypardiso-searches-for-mkl-again)
+  on real USEEIO and on a Windows runner, and
+  [`JacobiGMRESLCA` Monte Carlo at 100,000 products](docs/findings.md#jacobigmreslca-draws-monte-carlo-about-175-times-faster-than-iterativelca-at-100000-products).
+- `scripts/refine_probe.py` and the manual `refine-macos` workflow time UMFPACK solves with
+  iterative refinement on and off on macOS.
 
 ### Changed
 
@@ -39,6 +55,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   13% idle before.
 - The box image installs its Debian packages from a dated snapshot.debian.org archive, each pinned
   to the version the current image holds, so a rebuild gets the same SuiteSparse and SWIG.
+- The Findings page lists its stories, and the Findings sidebar groups fold.
 
 ### Fixed
 
@@ -52,6 +69,15 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and 2.5.0 were faster only because their draws skipped the solve. The old link still reaches it.
 - bw2calc's Monte Carlo benchmarks skip a case whose solver holds a copy of the technosphere matrix
   that draws never reach (`JacobiGMRESLCA` on 2.4.0 and 2.5.0), instead of failing its score check.
+- After a stack change, the viewer keeps a commit's cases that only the older stack's file holds.
+  A partial rerun on the new stack used to hide them.
+- A later run that skips a cell keeps the earlier timing and samples for it.
+- bw2data's database write checks compare scores at the precision the datapackage stores, so
+  bw_processing 2.0's float64 amounts pass the same tolerance as older float32 ones.
+- The Setup page's floors column runs its cases. Every floors job failed before, at pytest's
+  plugin load and on SciPy older than 1.15.
+- A benchmark killed at its timeout no longer leaves its temporary Brightway folder or a
+  partial USEEIO download behind.
 
 ### Removed
 

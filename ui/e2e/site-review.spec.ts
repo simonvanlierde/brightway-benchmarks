@@ -214,13 +214,23 @@ for (const path of LINK_PAGES) {
     await page.locator("#main").waitFor();
     await page.waitForLoadState("networkidle");
     const { glued, clashes, separators } = await page.evaluate(() => {
-      // A link in a table cell or a nav takes its context from there; a destination is a page and its benchmark.
+      // A link in a table cell or a nav takes its context from there. A destination is the whole href,
+      // query and hash included, less this site's origin; the name leaves out aria-hidden text.
       const byName = new Map<string, Set<string>>();
       for (const a of document.querySelectorAll<HTMLAnchorElement>("a[href]")) {
         if (a.closest('[aria-hidden="true"], [hidden], nav, td, th')) continue;
-        const name = (a.getAttribute("aria-label") ?? a.textContent ?? "").replace(/\s+/g, " ").trim();
-        const url = new URL(a.href);
-        const to = `${url.origin}${url.pathname}?${url.searchParams.get("bench") ?? ""}`;
+        const shown = a.cloneNode(true) as HTMLElement;
+        for (const hidden of shown.querySelectorAll('[aria-hidden="true"]')) hidden.remove();
+        const labelledBy = a.getAttribute("aria-labelledby");
+        const name = (
+          a.getAttribute("aria-label") ??
+          (labelledBy && document.getElementById(labelledBy)?.textContent) ??
+          shown.textContent ??
+          ""
+        )
+          .replace(/\s+/g, " ")
+          .trim();
+        const to = a.href.startsWith(location.origin) ? a.href.slice(location.origin.length) : a.href;
         byName.set(name, (byName.get(name) ?? new Set()).add(to));
       }
       const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

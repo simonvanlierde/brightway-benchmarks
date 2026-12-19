@@ -437,7 +437,7 @@ $effect(() => {
                     aria-current={b.id === bench?.id ? "page" : undefined}
                     onclick={(e) => follow(e, next)}
                     title={b.name}
-                    >{labelOf(b)}{#if repeated.has(labelOf(b))}<span class="sr"> in {g.label ?? g.name}</span>{/if}</a
+                    >{labelOf(b)}{#if repeated.has(labelOf(b))}<span class="sr">{" "}in {g.label ?? g.name}</span>{/if}</a
                   >
                 </li>
               {/each}
@@ -469,17 +469,17 @@ $effect(() => {
         <header class="bench-header">
           <h1>{labelOf(bench)}</h1>
           {#if bench.description}<p class="bench-about">{bench.description}</p>{/if}
-          {#each shownFindings as f (f.title)}<p class="bench-finding"><strong>Finding:</strong> {f.title}.{#if f.url}{" "}<a href={f.url}>Read the write-up<span class="sr"> on {f.title}</span></a>{/if}</p>{/each}
+          {#each shownFindings as f (f.title)}<p class="bench-finding"><strong>Finding:</strong> {f.title}.{#if f.url}{" "}<a href={f.url}>Read the write-up<span class="sr">{" "}on {f.title}</span></a>{/if}</p>{/each}
           <p class="bench-meta">
             {#if group?.url}<a href={group.url}>{group.label ?? group.name}</a>{:else}{group?.label ?? group?.name}{/if}
-            · {measure?.name ?? measureId}{measure?.statistic ? `, ${measure.statistic}` : ""}{measure?.better
+            <span aria-hidden="true">·</span> {measure?.name ?? measureId}{measure?.statistic ? `, ${measure.statistic}` : ""}{measure?.better
               ? `, ${measure.better} is better`
               : ""}
-            · <code class="benchmark-id">{#if bench.url}<a href={bench.url} title="Its source: how it is measured">{#each breakable(bench.name) as part, k (k)}{part}<wbr />{/each}</a>{:else}{#each breakable(bench.name) as part, k (k)}{part}<wbr />{/each}{/if}</code>
+            <span aria-hidden="true">·</span> <code class="benchmark-id">{#if bench.url}<a href={bench.url} title="Its source: how it is measured">{#each breakable(bench.name) as part, k (k)}{part}<wbr />{/each}</a>{:else}{#each breakable(bench.name) as part, k (k)}{part}<wbr />{/each}{/if}</code>
           </p>
           {#if group?.links?.length || bench.codspeed}
             <p class="bench-meta">
-              {#each group?.links ?? [] as l, k (l.name)}{#if k}{" · "}{/if}<a href={l.url}>{l.name}</a>{/each}{#if bench.codspeed}{#if group?.links?.length}{" · "}{/if}<a href={bench.codspeed} title="Instruction counts for the current release at smoke size">CodSpeed</a>{/if}
+              {#each group?.links ?? [] as l, k (l.name)}{#if k}{" "}<span aria-hidden="true">·</span>{" "}{/if}<a href={l.url}>{l.name}</a>{/each}{#if bench.codspeed}{#if group?.links?.length}{" "}<span aria-hidden="true">·</span>{" "}{/if}<a href={bench.codspeed} title="Instruction counts for the current release at smoke size">CodSpeed</a>{/if}
             </p>
           {/if}
         </header>
@@ -568,7 +568,7 @@ $effect(() => {
                   {/each}
                 </dl>
               {/if}
-              {#if solvers.length}<p class="env-links">{notes.length ? "Also" : "About"} the environments: {#each solvers as l, k (l.url)}{#if k}{" · "}{/if}<a href={l.url}>{l.label}</a>{/each}.</p>{/if}
+              {#if solvers.length}<p class="env-links">{notes.length ? "Also" : "About"} the environments: {#each solvers as l, k (l.url)}{#if k}{" "}<span aria-hidden="true">·</span>{" "}{/if}<a href={l.url}>{l.label}</a>{/each}.</p>{/if}
             </figcaption>
           </figure>
 
@@ -672,5 +672,5 @@ $effect(() => {
     <a href={staticHref(home, "about")}>About & privacy</a>
     {#if build}<a class="build-version" href={build.url} aria-label="Build {build.label}">{build.label}</a>{/if}
   </nav>
-  <p class="licence">© 2026 <a href="https://simonvanlierde.com/">Simon van Lierde</a> · <a href="https://github.com/simonvanlierde/brightway-benchmarks/blob/main/LICENSE">BSD 3-Clause</a></p>
+  <p class="licence">© 2026 <a href="https://simonvanlierde.com/">Simon van Lierde</a> <span aria-hidden="true">·</span> <a href="https://github.com/simonvanlierde/brightway-benchmarks/blob/main/LICENSE">BSD 3-Clause</a></p>
 </footer>

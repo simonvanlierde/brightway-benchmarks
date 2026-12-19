@@ -33,7 +33,7 @@ const tone = { pass: "better", fail: "worse", undeclared: "undeclared" } as cons
   <section class="python-support" {id} aria-labelledby="{id}-heading">
     <div class="checks-heading">
       <h2 id="{id}-heading">{heading}</h2>
-      {#if table.checked}<small class="support-date">Checked {dateLabel(table.checked)}{#if table.run}{" · "}<a href={table.run}>open the run</a>{/if}</small>{/if}
+      {#if table.checked}<small class="support-date">Checked {dateLabel(table.checked)}{#if table.run}{" "}<span aria-hidden="true">·</span>{" "}<a href={table.run}>open the run<span class="sr">{" "}for {heading}</span></a>{/if}</small>{/if}
     </div>
     {#if eol}
       <p class="coverage-text">Some releases of these packages still declare Python {listed(table.pythons)}, which are past end of life. Checked weekly on {listed([...new Set(table.rows.map((r) => label(r.platform)))])}.</p>

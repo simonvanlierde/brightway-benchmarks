@@ -130,13 +130,13 @@ $effect(() => {
       <section class="all-checks" id="all-checks" aria-labelledby="all-checks-heading">
         <div class="checks-heading">
           <h2 id="all-checks-heading">Checks</h2>
-          <small class="checks-date">Checked {dateLabel(guidance.snapshot.date)} · <a href={guidance.snapshot.run}>open the run</a></small>
+          <small class="checks-date">Checked {dateLabel(guidance.snapshot.date)} <span aria-hidden="true">·</span> <a href={guidance.snapshot.run}>open the run<span class="sr">{" "}for the checks</span></a></small>
         </div>
         <div class="desktop-checks"><p class="check-help" id="check-instructions"><span>Select a result to show its install command.</span><span hidden={!overflowing}>Scroll to see all check types.</span></p></div>
         <div class="phone-checks"><p class="check-showing">Showing {platform.label}. Change the operating system above for the others.</p></div>
         <ul class="platform-checks phone-checks" aria-label="{platform.label} checks">
           {#each mine as c (c.id)}
-            <li><a href={writeView(at(c))} onclick={(e) => pick(e, c)} aria-current={c.id === selected?.id ? "true" : undefined}><span><span class="sr">{platform.label} · </span><span class="check-name">{c.label}</span>{" "}<small>Python {c.python}</small></span>{" "}<strong class={statusTone(c.status)}>{statusLabel(c.status)}</strong></a></li>
+            <li><a href={writeView(at(c))} onclick={(e) => pick(e, c)} aria-current={c.id === selected?.id ? "true" : undefined}><span><span class="sr">{platform.label}{" · "}</span><span class="check-name">{c.label}</span>{" "}<small>Python {c.python}</small></span>{" "}<strong class={statusTone(c.status)}>{statusLabel(c.status)}</strong></a></li>
           {/each}
         </ul>
         <div class="scroll desktop-checks" role="region" aria-label="Check grid" use:scrollable={(over) => (overflowing = over)}>

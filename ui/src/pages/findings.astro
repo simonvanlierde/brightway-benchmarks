@@ -70,10 +70,11 @@ if (missing.length)
 
 // Under each finding's section heading, the links the headline card has.
 for (const f of findings) {
+  const of = (word: string) => `<span class="sr"> ${word} ${attr(f.title)}</span>`;
   const links = [
-    view(f) && `<a href="${attr(view(f) ?? "")}">Open the history</a>`,
-    f.story && `<a href="${story(f)}">Read the story</a>`,
-    f.profile && `<a href="${attr(profile(f.profile))}">Profile</a>`,
+    view(f) && `<a href="${attr(view(f) ?? "")}">Open the history${of("for")}</a>`,
+    f.story && `<a href="${story(f)}">Read the story${of("on")}</a>`,
+    f.profile && `<a href="${attr(profile(f.profile))}">Profile${of("for")}</a>`,
   ].filter(Boolean);
   doc = doc.replace(
     new RegExp(`<h3 id="${f.doc}"[^>]*>[\\s\\S]*?</h3>`),

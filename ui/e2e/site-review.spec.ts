@@ -196,3 +196,73 @@ test("the solver story's per-score saving sits with the install choice and names
   await expect(page.locator(".bars").first()).toContainText("3.66 s");
   await expect(page.locator(".bars").first()).toContainText("0.66 s");
 });
+
+const LINK_PAGES = [
+  "",
+  "?page=explorer",
+  "?page=compare",
+  FIRST_SCORE,
+  "findings/",
+  "stories/solver-choice/",
+  "about/",
+];
+for (const path of LINK_PAGES) {
+  test(`links that share a name share a destination, and a lone "·" is hidden from screen readers, and link text keeps its spaces: /${path}`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await page.locator("#main").waitFor();
+    await page.waitForLoadState("networkidle");
+    const { glued, clashes, separators } = await page.evaluate(() => {
+      // A link in a table cell or a nav takes its context from there; a destination is a page and its benchmark.
+      const byName = new Map<string, Set<string>>();
+      for (const a of document.querySelectorAll<HTMLAnchorElement>("a[href]")) {
+        if (a.closest('[aria-hidden="true"], [hidden], nav, td, th')) continue;
+        const name = (a.getAttribute("aria-label") ?? a.textContent ?? "").replace(/\s+/g, " ").trim();
+        const url = new URL(a.href);
+        const to = `${url.origin}${url.pathname}?${url.searchParams.get("bench") ?? ""}`;
+        byName.set(name, (byName.get(name) ?? new Set()).add(to));
+      }
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const loose: string[] = [];
+      for (let n = walk.nextNode(); n; n = walk.nextNode())
+        if (n.textContent?.trim() === "·" && !n.parentElement?.closest('[aria-hidden="true"]'))
+          loose.push(n.parentElement?.outerHTML.slice(0, 120) ?? "");
+      // Svelte drops the space at either end of an element: screen-reader text must not run into the link's words.
+      const glued = [...document.querySelectorAll<HTMLElement>("a .sr")]
+        .filter((s) => {
+          const a = s.closest("a") as HTMLAnchorElement;
+          const text = s.textContent ?? "";
+          const before = document.createRange();
+          before.setStart(a, 0);
+          before.setEndBefore(s);
+          const after = document.createRange();
+          after.setStartAfter(s);
+          after.setEnd(a, a.childNodes.length);
+          const [b, f] = [before.toString(), after.toString()];
+          return (b && !/\s$/.test(b) && !/^[\s,.:;]/.test(text)) || (f.trim() && !/^\s/.test(f) && !/\s$/.test(text));
+        })
+        .map((s) => s.closest("a")?.textContent ?? "");
+      return {
+        glued,
+        clashes: [...byName]
+          .filter(([, hrefs]) => hrefs.size > 1)
+          .map(([name, hrefs]) => `${name}: ${[...hrefs].join(", ")}`),
+        separators: loose,
+      };
+    });
+    expect(glued).toEqual([]);
+    expect(clashes).toEqual([]);
+    expect(separators).toEqual([]);
+  });
+}
+
+test("a static page's scroll region takes keyboard focus only while it has something to scroll", async ({ page }) => {
+  const focusable = () => page.locator('[role="region"][tabindex="0"]');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("stories/solver-choice/");
+  await expect(page.getByRole("region", { name: "Which solver to install" })).toBeVisible();
+  await expect(focusable()).toHaveCount(0);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await expect(focusable()).toHaveCount(1);
+});

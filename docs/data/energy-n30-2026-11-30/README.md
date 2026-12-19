@@ -24,6 +24,32 @@ readings in watts.
 
 `machine.txt` holds the CPU model, its microcode and the kernel release.
 
+## How it ran
+
+From repository commit `e095cbf` (generator version 5), with bw2calc 3.1.0, in the benchmark
+container pinned to CPUs 16-23, with BLAS and OpenMP on one thread. On this CPU under Linux the
+efficiency cores are CPUs 16 to 31 (`/sys/devices/cpu_atom/cpus`). The environments were built
+before the first idle baseline:
+
+```sh
+export BWBENCH_ENERGY=1 BWBENCH_CPUSET=16-23 BWBENCH_CPUS=8 BWBENCH_MEM=16g
+export BWBENCH_MACHINE=noise BWBENCH_SIZES=ecoinvent BWBENCH_MC_SIZES=ecoinvent BWBENCH_WRITE_SIZES=ecoinvent
+export BWBENCH_SOLVERS=superlu,pypardiso,umfpack BWBENCH_ROUNDS=1
+export BWBENCH_ROUNDLOG=/src/.asv/energy-n30.jsonl
+scripts/box.sh scripts/asv.sh bw2calc run --bench just-discover '3.1.0^!'
+sleep 60
+python3 scripts/idle_energy.py idle-before.json
+: >.asv/energy-n30.jsonl
+for run in $(seq 30); do
+    scripts/box.sh scripts/asv.sh bw2calc run --quick --append-samples \
+        --bench "SingleScore.time_first_score\('ecoinvent', 'LCA'\)" '3.1.0^!'
+    sleep 10
+done
+cp .asv/energy-n30.jsonl rounds.jsonl
+sleep 60
+python3 scripts/idle_energy.py idle-after.json
+```
+
 ## Recompute the summary
 
 From the repository root:

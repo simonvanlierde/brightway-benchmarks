@@ -4,11 +4,14 @@ import importlib.util
 import itertools
 import json
 import re
+import statistics
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 ENERGY = DOCS / "data" / "energy-n30-2026-11-30"
+MKL_PATH = DOCS / "data" / "mkl-path-energy-2026-11-22"
 # Lifecycle emissions intensity of Dutch generation in 2025, Ember yearly electricity data
 # (release of 1 December 2026, CC BY 4.0), as the energy finding cites it.
 NL_2025_G_PER_KWH = 253.645
@@ -56,13 +59,34 @@ def numbers(text: str) -> list[str]:
     return sorted(re.findall(r"(?<![\w.])\d(?:[\d.,]*\d)?", re.sub(r"\]\([^)]*\)", "]", text)))
 
 
-def energy_rows(data: Path) -> dict[str, tuple]:
-    """Each solver's summary row with the idle before and with the idle after, from the run's data."""
-    spec = importlib.util.spec_from_file_location("energy_summary", ROOT / "scripts" / "energy_summary.py")
+def script(name: str):
+    """The module scripts/NAME.py."""
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
     assert spec is not None
     assert spec.loader is not None
-    summary = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(summary)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def run_settings(data: Path) -> dict[str, str]:
+    """The run's generator, bw2calc version, CPU set, efficiency cores and rest, from the data README."""
+    text = (data / "README.md").read_text()
+    patterns = {
+        "generator": r"\(generator version (\d+)\)",
+        "bw2calc": r"bw2calc run --quick .*\n.*'([\d.]+)\^!'",
+        "cpuset": r"BWBENCH_CPUSET=(\d+-\d+)",
+        "efficiency": r"the\s+efficiency cores are CPUs (\d+ to \d+)",
+        "rest": r"\n    sleep (\d+)\ndone",
+    }
+    found = {key: re.search(pattern, text) for key, pattern in patterns.items()}
+    assert all(found.values()), [key for key, match in found.items() if not match]
+    return {key: match.group(1) for key, match in found.items() if match}
+
+
+def energy_rows(data: Path) -> dict[str, tuple]:
+    """Each solver's summary row with the idle before and with the idle after, from the run's data."""
+    summary = script("energy_summary")
     before, after = (json.loads((data / f"idle-{when}.json").read_text())["idle_w"] for when in ("before", "after"))
     log = data / "rounds.jsonl"
     rows = {}
@@ -85,6 +109,13 @@ def energy_lines(data: Path) -> list[str]:
     before, after = idle["before"]["idle_w"], idle["after"]["idle_w"]
     drift = after - before
     model, microcode, kernel = (line.split(":")[-1].strip() for line in (data / "machine.txt").read_text().splitlines())
+    run = run_settings(data)
+    low, high = map(int, run["cpuset"].split("-"))
+    first, last = map(int, run["efficiency"].split(" to "))
+    assert first <= low <= high <= last, "the text says the CPU set holds efficiency cores only"
+    python = re.search(r"py(\d+\.\d+)", json.loads((data / "rounds.jsonl").read_text().splitlines()[0])["env"])
+    assert python is not None
+    floor = script("canary").FLOOR
     envs = [json.loads(line)["env"] for line in (data / "rounds.jsonl").read_text().splitlines()]
     order = [solver_name(env).split(" ")[0].rstrip(",") for env in envs[:3]]  # SuperLU, PyPardiso, UMFPACK
     assert all(envs[i : i + 3] == envs[:3] for i in range(0, len(envs), 3)), "the text says every round kept one order"
@@ -99,7 +130,8 @@ def energy_lines(data: Path) -> list[str]:
     dash, times, divide = "\N{EN DASH}", "\N{MULTIPLICATION SIGN}", "\N{DIVISION SIGN}"
     return [
         (
-            f"**On generator v5, a first score used a median of {pyp.above:.0f} J above idle with PyPardiso, "
+            f"**On generator v{run['generator']}, a first score used a median of {pyp.above:.0f} J above idle "
+            "with PyPardiso, "
             f"{umf.above:.0f} J with UMFPACK and {slu.above:.0f} J with SuperLU (measured, CPU package only).**"
         ),
         (
@@ -107,16 +139,28 @@ def energy_lines(data: Path) -> list[str]:
             f"{mg(slu.above):.2g} mg CO2e per score (modelled, electricity use only).**"
         ),
         f"Measured: the 30 November 2026 run read the CPU package's energy counter (Intel RAPL) over {pyp.n} first",
-        f"Each round ran {order[0]}, {order[1]} and {order[2]} in that fixed order, then rested 10 seconds.",
+        (
+            f"scores per solver, with bw2calc {run['bw2calc']} and Python {python.group(1)} on the synthetic "
+            "ecoinvent-sized profile."
+        ),
+        (
+            f"It ran in a container pinned to CPUs {low}{dash}{high}, which are efficiency cores, with BLAS and "
+            "OpenMP on one thread."
+        ),
+        f"Each round ran {order[0]}, {order[1]} and {order[2]} in that fixed order, then rested {run['rest']} seconds.",
         f"Machine: {model}, microcode {microcode}, Linux {kernel}.",
         (
             f"Idle, five minutes each: {before:.2f} W before the samples and {after:.2f} W after, a drift of "
             f"{drift:+.2f} W ({drift / before:+.1%})."
         ),
         (
-            f"That drift is above the 3% the [nightly canary](../scripts/canary.py) lets a workload's time move, "
-            f"and the after baseline holds one five-second reading of {max(idle['after']['watts']):.2f} W, so the "
-            'energy above idle lies between the "median J above idle" and "with the idle after" columns.'
+            f"That drift is above the {floor:.0%} floor of the [nightly canary](../scripts/canary.py), the smallest "
+            "move in a workload's time it can flag."
+        ),
+        f"The after baseline holds one five-second reading of {max(idle['after']['watts']):.2f} W.",
+        (
+            "If the idle draw during the samples lay between the two baselines, the energy above idle lies between "
+            'the "median J above idle" and "with the idle after" columns (estimated).'
         ),
         "Each sample subtracts the idle power measured before the samples times its own elapsed time.",
         (
@@ -148,9 +192,9 @@ def test_energy_finding_matches_its_data() -> None:
     lines = energy_lines(ENERGY)
     assert [line for line in lines if line not in text.splitlines()] == []
     rest = "\n".join(line for line in text.splitlines() if line not in lines)
-    # Outside the rendered lines: package and EF versions, decision 0008, Ember's year, release and
-    # read dates, the factor's year, and CC BY 4.0.
-    expected = ["3.1.0", "3.13", "3.1", "0008", "2026", "1", "2026", "8", "2026", "2025", "4.0"]
+    # Outside the rendered lines: the EF version, decision 0008, Ember's year, release and read dates,
+    # the factor's year, and CC BY 4.0.
+    expected = ["3.1", "0008", "2026", "1", "2026", "8", "2026", "2025", "4.0"]
     assert numbers(rest) == sorted(expected)
 
 
@@ -166,3 +210,45 @@ def test_changelog_energy_entry_matches_the_finding() -> None:
     expected = [str(pyp.n), f"{pyp.above:.0f}", f"{pyp.low:.1f}", f"{pyp.high:.1f}", f"{mg(pyp.above):.2g}", "2025"]
     expected += [f"{umf.above:.0f}", f"{slu.above:.0f}", "3.1"]
     assert numbers(entry.group()) == sorted(expected)
+
+
+def mkl_path_lines(data: Path) -> list[str]:
+    """The lines of the seven-pair MKL-path paragraph that carry a number, rendered from its pair logs."""
+    idle = json.loads((data / "idle.json").read_text())["idle_w"]
+    arms = {arm: sorted(data.glob(f"{arm}-*.jsonl")) for arm in ("default", "direct")}
+    assert [p.name.split("-")[1] for p in arms["default"]] == [p.name.split("-")[1] for p in arms["direct"]]
+    samples = {arm: [json.loads(p.read_text()) for p in paths] for arm, paths in arms.items()}
+    walls = {arm: statistics.median(s["wall"] for s in rows) for arm, rows in samples.items()}
+    params = {s["params"] for rows in samples.values() for s in rows}
+    assert len(params) == 1
+    size, demands = params.pop().split(", ")[:2]
+    size = size.strip("'")
+    generator = re.search(r"\(generator version (\d+)\)", (data / "README.md").read_text())
+    assert generator is not None
+    day = date.fromisoformat(data.name[-10:])
+    savings = [
+        (a["energy_j"] - idle * a["wall"]) - (b["energy_j"] - idle * b["wall"])
+        for a, b in zip(samples["default"], samples["direct"], strict=True)
+    ]
+    words = {7: "seven"}
+    return [
+        f"In a {words[len(savings)]}-pair [MultiScores run](../benchmarks/bench_bw2calc/bench_lca.py)",
+        (
+            f"on the {size}-sized generator v{generator.group(1)} profile, run on "
+            f"{day.day} {day:%B %Y}, setting the MKL library"
+        ),
+        (
+            f"path explicitly cut median time from {walls['default']:.3f} to {walls['direct']:.3f} s for "
+            f"{demands} demands. Median paired energy savings"
+        ),
+        (
+            f"above idle were {statistics.median(savings):.2f} J, with a range of "
+            f"{min(savings):.2f} to {max(savings):+.2f} J.".replace("-", "\N{MINUS SIGN}")
+        ),
+    ]
+
+
+def test_mkl_path_energy_matches_its_data() -> None:
+    """The seven-pair MKL-path paragraph's times and energy come from its pair logs and idle baseline."""
+    text = section((DOCS / "findings.md").read_text(), "Every new LCA object under PyPardiso searches for MKL again")
+    assert [line for line in mkl_path_lines(MKL_PATH) if line not in text.splitlines()] == []

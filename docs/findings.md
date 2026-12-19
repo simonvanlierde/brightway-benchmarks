@@ -50,15 +50,17 @@ from the data packages, factorizes, solves and characterizes one demand with one
 one warm-up call that is not measured. Setup and the score check fall outside each sample.
 
 Measured: the 30 November 2026 run read the CPU package's energy counter (Intel RAPL) over 30 first
-scores per solver, with bw2calc 3.1.0, Python 3.13, one thread pinned to efficiency cores, and the
-synthetic ecoinvent-sized profile.
+scores per solver, with bw2calc 3.1.0 and Python 3.13 on the synthetic ecoinvent-sized profile.
+It ran in a container pinned to CPUs 16–23, which are efficiency cores, with BLAS and OpenMP on one thread.
 Each round ran SuperLU, PyPardiso and UMFPACK in that fixed order, then rested 10 seconds.
 The order was not randomized, against the energy-experiment protocol that
 [decision 0008](decisions/0008-energy-stays-local.md) cites.
 
 Machine: Intel(R) Core(TM) i9-14900KF, microcode 0x137, Linux 7.0.0-44-generic.
 Idle, five minutes each: 5.17 W before the samples and 5.46 W after, a drift of +0.29 W (+5.5%).
-That drift is above the 3% the [nightly canary](../scripts/canary.py) lets a workload's time move, and the after baseline holds one five-second reading of 8.56 W, so the energy above idle lies between the "median J above idle" and "with the idle after" columns.
+That drift is above the 3% floor of the [nightly canary](../scripts/canary.py), the smallest move in a workload's time it can flag.
+The after baseline holds one five-second reading of 8.56 W.
+If the idle draw during the samples lay between the two baselines, the energy above idle lies between the "median J above idle" and "with the idle after" columns (estimated).
 
 Each sample subtracts the idle power measured before the samples times its own elapsed time.
 The column "with the idle after" subtracts the later baseline instead. Package °C is the lowest and
@@ -97,9 +99,9 @@ What these numbers do not support:
 Data: [round log, idle baselines and machine](data/energy-n30-2026-11-30/). `tests/test_findings.py`
 recomputes every number above from it.
 
-Rerun: [`bench_lca.SingleScore`](../benchmarks/bench_bw2calc/bench_lca.py), with the
-[`idle sampler`](../scripts/idle_energy.py) and
-[`energy summary`](../scripts/energy_summary.py) as described in the measurement instructions.
+Rerun: the commands in [how it ran](data/energy-n30-2026-11-30/README.md#how-it-ran), which time
+[`bench_lca.SingleScore`](../benchmarks/bench_bw2calc/bench_lca.py) between two runs of the
+[`idle sampler`](../scripts/idle_energy.py), then the [`energy summary`](../scripts/energy_summary.py).
 
 ### Keep the factorization for repeated solves
 
@@ -309,6 +311,8 @@ In a seven-pair [MultiScores run](../benchmarks/bench_bw2calc/bench_lca.py)
 on the ecoinvent-sized generator v5 profile, run on 22 November 2026, setting the MKL library
 path explicitly cut median time from 2.489 to 2.401 s for 10 demands. Median paired energy savings
 above idle were 0.06 J, with a range of −4.22 to +3.84 J.
+Data: [pair logs and idle baseline](data/mkl-path-energy-2026-11-22/). `tests/test_findings.py`
+recomputes these numbers from it.
 
 ### Two upstream crashes skip cases
 

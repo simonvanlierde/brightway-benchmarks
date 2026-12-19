@@ -1,0 +1,1 @@
+{"case": "bench_lca.MultiScores.time_scores", "params": "'ecoinvent', 10, 'forward'", "env": "uv-py3.13-numpy2.5.3-pypardiso-scipy1.18.1-BWBENCH_STACKf7c32611", "wall": 2.4825768820010126, "cpu": 2.47047, "nivcsw": 33, "nvcsw": 29, "minflt": 42426, "majflt": 0, "energy_j": 62.774009}

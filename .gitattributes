@@ -1,0 +1,2 @@
+# Digest-pinned fixtures: keep their bytes on every checkout.
+tests/fixtures/impact-conformance/** -text

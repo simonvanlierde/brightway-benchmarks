@@ -973,3 +973,16 @@ test("a report that failed once loads when the overview opens again", async ({ p
   await nav.getByRole("link", { name: "Benchmarks", exact: true }).click();
   await expect(page.locator(".sparkline").first()).toBeVisible();
 });
+
+for (const path of ["?direction=worse", "?group=bw2calc", "?page=changes"]) {
+  test(`A filter click on an old link (${path}) replaces its history entry`, async ({ page }) => {
+    await page.goto(path);
+    await page
+      .getByRole("group", { name: "Filter changes" })
+      .getByRole("button", { name: /^Better/ })
+      .click();
+    await expect(page).toHaveURL(/direction=better/);
+    await page.goBack();
+    await expect(page).toHaveURL("about:blank");
+  });
+}

@@ -15,6 +15,12 @@ concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
 
+env:
+  # As in python.yml: uv checks every package against OSV's malware advisories before
+  # its code runs. The preview flag only silences the "experimental" warning.
+  UV_MALWARE_CHECK: "1"
+  UV_PREVIEW_FEATURES: malware-check
+
 jobs:
   compat:
     name: ${{ matrix.column }} · Python ${{ matrix.python }} on ${{ matrix.os }}
@@ -168,3 +174,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+  notify:
+    # Scheduled runs only. Opens one issue, or comments on the open one, when a job fails.
+    # The only job that may write issues.
+    # Only the `latest` cells fail the compat job: the others continue on error, as they are
+    # red by design while upstream suites and conda-forge lag.
+    name: "compat: report failure"
+    needs: [compat, archive, site]
+    # A job that runs past timeout-minutes ends cancelled, not failed.
+    if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    permissions:
+      issues: write # opens or comments on the failure issue
+    uses: $/.github/workflows/report-failure.yml
+    with:
+      title: Nightly compat run failed

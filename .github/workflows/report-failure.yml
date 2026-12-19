@@ -1,8 +1,9 @@
 name: report failure
 
-# Called by the scheduled workflows when one of their jobs fails. Opens an issue, or
-# comments on the open issue with the same title, so a repeated failure adds to one
-# thread. The caller grants issues: write.
+# Called by each scheduled workflow when one of its jobs fails (tests/test_workflows.py
+# checks this and lists the exceptions). Opens an issue, or comments on the open issue
+# with the same title, so a repeated failure adds to one thread. The caller grants
+# issues: write.
 on:
   workflow_call:
     inputs:

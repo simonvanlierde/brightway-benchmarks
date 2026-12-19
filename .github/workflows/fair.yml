@@ -39,3 +39,16 @@ jobs:
           score=$(grep '^Calculated compliance' out.txt | grep -o '●' | wc -l)
           echo "fair-software.eu score: $score of 5 (floor $FAIR_MIN)" | tee -a "$GITHUB_STEP_SUMMARY"
           [ "$score" -ge "$FAIR_MIN" ]
+
+  notify:
+    # Scheduled runs only. Opens one issue, or comments on the open one, when a job fails.
+    # The only job that may write issues.
+    name: "fair: report failure"
+    needs: [howfairis]
+    # A job that runs past timeout-minutes ends cancelled, not failed.
+    if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    permissions:
+      issues: write # opens or comments on the failure issue
+    uses: $/.github/workflows/report-failure.yml
+    with:
+      title: Weekly FAIR score below the floor

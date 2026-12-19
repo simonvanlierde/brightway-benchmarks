@@ -18,6 +18,12 @@ concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
 
+env:
+  # As in python.yml: uv checks every package against OSV's malware advisories before
+  # its code runs. The preview flag only silences the "experimental" warning.
+  UV_MALWARE_CHECK: "1"
+  UV_PREVIEW_FEATURES: malware-check
+
 jobs:
   smoke:
     name: smoke run
@@ -36,3 +42,16 @@ jobs:
 
       # just from PyPI (rust-just), so no extra action is needed.
       - run: uvx --from rust-just==1.58.0 just smoke
+
+  notify:
+    # Scheduled runs only. Opens one issue, or comments on the open one, when a job fails.
+    # The only job that may write issues.
+    name: "smoke: report failure"
+    needs: [smoke]
+    # A job that runs past timeout-minutes ends cancelled, not failed.
+    if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    permissions:
+      issues: write # opens or comments on the failure issue
+    uses: $/.github/workflows/report-failure.yml
+    with:
+      title: Weekly smoke run failed

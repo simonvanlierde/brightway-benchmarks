@@ -34,3 +34,16 @@ jobs:
             --exclude '^https://www\.intel\.com/content/www/us/en/security-center/advisory/intel-sa-00389\.html$'
             --exclude '^https://app\.codspeed\.io/simonvanlierde/brightway-benchmarks(\?utm_source=badge)?$'
             './**/*.md' './**/*.html'
+
+  notify:
+    # Scheduled runs only. Opens one issue, or comments on the open one, when a job fails.
+    # The only job that may write issues.
+    name: "links: report failure"
+    needs: [lychee]
+    # A job that runs past timeout-minutes ends cancelled, not failed.
+    if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    permissions:
+      issues: write # opens or comments on the failure issue
+    uses: $/.github/workflows/report-failure.yml
+    with:
+      title: Weekly link check failed

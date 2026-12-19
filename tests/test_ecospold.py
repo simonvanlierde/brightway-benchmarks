@@ -158,7 +158,8 @@ def test_full_release_padding_is_tiny(full_release: dict):
 
 def test_bw2io_reads_every_exchange(tmp_path: Path):
     """bw2io's extractor finds each written exchange and accepts every uncertainty."""
-    extractor = pytest.importorskip("bw2io.extractors.ecospold2").Ecospold2DataExtractor
+    module = pytest.importorskip("bw2io.extractors.ecospold2", reason="bw2io contract runs in python.yml's scaling job")
+    extractor = module.Ecospold2DataExtractor
     written = write_ecospold(system("smoke"), tmp_path, fake_flows(80))
     data = extractor.extract(tmp_path / "datasets", "synthetic", use_mp=False)
     exchanges = [e for ds in data for e in ds["exchanges"]]

@@ -44,7 +44,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       # Fails when the committed types are stale.
-      - run: pnpm run types && git diff --exit-code src/lib
+      - run: |
+          pnpm run types && { git diff --exit-code -- 'src/lib/*.gen.*' || { echo "generated types are stale: commit the rewritten files" >&2; exit 1; }; }
       - run: pnpm run check
       - run: pnpm run test
       - run: pnpm run build

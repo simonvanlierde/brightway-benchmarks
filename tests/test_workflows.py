@@ -43,7 +43,7 @@ def test_the_exempt_list_names_only_scheduled_workflows():
 
 
 @pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
-def test_every_job_that_sets_up_uv_checks_for_malware(path: Path):
+def test_every_job_that_sets_up_uv_sets_the_malware_check(path: Path):
     workflow = load(path)
     for name, job in workflow["jobs"].items():
         if not any(str(step.get("uses", "")).startswith("astral-sh/setup-uv@") for step in job.get("steps", [])):

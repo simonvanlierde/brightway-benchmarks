@@ -23,8 +23,8 @@ jobs:
       # Without a token howfairis shares the runner IP's 60 requests an hour, and a refused
       # request scores its check as missing without an error. The job's token raises the limit.
       APIKEY_GITHUB: x-access-token:${{ github.token }}
-      # As in python.yml: uv checks every package against OSV's malware advisories before
-      # its code runs. The preview flag only silences the "experimental" warning.
+      # As in python.yml: uv checks packages against OSV's malware advisories only when it
+      # locks or syncs a project, not under uvx or `uv run --no-project --with`.
       UV_MALWARE_CHECK: "1"
       UV_PREVIEW_FEATURES: malware-check
     steps:

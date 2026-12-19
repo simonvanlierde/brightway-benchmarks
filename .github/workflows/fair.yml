@@ -23,8 +23,8 @@ jobs:
       # Without a token howfairis shares the runner IP's 60 requests an hour, and a refused
       # request scores its check as missing without an error. The job's token raises the limit.
       APIKEY_GITHUB: x-access-token:${{ github.token }}
-      # As in python.yml: uv checks every package against OSV's malware advisories before
-      # its code runs. The preview flag only silences the "experimental" warning.
+      # As in python.yml: uv checks packages against OSV's malware advisories only when it
+      # syncs a project, not on uv lock alone, uvx or `uv run --no-project --with`.
       UV_MALWARE_CHECK: "1"
       UV_PREVIEW_FEATURES: malware-check
     steps:
@@ -39,3 +39,16 @@ jobs:
           score=$(grep '^Calculated compliance' out.txt | grep -o '●' | wc -l)
           echo "fair-software.eu score: $score of 5 (floor $FAIR_MIN)" | tee -a "$GITHUB_STEP_SUMMARY"
           [ "$score" -ge "$FAIR_MIN" ]
+
+  notify:
+    # Scheduled runs only. Opens one issue, or comments on the open one, when a job fails.
+    # The only job that may write issues.
+    name: "fair: report failure"
+    needs: [howfairis]
+    # A job that runs past timeout-minutes ends cancelled, not failed.
+    if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    permissions:
+      issues: write # opens or comments on the failure issue
+    uses: $/.github/workflows/report-failure.yml
+    with:
+      title: Weekly FAIR score below the floor

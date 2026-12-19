@@ -37,6 +37,12 @@ concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
 
+env:
+  # As in python.yml: uv checks packages against OSV's malware advisories only when it
+  # syncs a project, not on uv lock alone, uvx or `uv run --no-project --with`.
+  UV_MALWARE_CHECK: "1"
+  UV_PREVIEW_FEATURES: malware-check
+
 jobs:
   build:
     name: build the site
@@ -124,3 +130,16 @@ jobs:
     steps:
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  notify:
+    # Scheduled runs only. Opens one issue, or comments on the open one, when a job fails.
+    # The only job that may write issues.
+    name: "site: report failure"
+    needs: [build, deploy]
+    # A job that runs past timeout-minutes ends cancelled, not failed.
+    if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    permissions:
+      issues: write # opens or comments on the failure issue
+    uses: $/.github/workflows/report-failure.yml
+    with:
+      title: Daily site build failed

@@ -30,7 +30,8 @@ values = st.one_of(
     st.text(max_size=40),
     st.lists(st.floats(), max_size=5),
 )
-folder = settings(suppress_health_check=[HealthCheck.function_scoped_fixture], deadline=2000)
+# No deadline: one example takes seconds when the host is busy, and the fuzz job guards speed.
+folder = settings(suppress_health_check=[HealthCheck.function_scoped_fixture], deadline=None)
 
 
 def test_the_base_file_is_valid(tmp_path: Path):

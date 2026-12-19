@@ -145,7 +145,7 @@ class FixtureDatapackage:
 @pytest.mark.parametrize("loader", ["fixture", "bw_processing"])
 def test_archive_becomes_a_system_with_the_same_scores(loader: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     if loader == "bw_processing":
-        pytest.importorskip("bw_processing", reason="real loader contract runs in the benchmark container")
+        pytest.importorskip("bw_processing", reason="real loader contract runs in python.yml's scaling job")
     else:
         monkeypatch.setitem(sys.modules, "bw_processing", SimpleNamespace(load_datapackage=FixtureDatapackage))
         monkeypatch.setitem(sys.modules, "fsspec", SimpleNamespace(filesystem=lambda _protocol, *, fo: Path(fo)))

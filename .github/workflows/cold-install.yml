@@ -1,10 +1,10 @@
 name: cold install
 
-# The README's "Install a set that works" steps, run as a new user would: a Debian
-# container with git, curl and a C compiler, and uv as the only tool added. It makes an
-# empty project, installs the Brightway packages against the newest passing set the
+# The `uv add` steps in docs/running.md's "Install a set that works", run as a new user
+# would: a Debian container with git, curl and a C compiler, and uv as the only tool added.
+# It makes an empty project, installs the Brightway packages against the newest passing set the
 # Setup page publishes, and imports them. A moved constraints file, a package that no
-# longer builds on Python 3.13, or a step the README leaves out fails here first.
+# longer builds on Python 3.13, or a step those docs leave out fails here first.
 # It reads the live site, so a failure can also mean the site is down.
 on:
   pull_request:
@@ -19,6 +19,12 @@ permissions:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  # As in python.yml: uv checks packages against OSV's malware advisories only when it
+  # syncs a project, not on uv lock alone, uvx or `uv run --no-project --with`.
+  UV_MALWARE_CHECK: "1"
+  UV_PREVIEW_FEATURES: malware-check
 
 jobs:
   install:
@@ -44,3 +50,16 @@ jobs:
           uv init --no-readme --python 3.13
           uv add brightway25 bw_graph_tools bw_timex -c "$SET/requirements.txt"
           uv run python -W ignore -c "import bw2data, bw2calc, bw_graph_tools, bw_timex"
+
+  notify:
+    # Scheduled runs only. Opens one issue, or comments on the open one, when a job fails.
+    # The only job that may write issues.
+    name: "cold install: report failure"
+    needs: [install]
+    # A job that runs past timeout-minutes ends cancelled, not failed.
+    if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    permissions:
+      issues: write # opens or comments on the failure issue
+    uses: $/.github/workflows/report-failure.yml
+    with:
+      title: Weekly cold install failed

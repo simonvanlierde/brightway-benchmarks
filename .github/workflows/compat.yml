@@ -15,6 +15,12 @@ concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
 
+env:
+  # As in python.yml: uv checks packages against OSV's malware advisories only when it
+  # syncs a project, not on uv lock alone, uvx or `uv run --no-project --with`.
+  UV_MALWARE_CHECK: "1"
+  UV_PREVIEW_FEATURES: malware-check
+
 jobs:
   compat:
     name: ${{ matrix.column }} · Python ${{ matrix.python }} on ${{ matrix.os }}
@@ -60,13 +66,17 @@ jobs:
           run-install: false
           cache: false
 
+      # The step limits sit below the job's, so a hung cell ends failed, not cancelled: a hung
+      # `latest` cell still reports, and the other columns continue on error.
       # box.sh falls back to a plain `docker run` here, which the runner has.
       - if: runner.os == 'Linux'
+        timeout-minutes: ${{ matrix.column == 'suites' && matrix.os == 'windows-latest' && 80 || 50 }}
         run: uvx --from rust-just==1.58.0 just compat "$PYTHON" "$COLUMN"
 
       # GitHub's macOS and Windows runners have no Docker that runs Linux containers. The runner is thrown away after
       # the job, so the releases run on it directly.
       - if: runner.os != 'Linux'
+        timeout-minutes: ${{ matrix.column == 'suites' && matrix.os == 'windows-latest' && 80 || 50 }}
         run: sh scripts/compat.sh "$PYTHON" "$COLUMN"
 
       - name: Job summary
@@ -168,3 +178,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+  notify:
+    # Scheduled runs only. Opens one issue, or comments on the open one, when a job fails.
+    # The only job that may write issues.
+    # Only the `latest` cells fail the compat job: the others continue on error, as they are
+    # red by design while upstream suites and conda-forge lag. A cell that hits the job's
+    # timeout ends cancelled whatever its column, so cancelled counts only for archive and site.
+    name: "compat: report failure"
+    needs: [compat, archive, site]
+    if: always() && github.event_name == 'schedule' && (contains(needs.*.result, 'failure') || needs.archive.result == 'cancelled' || needs.site.result == 'cancelled')
+    permissions:
+      issues: write # opens or comments on the failure issue
+    uses: $/.github/workflows/report-failure.yml
+    with:
+      title: Nightly compat run failed

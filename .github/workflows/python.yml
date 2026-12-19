@@ -19,9 +19,10 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # uv checks every package against OSV's malware advisories before its code
-  # runs, and fails if OSV is unreachable. The preview flag only silences the
-  # "experimental" warning.
+  # uv 0.13.8 checks the locked packages against OSV's malware advisories when it syncs a
+  # project (uv sync, uv add, uv run in the project), and then fails if OSV is unreachable.
+  # uv lock on its own, uvx, uv tool run, `uv run --no-project --with` and uv pip install skip
+  # it. The preview flag only silences the "experimental" warning.
   UV_MALWARE_CHECK: "1"
   UV_PREVIEW_FEATURES: malware-check
 
@@ -39,6 +40,9 @@ jobs:
       fail-fast: false
       matrix:
         python: ["3.13", "3.14", "3.15"]
+    env:
+      # pytest-xdist, one worker per CPU; pytest-cov merges the workers' coverage.
+      PYTEST_ADDOPTS: -n auto
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -67,7 +71,8 @@ jobs:
       - run: uv run ty check
       - run: uv run pytest --cov # fails under 80% (`fail_under` in pyproject.toml)
 
-  # The read-count guard needs Brightway, which the job above does not install. This runner is
+  # The read-count guard, and the contract tests for bw_processing's USEEIO loader and bw2io's
+  # ecoSpold2 extractor, need Brightway, which the job above does not install. This runner is
   # thrown away after the job, so the packages may run on it. The guard needs bw_processing 2.0
   # (#113) and matrix_utils 1.0 (#48), the first releases without the quadratic scans.
   scaling:
@@ -95,4 +100,7 @@ jobs:
           --with pytest
           --with 'bw_processing>=2.0'
           --with 'matrix_utils>=1.0'
-          sh -c 'python -c "import bw_processing, matrix_utils.utils" && pytest tests/test_group_scaling.py'
+          --with bw2io
+          sh -c 'python -c "import bw_processing, bw2io, matrix_utils.utils" && pytest tests/test_group_scaling.py
+          "tests/test_useeio.py::test_archive_becomes_a_system_with_the_same_scores[bw_processing]"
+          tests/test_ecospold.py::test_bw2io_reads_every_exchange'

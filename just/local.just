@@ -7,7 +7,7 @@ local-check: ui-check
 # What the ui workflow runs before its browser tests. Fails when the generated types are stale.
 ui-check:
     cd ui && pnpm install --frozen-lockfile
-    cd ui && pnpm run types && git diff --exit-code src/lib
+    cd ui && pnpm run types && { git diff --exit-code -- 'src/lib/*.gen.*' || { echo "generated types are stale: commit the rewritten files" >&2; exit 1; }; }
     cd ui && pnpm run check
     cd ui && pnpm run test
     cd ui && pnpm run build
@@ -31,9 +31,9 @@ bench-lines subject *args:
     python3 scripts/minor_lines.py {{ subject }} > .asv/{{ subject }}.lines.hashes
     scripts/box.sh scripts/asv.sh {{ subject }} run --skip-existing-successful {{ args }} HASHFILE:/src/.asv/{{ subject }}.lines.hashes
 
-# Proves the harness, not the numbers. Results go to .asv/smoke/, never to results/ or the site.
-# One quick pass per subject at its oldest and latest release, smoke size, and a bw2io import of
+# Results go to .asv/smoke/, never to results/ or the site. Smoke size, plus a bw2io import of
 # the smoke system written as ecoSpold2 files; fails on any failure.
+# Proves the harness, not the numbers: one quick pass per subject at its oldest and latest release.
 smoke:
     #!/usr/bin/env bash
     set -uo pipefail
@@ -108,15 +108,16 @@ stack-check subject:
 release-changes subject:
     python3 scripts/release_changes.py {{ subject }} results
 
-# Today's PyPI releases of the Brightway set on PYTHON, then every case once at smoke size.
 # COLUMN: latest, floors, pre, conda-forge or suites (docs/running.md, "Compat").
 # 6g: every suite shares one pytest process here, not one process per case as under asv.
+# Today's PyPI releases of the Brightway set on PYTHON, then every case once at smoke size.
 compat python="3.13" column="latest":
     BWBENCH_TARGET={{ if column == "conda-forge" { "conda" } else { "box" } }} BWBENCH_MEM=${BWBENCH_MEM:-6g} scripts/box.sh scripts/compat.sh {{ python }} {{ column }}
 
-# Build the static site in site/, around the viewer the site workflow adds: the compat archive (the
-# `compat` branch, which the compat workflow writes) and redirects from the old asv pages. The
-# `ratios` branch, which the ratios workflow writes, goes to build/ratios for `just ui-data`.
+# The site holds the compat archive (the `compat` branch, which the compat workflow writes) and
+# redirects from the old asv pages. The `ratios` branch, which the ratios workflow writes, goes to
+# build/ratios for `just ui-data`.
+# Build the static site in site/, around the viewer the site workflow adds.
 site:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -151,31 +152,33 @@ site:
       "<script>location.replace(location.hash ? './' + location.hash : './?page=explorer')</script>" \
       '<p>The benchmark histories have moved to <a href="./?page=explorer">the explorer</a>.</p>' >site/asv.html
 
-# Build the viewer and serve it on 127.0.0.1:PORT with the committed real data, to look at a UI
-# change (a PR checked out with `gh pr checkout`). From a laptop: ssh -L PORT:localhost:PORT HOST.
+# For a look at a UI change (a PR checked out with `gh pr checkout`). From a laptop:
+# ssh -L PORT:localhost:PORT HOST.
+# Build the viewer and serve it on 127.0.0.1:PORT with the committed real data.
 ui-serve port="4400":
     # A local look only, so the host's pnpm may stand in for the pinned one (CI uses the pin).
     cd ui && export npm_config_manage_package_manager_versions=false && pnpm install --frozen-lockfile && pnpm run build && node e2e/serve.mjs {{ port }}
 
-# Write the UI's data from results/ to OUT (scripts/export_ui.py says what it reads), and the setup
-# guidance from site/compat/status.json, which `just site` fetches; without it there is none. The
-# Python support table comes from site/compat/python-probe.json (scripts/probe_site.py); without it there is none.
-# The comparisons across machines come from build/ratios (`just site`) and ratios/contributed. Their validator runs
-# with uv.lock's packages only, without building the project: its build backend is not in the lock.
+# The setup guidance comes from site/compat/status.json, which `just site` fetches; without it there
+# is none. The Python support table comes from site/compat/python-probe.json (scripts/probe_site.py);
+# without it there is none. The comparisons across machines come from build/ratios (`just site`) and
+# ratios/contributed. Their validator runs with uv.lock's packages only, without building the
+# project: its build backend is not in the lock.
 # Needs uv: change points come from Apache Otava, in an environment of its own.
+# Write the UI's data from results/ to OUT (scripts/export_ui.py says what it reads).
 ui-data out:
     python3 scripts/export_ui.py results {{ out }}
     python3 scripts/export_guidance.py site/compat/status.json {{ out }} --probe site/compat/python-probe.json
     uv sync --frozen --no-install-project
     PYTHONPATH=src uv run --no-sync python scripts/export_ratios.py build/ratios ratios/contributed {{ out }}
 
-# Commit results/ to the local `results` branch for the site; refuses results that name this host.
 # --replay: after origin/results diverged, put the local branch on top of it (scripts/results-commit.sh).
+# Commit results/ to the local `results` branch for the site; refuses results that name this host.
 results-commit *args:
     scripts/results-commit.sh {{ args }}
 
-# bw2calc's own lci() with one sparse solver: superlu, umfpack, pypardiso, umfpack-T or klu.
 # 12 GB by default on plain docker: SuperLU on A at the ecoinvent size needs several.
+# Run bw2calc's own lci() with one sparse solver: superlu, umfpack, pypardiso, umfpack-T or klu.
 solver-lci solver size="smoke" bw2calc="3.1.0":
     BWBENCH_MEM="${BWBENCH_MEM:-12g}" scripts/box.sh sh -c 'PYTHONPATH=src uv run -q --no-project --python 3.13 --with bw2calc=={{ bw2calc }} --with threadpoolctl==3.7.0 --with pypardiso==0.4.7 --with scikit-umfpack==0.4.2 --with pyklu==0.2.0 python scripts/solver_lci.py {{ solver }} {{ size }}'
 
@@ -222,9 +225,9 @@ seccomp-profile tag="seccomp/v0.2.4":
 codspeed subject *packages:
     BWBENCH_TARGET=codspeed BWBENCH_SIZES="${BWBENCH_SIZES:-smoke}" scripts/box.sh scripts/codspeed.sh {{ subject }} {{ packages }}
 
-# Profile one case under pyinstrument, as `just profile bw2calc first_score release=3.0.0
-# with=scikit-umfpack size=ecoinvent cls=IterativeLCA`: release= and with= pick the environment
-# (the latest release, and bw2calc's SuperLU, when left out), NAME=VALUE the parameters. HTML and speedscope
-# JSON go to .asv/profiles/.
+# As in `just profile bw2calc first_score release=3.0.0 with=scikit-umfpack size=ecoinvent
+# cls=IterativeLCA`: release= and with= pick the environment (the latest release, and bw2calc's
+# SuperLU, when left out), NAME=VALUE the parameters.
+# Profile one case under pyinstrument; HTML and speedscope JSON go to .asv/profiles/.
 profile subject case *args:
     scripts/box.sh scripts/profile.sh {{ subject }} {{ case }} {{ args }}

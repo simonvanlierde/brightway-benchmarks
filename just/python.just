@@ -7,7 +7,7 @@ py-check:
     uv run --locked ruff check
     uv run --locked ruff format --check
     uv run --locked ty check
-    uv run --locked pytest --cov
+    uv run --locked pytest -n auto --cov
     uv audit --locked --preview-features audit-command
     uv run --locked --isolated --no-default-groups --all-extras --all-packages python scripts/check_licenses.py
 

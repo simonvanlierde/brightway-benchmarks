@@ -24,6 +24,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # As in python.yml: uv checks packages against OSV's malware advisories only when it
+  # syncs a project, not on uv lock alone, uvx or `uv run --no-project --with`.
+  UV_MALWARE_CHECK: "1"
+  UV_PREVIEW_FEATURES: malware-check
+
 jobs:
   fuzz:
     name: atheris

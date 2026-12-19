@@ -34,7 +34,7 @@ reported upstream (SECURITY.md, "Scope").
 | Boundary | What crosses it | Controls |
 | --- | --- | --- |
 | The benchmark box | Brightway releases and their dependencies, installed by asv from PyPI or conda-forge | A throwaway container with the repository mounted read-only and only the result folders writable, every capability dropped, `no-new-privileges`, and limits on processes, memory and CPUs (`scripts/box.sh`); a new home folder on each run, and uv and pip read no config file, so a release cannot leave settings for the next run (`scripts/in-box.sh`); its package caches (uv, pip, rattler) and the generated datapackages stay in `.asv/` between runs; the stack each release runs on is pinned in `asv/<package>.stack.txt` |
-| Hosted runners | Brightway releases in the macOS and Windows jobs of `compat`, in `python-probe`, in `ratios` and in `codspeed`, which run outside the box | A throwaway GitHub-hosted runner with a read-only token; `codspeed` also holds an OIDC token for its upload, which cannot pass for `release.yml`: the check of a download names that workflow as the signer ([CONTRIBUTING.md](../.github/CONTRIBUTING.md#releasing)); the `ratios` attest job holds an OIDC token to sign the result files, so it installs no Brightway release and runs only the packages in `uv.lock`, without building the project |
+| Hosted runners | Brightway releases in the macOS and Windows jobs of `compat`, in `python-probe`, `ratios`, `codspeed`, `mkl-windows` and `refine-macos`, which run outside the box | A throwaway GitHub-hosted runner with a read-only token; `codspeed` also holds an OIDC token for its upload, which cannot pass for `release.yml`: the check of a download names that workflow as the signer ([CONTRIBUTING.md](../.github/CONTRIBUTING.md#releasing)); the `ratios` attest job holds an OIDC token to sign the result files, so it installs no Brightway release and runs only the packages in `uv.lock`, without building the project |
 | Box output to the host | `results/`, `machine.json`, compatibility sets, viewer data and version records | `just results-commit` copies only result records and no symlinks (`scripts/results-commit.sh`); `compat_site.py` (which writes the compat archive) and `just stack` refuse a symlink or a path that leaves their folder; the viewer exporters reject symlink targets and ancestors before deleting or writing output (`scripts/output_path.py`); the maintainer reads the results diff before pushing the `results` branch |
 | Results to readers | The static viewer and the release report | The viewer is Svelte, which escapes text by default, and no Python builds HTML; the pages are static, built by the `site` workflow from `main`, the `results` branch and the `compat` branch |
 | Correctness of a result | Scores computed by the release under test | `bwbench.check` rejects scores outside each case’s tolerance (`src/bwbench/__init__.py`); the [method](method.md) documents reference calculations, Monte Carlo checks and coverage limits; each run records the exact versions it installed |
@@ -48,9 +48,12 @@ reported upstream (SECURITY.md, "Scope").
 - **Least privilege.** This project's own benchmark runs use the box, with no capabilities and a
   read-only repository; [where it runs](architecture.md#where-it-runs) lists the hosted and
   contributed tiers. Workflows start from `contents: read`, and a job that needs more asks
-  for it alone: `scorecard`, `codspeed`, `site`, `release`, the `compat` archive job
-  (`contents: write`) and the `ratios` attest (`id-token: write`, `attestations: write`) and
-  publish (`contents: write`) jobs.
+  for it alone. `contents: write`: the `release` job, the `compat` archive job and the `ratios`
+  publish job. `id-token: write`: `codspeed`, `scorecard`, the `release` job, the `ratios` attest
+  job and the `site` deploy job, which also holds `pages: write`. `attestations: write`: the
+  `release` job and the `ratios` attest job. `actions: write`: the jobs in `compat`, `ratios` and
+  `release` that start `site.yml`. `security-events: write`: `scorecard`. `issues: write`: the
+  `advisories` failure report.
 - **Fail-safe defaults.** A score outside the tolerance fails the case, so no timing is
   published without its check. A symlink in box output stops the script that meets it. The
   required checks must pass before a merge.

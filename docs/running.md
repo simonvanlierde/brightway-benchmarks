@@ -120,7 +120,7 @@ apart from the histories. `just canary-check` compares the newest night with up 
 and exits 1 when a median moved by more than the larger of 3% and three times the earlier nights'
 spread. It exits 2 when there is no canary file yet. It
 also prints each fingerprint field that changed since the night before, such as a new kernel.
-The benchmark node runs all three nightly.
+A scheduled runner can run all three each night.
 
 #### Energy per operation
 
@@ -192,7 +192,7 @@ live under `.asv/venvs/` on disk.
 asv's own environments, in `.asv/env/`, only grow: one per subject and matrix entry, about 300 MB
 each, kept after the entry leaves the config. `just tidy-envs` removes those asv has not used in 30
 days (by the access time of each one's `asv-install-status.json`) and hardlinks identical files
-across the rest; the night queue runs it after its last job. It skips a subject whose asv run
+across the rest. Run it after the last benchmark of a batch. It skips a subject whose asv run
 holds the lock, and an asv run started while it works on that subject fails at once.
 
 ## Add a release

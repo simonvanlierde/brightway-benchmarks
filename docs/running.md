@@ -403,6 +403,7 @@ a benchmark result or change the energy history policy.
 | `BWBENCH_ITERATIONS` | `10` | Monte Carlo draws per case |
 | `BWBENCH_GROUPS` | `100,1000`; `100,1000,10000` when `BWBENCH_SIZES` holds anything but `smoke` alone | Resource groups (bw_processing, matrix_utils) |
 | `BWBENCH_ENTRIES` | `10000,100000` | bw_processing entries |
+| `BWBENCH_SCENARIOS` | `4,16` | Scenario counts for bw2calc's heating sweep |
 | `BWBENCH_STEPS` | `5,20` | bw_timex time steps |
 | `BWBENCH_SOLVERS` | `superlu,pypardiso,umfpack` (no `pypardiso` off x86_64) | Solver environments |
 | `BWBENCH_ROUNDS` | `2` | asv rounds per case |
@@ -421,6 +422,7 @@ a benchmark result or change the energy history policy.
 | `BWBENCH_SOLVER` | unset | Experimental solver; its environment sets it |
 | `BWBENCH_STACK` | set by `scripts/asv.sh` | Stack hash; don't set it |
 | `BWBENCH_COMMIT` | checked-out commit | Commit recorded with results |
+| `BWBENCH_IMAGE_ID` | set by `scripts/box.sh` | Box image ID recorded in each result's fingerprint; don't set it |
 | `BWBENCH_HIDE` | unset | Modules (comma-separated) `bwbench compare` hides from a case, such as `pypardiso` for its SuperLU arm; it sets it |
 | `BWBENCH_PROFILE_WITH` | set by `just profile` | Packages installed on top, for the profile's name; don't set it |
 | `BWBENCH_RAPL` | `/sys/class/powercap/intel-rapl:0` | RAPL counter folder for energy runs; the tests point it at a fake |

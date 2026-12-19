@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -280,3 +281,24 @@ def test_box_puts_tmp_on_a_tmpfs(box: tuple[Path, Path]):
     assert run_box(repo).returncode == 0
     args = log.read_text().split("\n")
     assert args[args.index("--tmpfs") + 1] == "/tmp:rw,exec,size=6g,mode=1777"  # noqa: S108 - the container's /tmp, not the host's
+
+
+def test_running_md_lists_every_bwbench_variable() -> None:
+    # The BWBENCH_RUNNER_* names belong to the runner contract at the top of box.sh, not the table.
+    names = {
+        m
+        for folder in ("src", "scripts", "benchmarks", "just")
+        for f in (REPO / folder).rglob("*")
+        if f.is_file() and f.suffix in {".py", ".sh", ".just", ""}
+        for text in [f.read_text(errors="ignore")]
+        for m in [
+            *re.findall(r"\bBWBENCH_[A-Z_]*[A-Z]\b", text),
+            # knob("scenarios", ...) reads BWBENCH_SCENARIOS without spelling it out
+            *(f"BWBENCH_{k.upper()}" for k in re.findall(r"\bknob\(\s*\"([a-z_]+)\"", text)),
+        ]
+        if not m.startswith("BWBENCH_RUNNER_")
+    }
+    running = (REPO / "docs" / "running.md").read_text()
+    table = running[running.index("## Environment variables") :]
+    missing = sorted(n for n in names if f"`{n}`" not in table)
+    assert not missing, f"docs/running.md's environment table misses {missing}"

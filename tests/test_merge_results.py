@@ -11,6 +11,7 @@ SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "merge_results.py"
 with pytest.MonkeyPatch.context() as monkeypatch:
     monkeypatch.syspath_prepend(str(SCRIPT.parent))
     module = importlib.import_module("merge_results")
+    kept_fingerprints = importlib.import_module("fingerprints").kept_fingerprints
 merge = module.merge
 
 COLUMNS = ["result", "params", "version", "started_at", "duration", "stats_q_25"]
@@ -145,6 +146,30 @@ def test_a_rerun_that_kept_the_cells_keeps_the_earlier_fingerprints():
     merged = json.loads(merge(old, new))
     assert merged["fingerprint"] == {"kernel": "6.8"}
     assert merged["kept_fingerprints"] == [None, {"kernel": "6.1"}]
+
+
+A, B, C = {"kernel": "6.1"}, {"kernel": "6.8"}, {"kernel": "7.0"}
+
+
+@pytest.mark.parametrize(
+    ("earlier", "new", "kept"),
+    [
+        ([], C, []),
+        ([None, A], C, [None, A]),
+        ([A, B, A, None, None], C, [A, B, None]),  # in order, each once
+        ([A, C, B], C, [A, B]),  # an earlier list that already holds the new one leaves it out
+        ([C, C], C, []),
+        ([None, A], None, [A]),
+    ],
+)
+def test_kept_fingerprints_rule(earlier: list, new: object, kept: list):
+    assert kept_fingerprints(earlier, new) == kept
+
+
+def test_a_merge_leaves_the_new_fingerprint_out_of_the_kept_ones():
+    old = stamped([[1, 9], [["'s'", "'e'"]], "v"], A, kept_fingerprints=[B, None])
+    new = stamped([[2, 9], [["'s'", "'e'"]], "v"], B)
+    assert json.loads(merge(old, new))["kept_fingerprints"] == [None, A]
 
 
 def test_a_rerun_that_timed_nothing_new_keeps_the_committed_file():

@@ -13,6 +13,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from asv_results import cells
+
 
 def sha(mirror: Path, tag: str) -> str:
     """The commit a release tag points at, as the 8 characters asv names result files with."""
@@ -38,9 +40,9 @@ def tally(text: str) -> tuple[str, str, int, int, int, list[str]]:
     commit = data.get("commit_hash", "")[:8]
     ok = failed = skipped = 0
     broken = []
-    for name, entry in data.get("results", {}).items():
-        values = entry[0] if isinstance(entry[0], list) else [entry[0]]
-        for v in values:
+    columns = data["result_columns"]
+    for name, row in data.get("results", {}).items():
+        for v in (cell["result"] for cell in cells(row, columns).values()):
             if v is None:
                 failed += 1
                 broken.append(name.split(".", 1)[1])
@@ -59,8 +61,6 @@ def main(subject: str) -> int:
     order = {sha(mirror, t): t for t in tags}
     rows = []
     for path in folder.rglob("*-*.json"):
-        if path.name in {"machine.json", "benchmarks.json"}:
-            continue
         commit, env, ok, failed, skipped, broken = tally(path.read_text())
         rows.append(
             (

@@ -17,12 +17,13 @@ the process on another core adds CPU time and can hide such a wait. A case that 
 (bw2data's write) always counts as preempted; read its context switches instead.
 """
 
-import itertools
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
+from asv_results import cells
+from energy_summary import groups
 
 PREEMPTED = 0.95  # own plus child CPU time / wall time below this marks a preempted sample
 
@@ -31,21 +32,16 @@ def rows(folder: Path) -> list[tuple[str, str, int, float, float, float]]:
     """(case, environment, samples, median s, IQR / median, max / min) per case."""
     out = []
     for path in sorted(folder.rglob("*-*.json")):
-        if path.name in {"machine.json", "benchmarks.json"}:
-            continue
         data = json.loads(path.read_text())
         columns = data.get("result_columns", [])
         if "samples" not in columns:
             continue
         env = data.get("env_name", path.stem)
-        for name, entry in data.get("results", {}).items():
+        for name, row in data.get("results", {}).items():
             if not name.split(".")[-1].startswith(("time_", "timeraw_")):
                 continue
-            params = entry[columns.index("params")] if "params" in columns else []
-            labels = [", ".join(p) for p in itertools.product(*params)] if params else [""]
-            i = columns.index("samples")
-            per_param = (entry[i] if len(entry) > i else None) or []  # asv drops trailing empty columns
-            for label, samples in zip(labels, per_param, strict=False):
+            for combo, cell in cells(row, columns).items():
+                samples, label = cell["samples"], ", ".join(combo)
                 if not samples:
                     continue
                 s = np.asarray(samples, dtype=np.float64)
@@ -57,13 +53,8 @@ def rows(folder: Path) -> list[tuple[str, str, int, float, float, float]]:
 
 def usage_rows(log: Path) -> list[tuple[str, str, int, float, float, int]]:
     """(case, environment, samples, lowest own plus child CPU / wall, most involuntary switches per s, preempted)."""
-    groups: dict[tuple[str, str], list[dict]] = {}
-    for line in log.read_text().splitlines():
-        e = json.loads(line)
-        case = f"{e['case']}({e['params']})" if e["params"] else e["case"]
-        groups.setdefault((case, e["env"]), []).append(e)
     out = []
-    for (case, env), es in sorted(groups.items()):
+    for (case, env), es in groups(json.loads(line) for line in log.read_text().splitlines()):
         # Child processes' CPU is work, not a wait for the core; logs before child_cpu lack it.
         ratios = [(e["cpu"] + e.get("child_cpu", 0.0)) / e["wall"] for e in es]
         rates = [e["nivcsw"] / e["wall"] for e in es]

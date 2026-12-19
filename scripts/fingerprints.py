@@ -44,6 +44,11 @@ PROBE = ROOT / "src" / "bwbench" / "fingerprint.py"
 NOT_RESULTS = {"machine.json", "benchmarks.json", "ro-crate-metadata.json"}
 
 
+def kept_fingerprints(earlier: list, new: object) -> list:
+    """The kept_fingerprints rule: EARLIER in order, without duplicates and without NEW."""
+    return [fp for i, fp in enumerate(earlier) if fp != new and fp not in earlier[:i]]
+
+
 def env_key(tool: str, python: str, requirements: dict, env_vars: dict) -> str:
     """What asv names an environment by, as one comparable string."""
     return json.dumps([tool, python, requirements, env_vars], sort_keys=True)
@@ -95,9 +100,8 @@ def stamp(root: Path, before: dict[str, list], files: list[Path]) -> int:
             args = [str(env / "bin" / "python"), "-I", str(PROBE), str(lock)]
             probed = json.loads(subprocess.run(args, capture_output=True, text=True, check=True).stdout)  # noqa: S603
             done[env] = probed | {"data": data_versions()}
-        earlier = [fp for fp in before.get(str(path), []) if fp != done[env]]
-        kept = [fp for i, fp in enumerate(earlier) if fp not in earlier[:i]]
-        path.write_text(json.dumps(data | {"fingerprint": done[env]} | ({"kept_fingerprints": kept} if kept else {})))
+        old = kept_fingerprints(before.get(str(path), []), done[env])
+        path.write_text(json.dumps(data | {"fingerprint": done[env]} | ({"kept_fingerprints": old} if old else {})))
     return status
 
 

@@ -1,38 +1,52 @@
 """scripts/release_report.py: counting one asv result file."""
 
-import importlib.util
+import importlib
 import json
 from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "release_report.py"
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 
 
 def load():
-    spec = importlib.util.spec_from_file_location("release_report", SCRIPT)
-    assert spec is not None
-    assert spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    with pytest.MonkeyPatch.context() as monkeypatch:
+        monkeypatch.syspath_prepend(str(SCRIPTS))  # so that asv_results resolves
+        return importlib.import_module("release_report")
 
 
 def test_tally_counts_ok_failed_and_skipped():
     result = {
         "commit_hash": "0123456789abcdef",
         "env_name": "env-a",
+        "result_columns": ["result", "params"],
         "results": {
-            "bench_lca.A.time_x": [[1.0, None, float("nan")]],
-            "bench_lca.B.time_y": [None],
-            "bench_lca.C.time_z": [0.5],
+            "bench_lca.A.time_x": [[1.0, None, float("nan")], [["1", "2", "3"]]],
+            "bench_lca.B.time_y": [None, []],
+            "bench_lca.C.time_z": [[0.5], []],
         },
     }
     assert load().tally(json.dumps(result)) == ("01234567", "env-a", 2, 2, 1, ["A.time_x", "B.time_y"])
 
 
+def test_tally_reads_the_result_column_where_result_columns_puts_it():
+    result = {
+        "result_columns": ["params", "version", "result"],
+        "results": {"bench_lca.A.time_x": [[["1", "2"]], "v1", [1.0, None]]},
+    }
+    assert load().tally(json.dumps(result)) == ("", "", 1, 1, 0, ["A.time_x"])
+
+
 @pytest.mark.parametrize(
-    "text", ["", "{", "[]", '{"results": {"a.b": []}}', '{"results": {"nodot": [null]}}', "[" * 100_000]
+    "text",
+    [
+        "",
+        "{",
+        "[]",
+        '{"results": {"a.b": []}}',
+        '{"result_columns": ["result"], "results": {"nodot": [null]}}',
+        "[" * 100_000,
+    ],
 )
 def test_tally_rejects_malformed_input(text: str):
     with pytest.raises((ValueError, RecursionError, AttributeError, IndexError, KeyError, TypeError)):
@@ -50,11 +64,12 @@ def test_main_orders_releases_and_fails_on_a_missing_one(
     folder = tmp_path / ".asv" / "stack" / "s" / "m"
     folder.mkdir(parents=True)
     (folder / "machine.json").write_text("{}")
-    (folder / "x-env.json").write_text(json.dumps({"commit_hash": "2.000000", "env_name": "e", "results": {}}))
+    empty = {"env_name": "e", "result_columns": [], "results": {}}
+    (folder / "x-env.json").write_text(json.dumps(empty | {"commit_hash": "2.000000"}))
     assert module.main("s") == 1
     rows = capsys.readouterr().out.splitlines()[2:]
     assert rows == ["| 2.0 | e | 0 | 0 | 0 |  |", "| 1.0 | missing | | | | no result file |"]
 
-    (folder / "y-env.json").write_text(json.dumps({"commit_hash": "1.000000", "env_name": "e", "results": {}}))
+    (folder / "y-env.json").write_text(json.dumps(empty | {"commit_hash": "1.000000"}))
     assert module.main("s") == 0
     assert [r.split(" |")[0] for r in capsys.readouterr().out.splitlines()[2:]] == ["| 1.0", "| 2.0"]

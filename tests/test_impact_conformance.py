@@ -272,6 +272,18 @@ def test_pinned_statements() -> None:
     assert statements["fixture_version"] == 3
     assert statements["extends_sha256"] == SUPPLEMENT_DIGEST
     assert tuple(statements["method_kinds"]) == METHOD_KINDS
+    # The replay tests loop over these lists, so an emptied list would let them pass.
+    assert [case["case_id"] for case in statements["kind_comparisons"]] == [
+        "measured-to-estimated",
+        "modelled-to-measured",
+        "same-kind",
+        "target-unlabelled",
+    ]
+    assert [case["case_id"] for case in statements["rescaling"]] == [
+        "g-to-kg-divides-once",
+        "g-to-kg-negative",
+        "kg-to-g",
+    ]
 
 
 def test_refuse_different_method_kinds() -> None:

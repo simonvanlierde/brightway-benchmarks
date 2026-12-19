@@ -19,7 +19,9 @@ test("Benchmarks shows each package on Python 3.11 to 3.15 with the failure and 
   await expect(section.locator(".support-lead")).toHaveText(
     "3.11 to 3.14 work on every system. 3.15 does not install yet: a dependency (cachebox) fails to build.",
   );
-  await expect(section.locator(".support-date")).toHaveText(/^Checked \w{3} \d{1,2}, \d{4} · open the run$/);
+  await expect(section.locator(".support-date")).toHaveText(
+    /^Checked \w{3} \d{1,2}, \d{4} · open the run for Python versions$/,
+  );
   await expect(section.locator(".support-date a")).toHaveAttribute("href", /actions\/runs\/\d+/);
   // Only a failed cell is a link: three of them, not 15 tab stops.
   await expect(table.getByRole("link")).toHaveCount(3);

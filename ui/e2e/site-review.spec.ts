@@ -196,3 +196,83 @@ test("the solver story's per-score saving sits with the install choice and names
   await expect(page.locator(".bars").first()).toContainText("3.66 s");
   await expect(page.locator(".bars").first()).toContainText("0.66 s");
 });
+
+const LINK_PAGES = [
+  "",
+  "?page=explorer",
+  "?page=compare",
+  FIRST_SCORE,
+  "findings/",
+  "stories/solver-choice/",
+  "about/",
+];
+for (const path of LINK_PAGES) {
+  test(`links that share a name share a destination, and a lone "·" is hidden from screen readers, and link text keeps its spaces: /${path}`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await page.locator("#main").waitFor();
+    await page.waitForLoadState("networkidle");
+    const { glued, clashes, separators } = await page.evaluate(() => {
+      // A link in a table cell or a nav takes its context from there. A destination is the whole href,
+      // query and hash included, less this site's origin; the name leaves out aria-hidden text.
+      const byName = new Map<string, Set<string>>();
+      for (const a of document.querySelectorAll<HTMLAnchorElement>("a[href]")) {
+        if (a.closest('[aria-hidden="true"], [hidden], nav, td, th')) continue;
+        const shown = a.cloneNode(true) as HTMLElement;
+        for (const hidden of shown.querySelectorAll('[aria-hidden="true"]')) hidden.remove();
+        const labelledBy = a.getAttribute("aria-labelledby");
+        const name = (
+          a.getAttribute("aria-label") ??
+          (labelledBy && document.getElementById(labelledBy)?.textContent) ??
+          shown.textContent ??
+          ""
+        )
+          .replace(/\s+/g, " ")
+          .trim();
+        const to = a.href.startsWith(location.origin) ? a.href.slice(location.origin.length) : a.href;
+        byName.set(name, (byName.get(name) ?? new Set()).add(to));
+      }
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const loose: string[] = [];
+      for (let n = walk.nextNode(); n; n = walk.nextNode())
+        if (n.textContent?.trim() === "·" && !n.parentElement?.closest('[aria-hidden="true"]'))
+          loose.push(n.parentElement?.outerHTML.slice(0, 120) ?? "");
+      // Svelte drops the space at either end of an element: screen-reader text must not run into the link's words.
+      const glued = [...document.querySelectorAll<HTMLElement>("a .sr")]
+        .filter((s) => {
+          const a = s.closest("a") as HTMLAnchorElement;
+          const text = s.textContent ?? "";
+          const before = document.createRange();
+          before.setStart(a, 0);
+          before.setEndBefore(s);
+          const after = document.createRange();
+          after.setStartAfter(s);
+          after.setEnd(a, a.childNodes.length);
+          const [b, f] = [before.toString(), after.toString()];
+          return (b && !/\s$/.test(b) && !/^[\s,.:;]/.test(text)) || (f.trim() && !/^\s/.test(f) && !/\s$/.test(text));
+        })
+        .map((s) => s.closest("a")?.textContent ?? "");
+      return {
+        glued,
+        clashes: [...byName]
+          .filter(([, hrefs]) => hrefs.size > 1)
+          .map(([name, hrefs]) => `${name}: ${[...hrefs].join(", ")}`),
+        separators: loose,
+      };
+    });
+    expect(glued).toEqual([]);
+    expect(clashes).toEqual([]);
+    expect(separators).toEqual([]);
+  });
+}
+
+test("a static page's scroll region takes keyboard focus only while it has something to scroll", async ({ page }) => {
+  const focusable = () => page.locator('[role="region"][tabindex="0"]');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("stories/solver-choice/");
+  await expect(page.getByRole("region", { name: "Which solver to install" })).toBeVisible();
+  await expect(focusable()).toHaveCount(0);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await expect(focusable()).toHaveCount(1);
+});

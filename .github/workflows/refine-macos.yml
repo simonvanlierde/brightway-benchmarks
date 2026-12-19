@@ -41,10 +41,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
           enable-cache: false
-          version: "0.13.6"
+          version: "0.13.8"
 
       - if: matrix.variant == 'pip-umfpack'
         run: brew install suite-sparse swig
@@ -65,9 +65,10 @@ jobs:
             case "$VARIANT" in
               pip-umfpack) brew list --versions suite-sparse ;;
               conda-umfpack)
+                # bw2calc from conda-forge too: pip would resolve its dependencies from PyPI and
+                # could swap the env's numpy or scipy for wheels on another BLAS.
                 micromamba create -y -q -p "$RUNNER_TEMP/env" -c conda-forge --override-channels \
-                  python=3.12 scikit-umfpack scipy numpy threadpoolctl pip
-                micromamba run -p "$RUNNER_TEMP/env" pip install -q bw2calc==3.1.0
+                  python=3.12 scikit-umfpack scipy numpy threadpoolctl bw2calc=3.1.0
                 micromamba list -p "$RUNNER_TEMP/env" | grep -iE 'blas|accelerate|suitesparse|umfpack|openblas|numpy|scipy'
                 ;;
             esac

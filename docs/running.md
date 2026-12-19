@@ -338,6 +338,10 @@ because its MKL wheels are unavailable there.
    `--machine` sets the public label and defaults to the CPU model. Use ASCII letters or digits
    for the folder name. Add `install-path` to compare conda-forge with PyPI, which needs
    [pixi](https://pixi.sh).
+
+   It exits 0 when at least one ratio has a value. It exits 4 when every comparison lacks an
+   arm: the file is still written, and each `missing` field says why. Fix that before you
+   contribute the file. `bwbench compare --help` lists the other exit codes.
 3. Fork this repository, then copy the file to
    `ratios/contributed/<machine>/<date>.json`. `<machine>` is your label in lower case with
    dashes (`apple-m3-pro`), and `<date>` is the day in the file's `created` field

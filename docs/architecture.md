@@ -71,9 +71,11 @@ else. [`just/local.just`](../just/local.just) holds the benchmark recipes, and [
 recipe and variable. A contributor who runs `bwbench compare` installs Brightway's releases
 on their own machine, as any Brightway user does.
 
-The macOS and Windows jobs of `compat` and the `python-probe` workflow also install Brightway
-straight onto a hosted runner, a throwaway machine with a read-only token. `cold-install` does
-so in a fresh container on one.
+The macOS and Windows jobs of `compat`, the `python-probe` workflow, the `python` workflow's
+scaling job and the manual `mkl-windows` and `refine-macos` probes also install Brightway straight onto a hosted runner, a
+throwaway machine with a read-only token. `cold-install` does so in a fresh container on one.
+The Linux jobs of `compat`, `smoke` and `noise-hosted` run the box on a hosted runner. The `compat`
+archive job holds `contents: write`, to push the `compat` branch; it installs no Brightway release.
 
 ## Where results go
 
@@ -123,5 +125,6 @@ All of them are in [`.github/workflows/`](../.github/workflows/).
   tested set in a clean container), `links` (weekly web link check), `fair` (weekly),
   `advisories`, `scorecard`, `ratios` (weekly interleaved ratios on three OSes, attested, onto the
   `ratios` branch; [method](method.md#hosted-ratios)).
-- Manual: `noise-hosted` (the noise floor on a hosted runner).
+- Manual: `noise-hosted` (the noise floor on a hosted runner), `mkl-windows` and `refine-macos`
+  (solver probes on a Windows and a macOS runner).
 - `release` makes the GitHub release when a `vX.Y.Z` tag is pushed, then dispatches `site`.

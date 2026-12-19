@@ -26,7 +26,8 @@ which carries the cases in ``bwbench/cases``. It needs ``uv``, ``pixi`` for ``in
 on macOS the Xcode Command Line Tools for the Accelerate arm.
 
 Exit codes: 0 written (or valid), 1 a file has problems (validate), 2 usage error, 3 could not
-run, 4 written, but no ratio has a value (every comparison lacks an arm; the file says why).
+run, 4 written, but no ratio has a value (every comparison lacks an arm; the file says why),
+130 interrupted.
 """
 
 from __future__ import annotations
@@ -73,11 +74,20 @@ PROBE = PACKAGE / "fingerprint.py"
 STAGE = ".bwbench-stage"  # the arms' copy of this package, in the --work folder
 SOLVERS = ("pypardiso", "scikits.umfpack")  # what bw2calc picks over SuperLU when it can import it
 PICKED = ("superlu", "umfpack", "pypardiso")  # bw2calc's own; an arm's other solver is patched in
-# What builds scikit-umfpack, which PyPI has only as source: SuiteSparse, SWIG and a C compiler.
-UMFPACK_BUILD = {
-    "Darwin": "brew install suite-sparse swig",
-    "Linux": "sudo apt install libsuitesparse-dev swig build-essential",
+# What to do when scikit-umfpack, which PyPI has only as source, fails to build: it needs
+# SuiteSparse, SWIG, a C compiler and pkg-config.
+UMFPACK_HINT = {
+    "Darwin": "scikit-umfpack builds from source and needs SuiteSparse and SWIG. "
+    "Run `brew install suite-sparse swig` and retry",
+    "Linux": "scikit-umfpack builds from source and needs SuiteSparse and SWIG. "
+    "Run `sudo apt-get install libsuitesparse-dev swig gcc pkg-config` and retry",
+    "Windows": "scikit-umfpack has no wheel for Windows and pip cannot find SuiteSparse there, "
+    "so the UMFPACK arm is skipped",
 }
+# The source build failing, not a download or resolution error: SWIG, UMFPACK or a compile step missing.
+UMFPACK_BUILD_ERROR = re.compile(
+    r"Program 'swig' not found|dependency umfpack found: NO|umfpack\.h|meson-python: error", re.IGNORECASE
+)
 TIMEOUT = 900  # seconds for one install or one timed process
 CUTOFF_AGE = timedelta(weeks=1)  # every arm installs releases at least this old, as the project's uv.lock does
 FIRST_SCORE = ("bench_lca.SingleScore.time_first_score", {"size": "smoke", "cls": "LCA"})
@@ -289,16 +299,9 @@ def _build_uv(env: Env, folder: Path, cutoff: str) -> Built:
         proc = _run(["uv", "pip", "install", "--quiet", "--python", str(py), extra], folder, env=cut)
         if proc.returncode:
             summary = f"{extra} did not install"
-            system = platform.system()
-            if extra == "scikit-umfpack" and system == "Windows":
-                summary = "scikit-umfpack does not build on Windows, so this machine has no UMFPACK arm"
-                print(f"compare: {summary}", file=sys.stderr)
-            elif (
-                extra == "scikit-umfpack"
-                and system in UMFPACK_BUILD
-                and "Program 'swig' not found or not executable" in (proc.stderr or proc.stdout)
-            ):
-                summary = f"scikit-umfpack builds from source and needs SWIG. Run `{UMFPACK_BUILD[system]}` and retry"
+            hint = UMFPACK_HINT.get(platform.system())
+            if extra == "scikit-umfpack" and hint and UMFPACK_BUILD_ERROR.search(proc.stderr or proc.stdout):
+                summary = hint
                 print(f"compare: {summary}", file=sys.stderr)
             built.left_out[extra] = f"{summary}: {_tail(proc)}"
     proc = _run(["uv", "pip", "freeze", "--python", str(py)], folder)

@@ -523,6 +523,7 @@ def test_apple_silicon_skips_the_pypardiso_install_and_timing(
 
 
 SWIG_MISSING = "Program 'swig' not found or not executable"
+UMFPACK_MISSING = "Run-time dependency umfpack found: NO (tried pkg-config and cmake)"
 
 
 @pytest.mark.parametrize(
@@ -530,9 +531,12 @@ SWIG_MISSING = "Program 'swig' not found or not executable"
     [
         ("Darwin", SWIG_MISSING, "brew install suite-sparse swig"),
         ("Darwin", "No matching distribution found", None),
-        ("Linux", SWIG_MISSING, "sudo apt install libsuitesparse-dev swig build-essential"),
+        ("Linux", SWIG_MISSING, "sudo apt-get install libsuitesparse-dev swig gcc pkg-config"),
+        ("Linux", UMFPACK_MISSING, "sudo apt-get install libsuitesparse-dev swig gcc pkg-config"),
         ("Linux", "No matching distribution found", None),
-        ("Windows", "error: command 'cl.exe' failed", "does not build on Windows"),
+        ("Windows", "fatal error C1083: Cannot open include file: 'umfpack.h'", "no wheel for Windows"),
+        ("Windows", "meson-python: error: Could not find ninja", "no wheel for Windows"),
+        ("Windows", "error: Failed to fetch: https://pypi.org/simple/scikit-umfpack/", None),
         ("FreeBSD", SWIG_MISSING, None),
     ],
 )
@@ -736,6 +740,7 @@ def test_help_is_plain_text_with_every_argument_explained(command: str, capsys: 
     assert not shown.split("\n\npositional arguments:")[0].endswith(":")
     if command == "compare":
         assert "- install-path: bw2calc from conda-forge" in shown
+        assert "130 interrupted" in " ".join(shown.split())
         assert re.search(r"--tier \{[^}]+\}\s+who ran it.*default: contributed", shown, re.DOTALL)
     else:
         assert re.search(r"^  files +\S", shown, re.MULTILINE)

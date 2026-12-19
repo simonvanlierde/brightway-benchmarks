@@ -414,6 +414,20 @@ def record_file(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Iterator[Pat
     asv._record_file.cache_clear()  # noqa: SLF001
 
 
+def test_each_asv_commit_gets_its_own_record_file(monkeypatch: pytest.MonkeyPatch, record_file: Path):
+    """Releases installed one after another into one environment must not read each other's checks."""
+    monkeypatch.setenv("BWBENCH_COMMIT", "abc123")
+    monkeypatch.setenv("ASV_COMMIT", "1" * 40)
+    first = asv._record_file()  # noqa: SLF001
+    asv._record_file.cache_clear()  # noqa: SLF001
+    monkeypatch.setenv("ASV_COMMIT", "2" * 40)
+    second = asv._record_file()  # noqa: SLF001
+    assert first is not None
+    assert second is not None
+    assert first.parent == second.parent == record_file
+    assert first != second
+
+
 def test_track_methods_reuse_the_timed_run(monkeypatch: pytest.MonkeyPatch, record_file: Path):
     """In a box run, track_ methods read what the timed run's check recorded instead of running again."""
     monkeypatch.setenv("BWBENCH_COMMIT", "abc123")

@@ -1,5 +1,6 @@
 """scripts/asv_conf.py: what the shell scripts read from asv/SUBJECT.json."""
 
+import importlib
 import importlib.util
 import json
 from pathlib import Path
@@ -70,6 +71,14 @@ def test_pins_are_the_matrix_and_install_command_pins():
 def test_conf_refuses_an_unknown_solver():
     with pytest.raises(SystemExit, match="not cholmod"):
         load().conf("s", "m", "superlu,cholmod", "x86_64")
+
+
+def test_results_find_the_stack_hash_environments_carry(repo: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.syspath_prepend(str(SCRIPT.parent))
+    current_stack = importlib.import_module("asv_results").current_stack
+    assert current_stack("s") == load().stack_hash("s")
+    (repo / "asv" / "s.stack.txt").unlink()
+    assert current_stack("s") == ""
 
 
 def test_every_subject_config_reads(monkeypatch: pytest.MonkeyPatch):

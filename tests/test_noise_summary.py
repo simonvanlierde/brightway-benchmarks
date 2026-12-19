@@ -1,20 +1,23 @@
 """scripts/noise_summary.py on a hand-written asv result file."""
 
-import importlib.util
+import importlib
 import json
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "noise_summary.py"
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+
+
+def load() -> ModuleType:
+    with pytest.MonkeyPatch.context() as monkeypatch:
+        monkeypatch.syspath_prepend(str(SCRIPTS))  # so that asv_results resolves
+        return importlib.import_module("noise_summary")
 
 
 def test_spread_per_case_and_parameter(tmp_path: Path):
-    spec = importlib.util.spec_from_file_location("noise_summary", SCRIPT)
-    assert spec is not None
-    assert spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    module = load()
     result = {
         "env_name": "env-a",
         "result_columns": ["result", "params", "samples"],
@@ -36,23 +39,26 @@ def test_spread_per_case_and_parameter(tmp_path: Path):
     (tmp_path / "def-env-b.json").write_text(
         json.dumps({"result_columns": ["result", "params"], "results": result["results"]})
     )
+    # result_columns sets the order, so samples first reads the same.
+    order = ["samples", "params", "result"]
+    by_name = {n: dict(zip(result["result_columns"], r, strict=False)) for n, r in result["results"].items()}
+    reordered = {n: [cell.get(c) for c in order] for n, cell in by_name.items()}
+    env_c = result | {"env_name": "env-c", "result_columns": order, "results": reordered}
+    (tmp_path / "ghi-env-c.json").write_text(json.dumps(env_c))
     rows = module.rows(tmp_path)
-    assert [r[0] for r in rows] == [
+    assert [r[0] for r in rows] == 2 * [
         "bench_lca.SingleScore.time_first_score('smoke', 'LCA')",
         "bench_lca.SingleScore.time_first_score('smoke', 'IterativeLCA')",
         "bench_import.timeraw_import_bw2data",
     ]
+    assert rows[3:] == [(r[0], "env-c", *r[2:]) for r in rows[:3]]
     _case, env, n, median, iqr, spread = rows[1]
     assert (env, n, median, spread) == ("env-a", 4, 2.0, 2.0)
     assert iqr == pytest.approx(0.25)
 
 
 def test_preempted_samples_are_counted(tmp_path: Path):
-    spec = importlib.util.spec_from_file_location("noise_summary", SCRIPT)
-    assert spec is not None
-    assert spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    module = load()
     case = {"case": "bench_lca.SingleScore.time_first_score", "params": "'smoke', 'LCA'", "env": "env-a"}
     samples = [
         {"wall": 1.0, "cpu": 0.99, "nivcsw": 2},

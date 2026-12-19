@@ -29,6 +29,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from asv_results import cells, per_cell
+from fingerprints import kept_fingerprints
 
 
 def merge_row(old: list, new: list, columns: list[str]) -> list:
@@ -82,10 +83,8 @@ def merge(old: str, new: str) -> str:
     if results == a["results"]:
         return old  # nothing new was timed, so HEAD's fingerprints still describe every cell
     # The new file may hold HEAD's cells itself (asv's --skip-existing-successful keeps them).
-    kept = [*a.get("kept_fingerprints", []), *b.get("kept_fingerprints", [])]
-    if a.get("fingerprint") != b.get("fingerprint"):
-        kept.append(a.get("fingerprint"))
-    unique = [fp for i, fp in enumerate(kept) if fp not in kept[:i] and fp != b.get("fingerprint")]
+    earlier = [*a.get("kept_fingerprints", []), *b.get("kept_fingerprints", []), a.get("fingerprint")]
+    unique = kept_fingerprints(earlier, b.get("fingerprint"))
     if results == b["results"] and unique == b.get("kept_fingerprints", []):
         return new
     extra = {"kept_fingerprints": unique} if unique else {}

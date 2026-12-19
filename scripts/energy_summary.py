@@ -12,6 +12,7 @@ Samples without energy are left out.
 
 import argparse
 import json
+from collections.abc import Iterable
 from pathlib import Path
 from statistics import median
 from typing import NamedTuple
@@ -31,17 +32,20 @@ class Row(NamedTuple):
     temps: tuple[float, float] | None  # lowest and highest temp_c, None when no sample has one
 
 
+def groups(entries: Iterable[dict]) -> list[tuple[tuple[str, str], list[dict]]]:
+    """Round-log ENTRIES by (case with its parameters, environment), sorted."""
+    out: dict[tuple[str, str], list[dict]] = {}
+    for e in entries:
+        case = f"{e['case']}({e['params']})" if e["params"] else e["case"]
+        out.setdefault((case, e["env"]), []).append(e)
+    return sorted(out.items())
+
+
 def rows(log: Path, idle_w: float | None = None) -> list[Row]:
     """One row per case and environment, sorted."""
-    groups: dict[tuple[str, str], list[dict]] = {}
-    for line in log.read_text().splitlines():
-        e = json.loads(line)
-        if "energy_j" not in e:
-            continue
-        case = f"{e['case']}({e['params']})" if e["params"] else e["case"]
-        groups.setdefault((case, e["env"]), []).append(e)
     out = []
-    for (case, env), es in sorted(groups.items()):
+    entries = (json.loads(line) for line in log.read_text().splitlines())
+    for (case, env), es in groups(e for e in entries if "energy_j" in e):
         gross = [e["energy_j"] for e in es]
         net = None if idle_w is None else [e["energy_j"] - idle_w * e["wall"] for e in es]
         shown = gross if net is None else net

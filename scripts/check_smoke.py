@@ -8,18 +8,20 @@ import json
 import sys
 from pathlib import Path
 
+from asv_results import cells
+
 root = Path(sys.argv[1])
 files = sorted(root.glob("*/smoke/*-*.json"))  # <commit>-<env>.json, not machine.json
 failed = []
 subjects = sorted(p for p in root.iterdir() if p.is_dir())
 failed += [f"{d.name}: no result file" for d in subjects if not any(f.parent.parent == d for f in files)]
 for f in files:
-    results = json.loads(f.read_text()).get("results", {})
+    data = json.loads(f.read_text())
+    results = data.get("results", {})
     if not results:
         failed.append(f"{f.relative_to(root)}: no results")
-    for name, entry in results.items():
-        values = entry[0] if isinstance(entry[0], list) else [entry[0]]
-        if any(v is None for v in values):
+    for name, row in results.items():
+        if any(cell["result"] is None for cell in cells(row, data["result_columns"]).values()):
             failed.append(f"{f.relative_to(root)}: {name}")
 print("\n".join(failed) or f"{len(files)} result files, no failed benchmark")
 sys.exit(1 if failed or not files else 0)

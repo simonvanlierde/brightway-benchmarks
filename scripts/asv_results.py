@@ -1,11 +1,12 @@
 """Read cells and select dependency stacks from asv result files."""
 
-import hashlib
 import itertools
 import json
 import re
 from collections.abc import Iterable, Iterator
 from pathlib import Path
+
+from asv_conf import stack_hash
 
 STACK = re.compile(r"-BWBENCH_STACK([0-9a-f]+)")
 SHA = re.compile(r"[0-9a-f]{40}")
@@ -38,8 +39,7 @@ def cells(row: list, columns: list[str]) -> dict[tuple, dict[str, object]]:
 
 def current_stack(subject: str) -> str:
     """The hash of asv/SUBJECT.stack.txt, as scripts/asv.sh puts it in environment names, or ""."""
-    path = Path(f"asv/{subject}.stack.txt")
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:8] if path.exists() else ""
+    return stack_hash(subject) if Path(f"asv/{subject}.stack.txt").exists() else ""
 
 
 def pick(stacks: Iterable[str], current: str) -> str:

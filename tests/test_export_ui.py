@@ -9,6 +9,7 @@ import re
 import shutil
 import statistics
 import subprocess
+import sys
 from pathlib import Path
 from types import ModuleType
 
@@ -890,3 +891,13 @@ def test_json_write_rejects_a_symlink_in_a_report_path(export_ui: ModuleType, tm
     with pytest.raises(ValueError, match="symlink"):
         export_ui.write(target, {"latency": {"value": 1}})
     assert victim.read_text() == "keep"
+
+
+def test_the_command_refuses_a_folder_without_results(tmp_path: Path):
+    """An empty export would wipe the UI's fixture data or publish an empty site."""
+    out = tmp_path / "out"
+    script = ROOT / "scripts" / "export_ui.py"
+    run = subprocess.run([sys.executable, script, tmp_path, out], capture_output=True, text=True, check=False)
+    assert run.returncode == 1
+    assert "results branch" in run.stderr
+    assert not out.exists()

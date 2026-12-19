@@ -95,11 +95,19 @@ if [ -n "$leaked" ]; then
   exit 1
 fi
 
+git worktree prune
+# A run killed with SIGKILL skips the trap and leaves its worktree holding the branch. It is not
+# removed here: a run still going owns one just like it.
+stale=$(git worktree list --porcelain | awk '/^worktree /{p=substr($0,10)} $0=="branch refs/heads/results" && p~/\/results-branch$/{print p}')
+if [ -n "$stale" ]; then
+  echo "results-commit: a worktree at $stale holds the results branch. If no other results-commit is running, remove it with: git worktree remove --force $stale" >&2
+  exit 1
+fi
+
 # A fresh folder outside the repo: code in the box can write to .asv/, and could plant a
 # symlink there.
 tree=$(mktemp -d)/results-branch
 trap 'git worktree remove --force "$tree" 2>/dev/null; rm -rf "$(dirname "$tree")"' EXIT
-git worktree prune
 if git rev-parse -q --verify refs/heads/results >/dev/null; then
   git worktree add -q "$tree" results
   if git rev-parse -q --verify refs/remotes/origin/results >/dev/null &&

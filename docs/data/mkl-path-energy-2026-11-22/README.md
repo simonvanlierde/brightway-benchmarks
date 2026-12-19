@@ -30,11 +30,17 @@ sleep 60
 python3 scripts/idle_energy.py idle.json
 ```
 
-Then, inside one container (`scripts/box.sh bash inside.sh WORK ecoinvent 7`), each pair ran both
-arms, `default` first in odd pairs and `direct` first in even ones:
+Then each pair ran both arms in one container, `default` first in odd pairs and `direct` first in
+even ones. Save this script as `.asv/mkl-path/inside.sh`; its arguments are the folder for the pair
+logs, the size and the number of pairs:
 
-```sh
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+work=$1 size=$2 pairs=$3
+export BWBENCH_SOLVERS=pypardiso
 lib=/src/.asv/env/bw2calc/a0dca4d2ad667da7826ee3fdf251c240/lib/libmkl_rt.so.3
+test -r "$lib"
 bench="MultiScores.time_scores\('$size', 10, 'forward'\)"
 run=(sh scripts/asv.sh bw2calc run --quick --show-stderr --bench "$bench" '3.1.0^!')
 for ((rep=1; rep<=pairs; rep++)); do
@@ -44,10 +50,15 @@ for ((rep=1; rep<=pairs; rep++)); do
         if [[ $arm == direct ]]; then export PYPARDISO_MKL_RT="$lib"; fi
         export BWBENCH_ROUNDLOG="$work/$arm-$rep.jsonl"
         "${run[@]}"
+        test "$(wc -l <"$BWBENCH_ROUNDLOG")" -eq 1
     done
 done
 ```
 
+Run it with `scripts/box.sh bash /src/.asv/mkl-path/inside.sh /src/.asv/mkl-path ecoinvent 7`.
+`lib` names the PyPardiso environment's folder under `.asv/env/bw2calc/`, whose hash depends on
+the asv configuration: check it in your checkout first.
+
 Each sample's energy above idle is its package energy minus the idle power times its elapsed time.
-A pair's saving is the `default` sample's energy above idle minus the `direct` sample's.
+A pair's difference is the `default` sample's energy above idle minus the `direct` sample's.
 `uv run pytest tests/test_findings.py` recomputes the paragraph's numbers from these files.

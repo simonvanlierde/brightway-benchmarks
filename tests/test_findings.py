@@ -116,6 +116,7 @@ def energy_lines(data: Path) -> list[str]:
     python = re.search(r"py(\d+\.\d+)", json.loads((data / "rounds.jsonl").read_text().splitlines()[0])["env"])
     assert python is not None
     floor = script("canary").FLOOR
+    assert drift / before > floor, "the text says the drift is above the canary's floor"
     envs = [json.loads(line)["env"] for line in (data / "rounds.jsonl").read_text().splitlines()]
     order = [solver_name(env).split(" ")[0].rstrip(",") for env in envs[:3]]  # SuperLU, PyPardiso, UMFPACK
     assert all(envs[i : i + 3] == envs[:3] for i in range(0, len(envs), 3)), "the text says every round kept one order"
@@ -230,6 +231,9 @@ def mkl_path_lines(data: Path) -> list[str]:
         (a["energy_j"] - idle * a["wall"]) - (b["energy_j"] - idle * b["wall"])
         for a, b in zip(samples["default"], samples["direct"], strict=True)
     ]
+    assert min(savings) < 0 < max(savings), "the text says the range spans zero"
+    median = statistics.median(savings)
+    low, high = f"{min(savings):.2f}".replace("-", "\N{MINUS SIGN}"), f"{max(savings):+.2f}"
     words = {7: "seven"}
     return [
         f"In a {words[len(savings)]}-pair [MultiScores run](../benchmarks/bench_bw2calc/bench_lca.py)",
@@ -239,12 +243,10 @@ def mkl_path_lines(data: Path) -> list[str]:
         ),
         (
             f"path explicitly cut median time from {walls['default']:.3f} to {walls['direct']:.3f} s for "
-            f"{demands} demands. Median paired energy savings"
+            f"{demands} demands (measured)."
         ),
-        (
-            f"above idle were {statistics.median(savings):.2f} J, with a range of "
-            f"{min(savings):.2f} to {max(savings):+.2f} J.".replace("-", "\N{MINUS SIGN}")
-        ),
+        f"The median paired difference in energy above idle, default minus direct, was {median:.2f} J (measured),",
+        f"with a range of {low} to {high} J. The range spans zero, so this run shows no energy difference",
     ]
 
 

@@ -309,8 +309,10 @@ Linux instruction check: `just codspeed bw2calc bw2calc==3.0.0 pypardiso`.
 
 In a seven-pair [MultiScores run](../benchmarks/bench_bw2calc/bench_lca.py)
 on the ecoinvent-sized generator v5 profile, run on 22 November 2026, setting the MKL library
-path explicitly cut median time from 2.489 to 2.401 s for 10 demands. Median paired energy savings
-above idle were 0.06 J, with a range of −4.22 to +3.84 J.
+path explicitly cut median time from 2.489 to 2.401 s for 10 demands (measured).
+The median paired difference in energy above idle, default minus direct, was 0.06 J (measured),
+with a range of −4.22 to +3.84 J. The range spans zero, so this run shows no energy difference
+between the two arms.
 Data: [pair logs and idle baseline](data/mkl-path-energy-2026-11-22/). `tests/test_findings.py`
 recomputes these numbers from it.
 

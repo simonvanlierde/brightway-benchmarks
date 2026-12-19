@@ -42,6 +42,7 @@ RTOL = 1e-6  # a stored ratio against the one recomputed from the stored seconds
 
 CONTRIBUTED = re.compile(r"(?:^|/)ratios/contributed/([a-z0-9][a-z0-9-]*)/(\d{4}-\d{2}-\d{2})\.json$")
 COUNTS = ("rounds", "repeats", "seed", "resamples")  # the file's integer fields
+MAX_ROUNDS = 200  # as ratios.schema.json: ten times the default, so the bootstraps stay bounded
 MAX_BYTES = 256 * 1024  # the solvers comparison at 20 rounds is about 5 KiB
 # Labels a machine's own name gives: a domain name, a macOS default computer name ("Ada's
 # MacBook Pro", "Adas-MacBook-Pro"), Ubuntu's <user>-<model> ("ada-ThinkPad-X1"), a Windows
@@ -209,6 +210,8 @@ def _comparison_problems(c: dict, rounds: int, seed: int, resamples: int) -> lis
         if cand is None or r["candidate"] == c["baseline"]:
             found.append(f"{where}: candidate {r['candidate']!r} is not a candidate arm")
             continue
+        if per[r["candidate"]] != 1:
+            continue  # reported above; each copy would rerun its bootstrap
         bootstrap = (ratio_seed(seed, c["id"], r["candidate"]), resamples)
         found += _ratio_problems(f"{where}/ratios/{r['candidate']}", r, arms[c["baseline"]], cand, rounds, bootstrap)
     return found

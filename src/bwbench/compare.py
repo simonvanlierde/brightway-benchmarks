@@ -54,6 +54,7 @@ from bwbench.fingerprint import fingerprint
 from bwbench.ratios import (
     ECOINVENT_SOLVER_CASES,
     FORMAT,
+    MAX_ROUNDS,
     RESAMPLES,
     USER_FOLDER,
     bootstrap_interval,
@@ -72,6 +73,11 @@ PROBE = PACKAGE / "fingerprint.py"
 STAGE = ".bwbench-stage"  # the arms' copy of this package, in the --work folder
 SOLVERS = ("pypardiso", "scikits.umfpack")  # what bw2calc picks over SuperLU when it can import it
 PICKED = ("superlu", "umfpack", "pypardiso")  # bw2calc's own; an arm's other solver is patched in
+# What builds scikit-umfpack, which PyPI has only as source: SuiteSparse, SWIG and a C compiler.
+UMFPACK_BUILD = {
+    "Darwin": "brew install suite-sparse swig",
+    "Linux": "sudo apt install libsuitesparse-dev swig build-essential",
+}
 TIMEOUT = 900  # seconds for one install or one timed process
 CUTOFF_AGE = timedelta(weeks=1)  # every arm installs releases at least this old, as the project's uv.lock does
 FIRST_SCORE = ("bench_lca.SingleScore.time_first_score", {"size": "smoke", "cls": "LCA"})
@@ -283,12 +289,16 @@ def _build_uv(env: Env, folder: Path, cutoff: str) -> Built:
         proc = _run(["uv", "pip", "install", "--quiet", "--python", str(py), extra], folder, env=cut)
         if proc.returncode:
             summary = f"{extra} did not install"
-            if (
+            system = platform.system()
+            if extra == "scikit-umfpack" and system == "Windows":
+                summary = "scikit-umfpack does not build on Windows, so this machine has no UMFPACK arm"
+                print(f"compare: {summary}", file=sys.stderr)
+            elif (
                 extra == "scikit-umfpack"
-                and platform.system() == "Darwin"
+                and system in UMFPACK_BUILD
                 and "Program 'swig' not found or not executable" in (proc.stderr or proc.stdout)
             ):
-                summary = "scikit-umfpack needs SWIG. Run `brew install suite-sparse swig` and retry"
+                summary = f"scikit-umfpack builds from source and needs SWIG. Run `{UMFPACK_BUILD[system]}` and retry"
                 print(f"compare: {summary}", file=sys.stderr)
             built.left_out[extra] = f"{summary}: {_tail(proc)}"
     proc = _run(["uv", "pip", "freeze", "--python", str(py)], folder)
@@ -553,7 +563,7 @@ def parser() -> argparse.ArgumentParser:
     c = sub.add_parser(
         "compare",
         help="measure ratios on this machine",
-        description=__doc__.split("\n\n")[2],
+        description="\n\n".join(__doc__.split("\n\n")[2:5]).replace("``", ""),
         epilog="example: bwbench compare solvers install-path -o ratios.json\n\n" + __doc__.rstrip().split("\n\n")[-1],
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -566,9 +576,15 @@ def parser() -> argparse.ArgumentParser:
         "Name solvers-ecoinvent explicitly for the first-score and second-demand cases, even with all.",
     )
     c.add_argument("-o", "--output", type=Path, required=True, help="the result file to write")
-    c.add_argument("--rounds", type=int, default=20, help="interleaved rounds (default: 20)")
+    c.add_argument("--rounds", type=int, default=20, help=f"interleaved rounds, 2 to {MAX_ROUNDS} (default: 20)")
     c.add_argument("--repeats", type=int, default=3, help="timed calls per arm and round (default: 3)")
-    c.add_argument("--tier", choices=["reference", "hosted", "contributed"], default="contributed")
+    c.add_argument(
+        "--tier",
+        choices=["reference", "hosted", "contributed"],
+        default="contributed",
+        help="who ran it: the benchmark node, a GitHub-hosted runner, or anyone else (default: contributed; "
+        "leave it on your own machine)",
+    )
     c.add_argument("--machine", help="a label for this machine (default: its CPU model); never a host name")
     c.add_argument(
         "--work",
@@ -580,7 +596,7 @@ def parser() -> argparse.ArgumentParser:
         help="check result files",
         epilog="example: bwbench validate --contribution ratios/contributed/apple-m3-pro/2026-11-14.json",
     )
-    v.add_argument("files", nargs="+", type=Path)
+    v.add_argument("files", nargs="+", type=Path, help="ratio result files from bwbench compare")
     v.add_argument(
         "--contribution",
         action="store_true",
@@ -619,8 +635,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parse(argv)
     if args.command == "validate":
         return validate(args.files, contribution=args.contribution)
-    if args.rounds < 2 or args.repeats < 1:
-        parser().error("--rounds must be at least 2 and --repeats at least 1")
+    if not 2 <= args.rounds <= MAX_ROUNDS or args.repeats < 1:
+        parser().error(f"--rounds must be 2 to {MAX_ROUNDS} and --repeats at least 1")
     if {"bw2calc-release", "bw2data-release"} & set(args.ids) and platform.system() not in {"Darwin", "Windows"}:
         parser().error("the release comparisons run on macOS and Windows only")
     if args.machine is not None and (problem := label_problem(args.machine)):

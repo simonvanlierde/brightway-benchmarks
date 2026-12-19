@@ -6,6 +6,7 @@ import platform
 import random
 import subprocess
 import sys
+import time
 import tomllib
 from collections.abc import Callable
 from pathlib import Path
@@ -14,7 +15,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from bwbench import compare
+from bwbench import compare, ratios
 from bwbench.fingerprint import fingerprint
 from bwbench.ratios import bootstrap_interval, geometric_mean_ratio, interleave, problems, ratio_seed
 
@@ -214,6 +215,31 @@ def test_validator_names_each_problem(monkeypatch: pytest.MonkeyPatch, change: C
     doc, _ = result(monkeypatch)
     found = broken(doc, change)
     assert any(expected in p for p in found), found
+
+
+def test_duplicate_ratios_are_named_without_recomputing_their_bootstrap(monkeypatch: pytest.MonkeyPatch):
+    """Each bootstrap at the resamples cap takes seconds; a duplicate is reported once, never recomputed."""
+    doc, _ = result(monkeypatch)
+    doc["comparisons"][0]["ratios"] += [ratio_of(doc)] * 50
+    real, calls = ratios.bootstrap_interval, []
+    monkeypatch.setattr(ratios, "bootstrap_interval", lambda *a: calls.append(a) or real(*a))
+    start = time.perf_counter()
+    found = problems(doc)
+    assert time.perf_counter() - start < 1
+    assert found == ["comparisons/solvers: candidate 'umfpack' has 51 ratios"]
+    assert len(calls) == 1  # pypardiso's; umfpack's 51 are all reported as duplicates
+
+
+def test_rounds_past_the_cap_are_refused_before_any_bootstrap(monkeypatch: pytest.MonkeyPatch):
+    doc, _ = result(monkeypatch)
+    rounds = ratios.MAX_ROUNDS + 1
+    doc["rounds"] = rounds
+    for arm in doc["comparisons"][0]["arms"].values():
+        arm["seconds"] = [1.0] * rounds
+    monkeypatch.setattr(ratios, "bootstrap_interval", lambda *_: pytest.fail("bootstrap ran"))
+    assert problems(doc) == [f"rounds: {rounds} is greater than the maximum of {ratios.MAX_ROUNDS}"]
+    schema = json.loads(compare.PACKAGE.joinpath("ratios.schema.json").read_text())
+    assert schema["properties"]["rounds"]["maximum"] == ratios.MAX_ROUNDS
 
 
 def test_validate_command_exit_codes(
@@ -496,22 +522,27 @@ def test_apple_silicon_skips_the_pypardiso_install_and_timing(
         assert pardiso.missing is None
 
 
+SWIG_MISSING = "Program 'swig' not found or not executable"
+
+
 @pytest.mark.parametrize(
     ("system", "error", "hint"),
     [
-        ("Darwin", "Program 'swig' not found or not executable", True),
-        ("Darwin", "No matching distribution found", False),
-        ("Linux", "Program 'swig' not found or not executable", False),
+        ("Darwin", SWIG_MISSING, "brew install suite-sparse swig"),
+        ("Darwin", "No matching distribution found", None),
+        ("Linux", SWIG_MISSING, "sudo apt install libsuitesparse-dev swig build-essential"),
+        ("Linux", "No matching distribution found", None),
+        ("Windows", "error: command 'cl.exe' failed", "does not build on Windows"),
+        ("FreeBSD", SWIG_MISSING, None),
     ],
 )
-def test_umfpack_build_on_macos_explains_missing_swig(
+def test_a_failed_umfpack_build_says_what_it_needs_on_each_system(
     system: str,
     error: str,
+    hint: str | None,
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
-    *,
-    hint: bool,
 ):
     def run(args: list[str], *_: object, **__: object) -> subprocess.CompletedProcess[str]:
         if args[-1] == "scikit-umfpack":
@@ -536,9 +567,13 @@ def test_umfpack_build_on_macos_explains_missing_swig(
     shown = importlib.import_module("export_ratios").reason(
         {"arms": {"umfpack": timed}}, {"missing": "candidate missing", "candidate": "umfpack"}
     )
-    command = "brew install suite-sparse swig"
-    assert (command in shown) == hint
-    assert capsys.readouterr().err.count(command) == int(hint)
+    err = capsys.readouterr().err
+    if hint is None:
+        assert "scikit-umfpack" not in err
+        assert "did not install" in shown
+    else:
+        assert hint in shown
+        assert err.count(hint) == 1
 
 
 def test_an_arm_missing_on_this_system_is_recorded_not_timed(monkeypatch: pytest.MonkeyPatch):
@@ -654,6 +689,56 @@ def test_a_run_without_any_ratio_fails(monkeypatch: pytest.MonkeyPatch, tmp_path
     assert compare.main(["compare", "-o", str(out), "--work", str(tmp_path / "w"), "--machine", "test"]) == 4
     assert {r["missing"] for r in json.loads(out.read_text())["comparisons"][0]["ratios"]} == {"baseline missing"}
     assert "exit codes" in compare.parser().format_help().lower()
+
+
+@pytest.mark.parametrize(
+    ("outcome", "code"),
+    [
+        ({"comparisons": [{"ratios": [{"ratio": 0.5}]}]}, 0),
+        ({"comparisons": [{"ratios": [{"ratio": None}]}]}, 4),
+        (RuntimeError("uv not found"), 3),
+        (OSError("disk full"), 3),
+        (subprocess.TimeoutExpired("uv", 900), 3),
+        (KeyboardInterrupt(), 130),
+    ],
+)
+def test_compare_exit_codes(outcome: object, code: int, monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    def run(*_: object) -> object:
+        if isinstance(outcome, BaseException):
+            raise outcome
+        return outcome
+
+    kills = []
+    monkeypatch.setattr(compare, "compare", run)
+    monkeypatch.setattr(compare.signal, "signal", lambda *_: None)
+    monkeypatch.setattr(compare.os, "kill", lambda *a: kills.append(a))  # Ctrl-C re-raises SIGINT on itself
+    out = tmp_path / "r.json"
+    assert compare.main(["compare", "-o", str(out), "--work", str(tmp_path / "w"), "--machine", "test"]) == code
+    assert kills == ([(compare.os.getpid(), compare.signal.SIGINT)] if code == 130 else [])
+
+
+def test_compare_refuses_more_rounds_than_a_file_may_hold(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(compare, "compare", lambda *_: pytest.fail("compare ran"))
+    with pytest.raises(SystemExit) as e:
+        compare.main(["compare", "-o", str(tmp_path / "r.json"), "--rounds", str(ratios.MAX_ROUNDS + 1)])
+    assert e.value.code == 2
+
+
+@pytest.mark.parametrize("command", ["compare", "validate"])
+def test_help_is_plain_text_with_every_argument_explained(command: str, capsys: pytest.CaptureFixture[str]):
+    """The description is the docstring's whole text, not a paragraph cut before its list."""
+    import re  # noqa: PLC0415
+
+    with pytest.raises(SystemExit):
+        compare.parser().parse_args([command, "--help"])
+    shown = capsys.readouterr().out
+    assert "``" not in shown
+    assert not shown.split("\n\npositional arguments:")[0].endswith(":")
+    if command == "compare":
+        assert "- install-path: bw2calc from conda-forge" in shown
+        assert re.search(r"--tier \{[^}]+\}\s+who ran it.*default: contributed", shown, re.DOTALL)
+    else:
+        assert re.search(r"^  files +\S", shown, re.MULTILINE)
 
 
 def test_the_schema_refuses_every_control_and_format_character_it_can_name():

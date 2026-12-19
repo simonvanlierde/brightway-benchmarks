@@ -81,6 +81,10 @@ cells from both, and moves the local branch there.
 To remove a result, edit or delete it in a `results` branch worktree. Run the main branch's
 `scripts/run_crate.py` against that worktree and commit the change with the rebuilt
 `ro-crate-metadata.json`. An omitted file or cell in a regular run leaves earlier data in place.
+The export takes a cell missing from one stack's file from another stack's file for the same
+commit and environment, so delete it from each of them. To hide a result that measured a wrong
+calculation but keep the raw file, list it in
+[`benchmarks/invalid.toml`](../benchmarks/invalid.toml) instead.
 
 ### Experimental solvers
 

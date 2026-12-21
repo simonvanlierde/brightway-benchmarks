@@ -610,9 +610,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/22/9d/d08a1128ab199b2
 
 [[packages]]
 name = "scipy"
-version = "1.18.1"
-sdist = { url = "https://files.pythonhosted.org/packages/7e/74/66de6258867beb2ef08f35f9f2ac017a52cacd5081714d239ff1a442d458/scipy-1.18.1.tar.gz", upload-time = 2026-08-21T23:28:50Z, size = 30781235, hashes = { sha256 = "52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/6b/89/2a844506d49651e9aa1af6ef95b6bd8031cb1d5a4375edec6155037e04cf/scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-08-21T23:25:53Z, size = 35329183, hashes = { sha256 = "ac0333bdf38309aa3dcbe7e3fa7ea29e7a2c37c6ea306a757b700ded8e4596ad" } }]
+version = "2.0.0rc1"
+sdist = { url = "https://files.pythonhosted.org/packages/1f/14/69164c77d43923fd0da1e868afdca13817e0974d3f9928dc46ec4055d49b/scipy-2.0.0rc1.tar.gz", upload-time = 2026-12-20T14:45:08Z, size = 31826959, hashes = { sha256 = "d9f9349a37047c6d1d74656550c26e6b19142b87084342a0806578bf261e89df" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/7e/01/51e1d7d537e1fa59ea9f11b8c5697a478496f430f096dbb1a4a0fcc8a49d/scipy-2.0.0rc1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-12-20T14:42:22Z, size = 35590077, hashes = { sha256 = "6fc593c06926284fc8ae31411b52fe97ddd9a717629d70910339bf6a86c02cba" } }]
 
 [[packages]]
 name = "seaborn"

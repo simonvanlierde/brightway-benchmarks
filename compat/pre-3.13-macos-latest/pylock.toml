@@ -610,11 +610,11 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/57/71/a097d6552f83750
 
 [[packages]]
 name = "scipy"
-version = "1.18.1"
-sdist = { url = "https://files.pythonhosted.org/packages/7e/74/66de6258867beb2ef08f35f9f2ac017a52cacd5081714d239ff1a442d458/scipy-1.18.1.tar.gz", upload-time = 2026-08-21T23:28:50Z, size = 30781235, hashes = { sha256 = "52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307" } }
+version = "2.0.0rc1"
+sdist = { url = "https://files.pythonhosted.org/packages/1f/14/69164c77d43923fd0da1e868afdca13817e0974d3f9928dc46ec4055d49b/scipy-2.0.0rc1.tar.gz", upload-time = 2026-12-20T14:45:08Z, size = 31826959, hashes = { sha256 = "d9f9349a37047c6d1d74656550c26e6b19142b87084342a0806578bf261e89df" } }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2a/f5/769f36d14922b8071a43e95d24d18b6bdafad10d7f5cf647867e1ac052bc/scipy-1.18.1-cp313-cp313-macosx_12_0_arm64.whl", upload-time = 2026-08-21T23:24:40Z, size = 28715106, hashes = { sha256 = "e6fb6a55cc0ba97b59a1f288fb86dc6fce8bdfc0fffcbfd015e3a954bf2a2d93" } },
-    { url = "https://files.pythonhosted.org/packages/9a/d7/21d890274f75ea37a8209d5519e72da3da90302e3b9fb8397a0918386a62/scipy-1.18.1-cp313-cp313-macosx_14_0_arm64.whl", upload-time = 2026-08-21T23:24:45Z, size = 20456846, hashes = { sha256 = "ea324d9dd34c38bfb9bec8ca4d1b407db97dbb74029f566b8e322b1b6fe56fe6" } },
+    { url = "https://files.pythonhosted.org/packages/74/3b/cc4df6635692291a425828030b62827b33933146a05c3cac92d46245f14e/scipy-2.0.0rc1-cp313-cp313-macosx_12_0_arm64.whl", upload-time = 2026-12-20T14:41:22Z, size = 26420090, hashes = { sha256 = "4a6cafadc4d0b35f83799c84e88952d238054a653f21a775147ba1cf2e340a31" } },
+    { url = "https://files.pythonhosted.org/packages/9a/70/e5606718078181f8333af55605b0cfbea866f5346eab6544223cd5459ac3/scipy-2.0.0rc1-cp313-cp313-macosx_14_0_arm64.whl", upload-time = 2026-12-20T14:41:25Z, size = 21038753, hashes = { sha256 = "8a0b3a03ad5daeaa0e4ff9416b9b45cb1975ce531bc385fb719131075d3715e6" } },
 ]
 
 [[packages]]

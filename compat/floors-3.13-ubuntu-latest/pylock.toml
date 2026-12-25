@@ -873,9 +873,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/ad/66/0d785f0bc5e4315
 
 [[packages]]
 name = "turbohtml"
-version = "1.17.5"
-sdist = { url = "https://files.pythonhosted.org/packages/3b/da/f74677582a46e0264827529cb43b8f51b815720b7a64952f6842a27d96ca/turbohtml-1.17.5.tar.gz", upload-time = 2026-12-19T08:14:35Z, size = 5818587, hashes = { sha256 = "94ffb1195adc79ca045eae5930dc297842e09ba6f2d804197d97eb732fc89266" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/b1/97/56a663ff8d875715027f26f94411f9ae38660747de1a9ac3cbd3ce7692ac/turbohtml-1.17.5-cp313-cp313-manylinux_2_28_x86_64.whl", upload-time = 2026-12-19T08:15:13Z, size = 2315237, hashes = { sha256 = "feff2c327e4e0cd507cd3d718160c7c1671c18f4c8efb4f76a555f5a4d9b337a" } }]
+version = "1.18.1"
+sdist = { url = "https://files.pythonhosted.org/packages/29/fb/517852252a7bacd1e821bc05e7d44450051e5772dfdded1d42afa9f6aca1/turbohtml-1.18.1.tar.gz", upload-time = 2026-12-25T10:59:44Z, size = 6258604, hashes = { sha256 = "f6ad278b66f5bc41ac04cb7b2fa32b08d218febdaf2d79a6e53f2c9312ba346e" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/ed/db/b997c06ce5db619c6c18564710c97419c5f2b7985eb0e4398f7bc9298fe5/turbohtml-1.18.1-cp313-cp313-manylinux_2_28_x86_64.whl", upload-time = 2026-12-25T11:00:15Z, size = 2474557, hashes = { sha256 = "0b994819ff14dfa99bf19c574e3304b470de19e6ef3ab0d3857f39e7b0bc0599" } }]
 
 [[packages]]
 name = "typing-extensions"

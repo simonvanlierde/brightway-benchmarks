@@ -463,9 +463,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/6d/18/83376915176eb05
 
 [[packages]]
 name = "py7zr"
-version = "1.1.4"
-sdist = { url = "https://files.pythonhosted.org/packages/d6/31/d5469ec310b57c730785068c227caf2263391be846ae5e99488f69b394eb/py7zr-1.1.4.tar.gz", upload-time = 2026-10-12T11:31:18Z, size = 76503, hashes = { sha256 = "7674697559bd06b697bf6e8249985cee6dc704a4b07b8e11f24d0b1695707c3e" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/96/bd/72bace0bf4025af8ab4bf972394fab466d4b565cdbea805281fbee9a8dbc/py7zr-1.1.4-py3-none-any.whl", upload-time = 2026-10-12T11:31:16Z, size = 75484, hashes = { sha256 = "f6f868a457a6bd485b78d26e619045718bcd0b7720a6bf97d5fe86a1523423e8" } }]
+version = "1.1.5"
+sdist = { url = "https://files.pythonhosted.org/packages/e8/bb/fb711186e16e7fdfc0959406359ba2152565e7b322ddf72ad91c4884d773/py7zr-1.1.5.tar.gz", upload-time = 2026-12-25T09:03:38Z, size = 86203, hashes = { sha256 = "54d5082828cc9850604f7c2ef11b50e2dd1492cbd2e01499cd3b91db044bfa2d" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/a4/e5/c33333418df926f052715bc67944399107dd46b4ad45cf4a8394e640645e/py7zr-1.1.5-py3-none-any.whl", upload-time = 2026-12-25T09:03:36Z, size = 85388, hashes = { sha256 = "453830b51c87b40aa5297db6831f5af9da22b9402b5f2ed2150363224983a273" } }]
 
 [[packages]]
 name = "pybcj"
@@ -474,10 +474,10 @@ sdist = { url = "https://files.pythonhosted.org/packages/14/c9/e2de4f98c21f2ff9e
 wheels = [{ url = "https://files.pythonhosted.org/packages/8e/4f/9f226e64cf82b59d9f803e59f32496edfcd52a40305378eb1dd1f78bb18d/pybcj-1.0.8-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-07-16T22:47:07Z, size = 52372, hashes = { sha256 = "f23a36e978f4620db473b08239ab56dc57a479c83fd5d3808bc95e5bdbc1a703" } }]
 
 [[packages]]
-name = "pycryptodomex"
-version = "3.24.2"
-sdist = { url = "https://files.pythonhosted.org/packages/f3/c2/f5855412372e47d635599a97c00cfcf9fc40accac9436a11bf9ded19f859/pycryptodomex-3.24.2.tar.gz", upload-time = 2026-11-05T19:05:06Z, size = 4963137, hashes = { sha256 = "e4dbc29e2575365d15e272f769329106277649aea081e2119cf43d66950f8f8f" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/05/18/38963ed164a09e2de52f2f8308937254bb7c1ec42ef6a9873d793c62f1bd/pycryptodomex-3.24.2-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", upload-time = 2026-11-05T19:04:26Z, size = 2280278, hashes = { sha256 = "e340408a601003f235b50117cd16f87b2a5b4760765aafe93340eeaadeb0414d" } }]
+name = "pycryptodome"
+version = "4.8.0"
+sdist = { url = "https://files.pythonhosted.org/packages/76/a3/89358ba8afd9d20f9cda7043c5ef26bbb69a563a5b068a9df9e51c2dc0de/pycryptodome-4.8.0.tar.gz", upload-time = 2026-12-13T11:31:28Z, size = 2109214, hashes = { sha256 = "5b3f2e89b0c2850ece98c8df35aac1b7b5fece17a48bf09b2cab04c64662c562" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/d0/03/2573163d7d9f89d573791672c5f2b7bd46cf39300e8f3e88599d4b8e2a7b/pycryptodome-4.8.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", upload-time = 2026-12-13T11:30:53Z, size = 3634551, hashes = { sha256 = "5e9e11bd78cd597c1b1c77097f5538c769de9fe3197619a83d089042359ba7d4" } }]
 
 [[packages]]
 name = "pydantic"
@@ -523,9 +523,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/ec/8b/ce4d6756098c77d
 
 [[packages]]
 name = "pyppmd"
-version = "2.0.0b2"
-sdist = { url = "https://files.pythonhosted.org/packages/95/7c/2ff317ad1b17c606cd26b7e251039f6d2db082e8db1b997ea0e05d4da5f9/pyppmd-2.0.0b2.tar.gz", upload-time = 2026-12-05T12:22:00Z, size = 10186687, hashes = { sha256 = "0476aab249b3911f0480bb0bf1b36269cf08aae9d87004a00d84f38137dcc2ec" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/f3/fa/1e980b29fba80b3c9e974e034842cde356269ff4904cde3b6a0b31402ad5/pyppmd-2.0.0b2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-12-05T12:21:16Z, size = 141428, hashes = { sha256 = "a5fac927ca29513b6a488794c8f21d58293937f432ed60b7286c244c506cae8a" } }]
+version = "1.3.3"
+sdist = { url = "https://files.pythonhosted.org/packages/30/bb/7f8d342ee89b3fc24fc026f39d1dc57e268bb97ad8e9380b783cd8537283/pyppmd-1.3.3.tar.gz", upload-time = 2026-12-05T12:09:43Z, size = 1365676, hashes = { sha256 = "c988577567e013445d32e1beeb4b9713bace51a418a7596d353ed139c906b18c" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/db/85/1fbe296c588270c386eb8e2f5a44c1f7bbb0cedbd180f62bc799a049a3c4/pyppmd-1.3.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-12-05T12:09:04Z, size = 149818, hashes = { sha256 = "9c456dbfa59321e06be0f5724f9de133b35389bdc4b0098a114bf24fd2a9de28" } }]
 
 [[packages]]
 name = "pytest"
@@ -604,9 +604,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba
 
 [[packages]]
 name = "rpds-py"
-version = "2026.9.1"
-sdist = { url = "https://files.pythonhosted.org/packages/42/68/3bd46b8a5e01d3c2ebdf9c5e9497912e3fe0cde02bac21a7130ca866e403/rpds_py-2026.9.1.tar.gz", upload-time = 2026-10-04T16:32:36Z, size = 63948, hashes = { sha256 = "4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/22/9d/d08a1128ab199b2f0cf25bfeb0639bd05119fff4b7c47bec24ef9a8ec23f/rpds_py-2026.9.1-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", upload-time = 2026-10-04T16:30:10Z, size = 371623, hashes = { sha256 = "eac2f5dbafd585dfe31f86a23ebf0d3ba480a9d49ebc87947267b5608d4ea0cd" } }]
+version = "2026.12.2"
+sdist = { url = "https://files.pythonhosted.org/packages/df/04/a77c9b884034402146cfca306ee4d350f2d42551f21a4b8a31a51755f740/rpds_py-2026.12.2.tar.gz", upload-time = 2026-12-24T20:38:42Z, size = 75924, hashes = { sha256 = "25ef24f80492d603a231817ccbbb31c89807cc871b4cc092f326eb16d2682f81" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/14/fa/0177b6c48fad9d8b067f96697ffb4e50443eefd2d4ddffc3809f36ca0596/rpds_py-2026.12.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", upload-time = 2026-12-24T20:37:15Z, size = 371393, hashes = { sha256 = "94f02e36e78c3da7d0b2121d5ceb98602c459f3ff73da535482ebf8d1579b60b" } }]
 
 [[packages]]
 name = "scipy"

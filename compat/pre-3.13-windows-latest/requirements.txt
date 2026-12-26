@@ -36,7 +36,7 @@ fonttools==4.69.1
 fsspec==2026.9.0
 ftfy==6.3.1
 idna==3.22
-inflate64==1.0.4
+inflate64==1.2.0b1
 iniconfig==2.3.1
 intel-cmplr-lib-ur==2026.3.0
 intel-openmp==2026.3.0
@@ -88,7 +88,7 @@ pyppmd==1.3.3
 pytest==9.2.0
 pytest-codspeed==5.0.3
 python-dateutil==4.0.0
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 pyxlsb==1.0.10
 randonneur==0.7.2
 randonneur-data==0.8

@@ -238,9 +238,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d6
 
 [[packages]]
 name = "inflate64"
-version = "1.0.4"
-sdist = { url = "https://files.pythonhosted.org/packages/3e/f3/41bb2901543abe7aad0b0b0284ae5854bb75f848cf406bf8a046bf525f67/inflate64-1.0.4.tar.gz", upload-time = 2025-11-28T10:55:52Z, size = 902542, hashes = { sha256 = "b398c686960c029777afc0ed281a86f66adb956cfc3fbf6667cc6453f7b407ce" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/e7/4f/5784ee1eb8260f2310e24ef2883f1f494f9332bcfde4ed14ee780372149e/inflate64-1.0.4-cp313-cp313-win_amd64.whl", upload-time = 2025-11-28T10:55:11Z, size = 35578, hashes = { sha256 = "3983f53b590ff7d0ba243f664ce852aca882482f30f7a8eab33e10d769336d0c" } }]
+version = "1.1.1"
+sdist = { url = "https://files.pythonhosted.org/packages/33/b8/647185beb51a0f508325ec173016a32e0e56ec3c5239a8449bde23a00964/inflate64-1.1.1.tar.gz", upload-time = 2026-12-26T05:12:52Z, size = 907042, hashes = { sha256 = "cad470c94419125685272faff1916dfea5b08fb3955ca3ffe04bfcd7f84e4d6e" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/a8/74/3c950b9705c907443831c006e48f5052e6e5baef5618dfe81755c32f6909/inflate64-1.1.1-cp313-cp313-win_amd64.whl", upload-time = 2026-12-26T05:12:32Z, size = 35070, hashes = { sha256 = "db3970ef5d98f18747b273f19397dc12b1d644a8fff536c1eb07226795e367e6" } }]
 
 [[packages]]
 name = "iniconfig"
@@ -547,9 +547,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433
 
 [[packages]]
 name = "python-dotenv"
-version = "1.2.4"
-sdist = { url = "https://files.pythonhosted.org/packages/74/26/2fbeedb218a787a5eea551c7532cac4e009f83d689dd2faa0d0353473f86/python_dotenv-1.2.4.tar.gz", upload-time = 2026-10-01T05:36:10Z, size = 60824, hashes = { sha256 = "f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/60/d1/38f3a3405989a89ac18390803e70c6ad7c7760da4f9b83cbeca0c44a0c72/python_dotenv-1.2.4-py3-none-any.whl", upload-time = 2026-10-01T05:36:08Z, size = 23266, hashes = { sha256 = "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc" } }]
+version = "1.2.5"
+sdist = { url = "https://files.pythonhosted.org/packages/82/6c/4ad2b1fd498588b670e69dede1e18e9e12674789105b7bf0e373abbd06f2/python_dotenv-1.2.5.tar.gz", upload-time = 2026-12-26T03:55:13Z, size = 73214, hashes = { sha256 = "1167a9181eac99aaee333b23145ef2c9c4f616bb079738aa7f4ccd2bbcaac245" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/d8/a4/fcf237989bf55cbec89815d0520bc804748ff216537b905b8bc1efa902b6/python_dotenv-1.2.5-py3-none-any.whl", upload-time = 2026-12-26T03:55:11Z, size = 25450, hashes = { sha256 = "073c49d7fb901a4825ab4a42bb8c4b18e1a13b7b920344888a6f40dc1f9ae300" } }]
 
 [[packages]]
 name = "pyxlsb"

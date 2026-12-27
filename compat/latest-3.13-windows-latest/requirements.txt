@@ -66,7 +66,7 @@ orderly-set==5.5.0
 packaging==26.4
 pandas==3.1.2
 parso==0.8.8
-peewee==4.5.4
+peewee==4.5.5
 pillow==13.0.0
 pint==0.26.2
 platformdirs==4.16.0
@@ -76,7 +76,7 @@ psutil==7.2.2
 pure-eval==0.2.4
 py7zr==1.1.5
 pybcj==1.0.8
-pycryptodome==4.8.0
+pycryptodome==4.8.1
 pydantic==2.14.4
 pydantic-core==2.50.5
 pydantic-settings==2.16.4

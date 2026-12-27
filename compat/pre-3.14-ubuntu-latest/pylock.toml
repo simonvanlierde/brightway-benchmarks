@@ -403,9 +403,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/3f/fc/0a927d03596f100
 
 [[packages]]
 name = "peewee"
-version = "4.5.4"
-sdist = { url = "https://files.pythonhosted.org/packages/aa/ab/958d74a7d81423b2ff245bb282435464704681d1c747352b1574b35ec4de/peewee-4.5.4.tar.gz", upload-time = 2026-12-22T15:24:21Z, size = 829410, hashes = { sha256 = "253ecdbb820bf1c5627d93310046c0664c7cd71c28b663059d9017287a329e46" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/1d/6f/d28cb32e86c75c89ee18cab76178d7ee32ef276ff298a4555eed8713d5ec/peewee-4.5.4-py3-none-any.whl", upload-time = 2026-12-22T15:24:20Z, size = 199385, hashes = { sha256 = "813a5241a495cdc6fbd55b169d381491cd0062cdc82ccda05a9d8f51f69607d0" } }]
+version = "4.5.5"
+sdist = { url = "https://files.pythonhosted.org/packages/08/59/db244b430e4aa2e8a10ec69955089a8d62eb2a34dd272f622f6901c8fcce/peewee-4.5.5.tar.gz", upload-time = 2026-12-27T00:02:49Z, size = 832571, hashes = { sha256 = "87e5b50d73371ce4da89a80828b65ec062292ca7336eb3d44f93d3127c739535" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/5e/1b/6f6b1726d55b1a431c1110f1ac80f04e58e990bf68d80bad090f40d0f487/peewee-4.5.5-py3-none-any.whl", upload-time = 2026-12-27T00:02:48Z, size = 202812, hashes = { sha256 = "d6afbc403a1eef3255aa84ce048758287585f0a167735ba8de381ee7a67f17ff" } }]
 
 [[packages]]
 name = "pexpect"
@@ -475,9 +475,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/8e/4f/9f226e64cf82b59
 
 [[packages]]
 name = "pycryptodome"
-version = "4.8.0"
-sdist = { url = "https://files.pythonhosted.org/packages/76/a3/89358ba8afd9d20f9cda7043c5ef26bbb69a563a5b068a9df9e51c2dc0de/pycryptodome-4.8.0.tar.gz", upload-time = 2026-12-13T11:31:28Z, size = 2109214, hashes = { sha256 = "5b3f2e89b0c2850ece98c8df35aac1b7b5fece17a48bf09b2cab04c64662c562" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/d0/03/2573163d7d9f89d573791672c5f2b7bd46cf39300e8f3e88599d4b8e2a7b/pycryptodome-4.8.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", upload-time = 2026-12-13T11:30:53Z, size = 3634551, hashes = { sha256 = "5e9e11bd78cd597c1b1c77097f5538c769de9fe3197619a83d089042359ba7d4" } }]
+version = "4.8.1"
+sdist = { url = "https://files.pythonhosted.org/packages/02/c9/53d756f9e9dfaf804354b7fe383fd6660701e0eebe47f2341dab1b7124db/pycryptodome-4.8.1.tar.gz", upload-time = 2026-12-26T18:55:31Z, size = 2115529, hashes = { sha256 = "693d42605003de166ce91f4b0eaf1d952a20e32f0c1f723e73913cc9b9410d3d" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/31/9e/154ba006d67d1863244dbef26004bf995a0c28e142230fe10dda6167059d/pycryptodome-4.8.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", upload-time = 2026-12-26T18:55:02Z, size = 3640834, hashes = { sha256 = "f71ef802f0a9bc3eecd5c0518b4794beb2e547aa5e4f674ba3c1bbb82c36d869" } }]
 
 [[packages]]
 name = "pydantic"

@@ -873,9 +873,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/ad/66/0d785f0bc5e4315
 
 [[packages]]
 name = "turbohtml"
-version = "1.18.1"
-sdist = { url = "https://files.pythonhosted.org/packages/29/fb/517852252a7bacd1e821bc05e7d44450051e5772dfdded1d42afa9f6aca1/turbohtml-1.18.1.tar.gz", upload-time = 2026-12-25T10:59:44Z, size = 6258604, hashes = { sha256 = "f6ad278b66f5bc41ac04cb7b2fa32b08d218febdaf2d79a6e53f2c9312ba346e" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/ed/db/b997c06ce5db619c6c18564710c97419c5f2b7985eb0e4398f7bc9298fe5/turbohtml-1.18.1-cp313-cp313-manylinux_2_28_x86_64.whl", upload-time = 2026-12-25T11:00:15Z, size = 2474557, hashes = { sha256 = "0b994819ff14dfa99bf19c574e3304b470de19e6ef3ab0d3857f39e7b0bc0599" } }]
+version = "1.18.2"
+sdist = { url = "https://files.pythonhosted.org/packages/69/6a/fd13d9bf80b2243d343746974ede5116db6348bddd81522e2e9fcfbc7fc5/turbohtml-1.18.2.tar.gz", upload-time = 2026-12-27T02:34:24Z, size = 6288455, hashes = { sha256 = "2f529bcc3236d7036783d87eddb1ad7fba3e66d62f063fd46cc67a60ac3d3d89" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/c7/a0/e481b1a15f7911a7c3bcc220b70bfb56dfeab70c425f4644eda8d1d89841/turbohtml-1.18.2-cp313-cp313-manylinux_2_28_x86_64.whl", upload-time = 2026-12-27T02:34:51Z, size = 2476454, hashes = { sha256 = "f76ca76650194f08f5d9fcd9db8fa1eb4c1f7a6aa5d358988507b66892cf430c" } }]
 
 [[packages]]
 name = "typing-extensions"
@@ -917,9 +917,9 @@ wheels = [
 
 [[packages]]
 name = "webcolors"
-version = "25.10.0"
-sdist = { url = "https://files.pythonhosted.org/packages/1d/7a/eb316761ec35664ea5174709a68bbd3389de60d4a1ebab8808bfc264ed67/webcolors-25.10.0.tar.gz", upload-time = 2025-10-31T07:51:03Z, size = 53491, hashes = { sha256 = "62abae86504f66d0f6364c2a8520de4a0c47b80c03fc3a5f1815fedbef7c19bf" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/e2/cc/e097523dd85c9cf5d354f78310927f1656c422bd7b2613b2db3e3f9a0f2c/webcolors-25.10.0-py3-none-any.whl", upload-time = 2025-10-31T07:51:01Z, size = 14905, hashes = { sha256 = "032c727334856fc0b968f63daa252a1ac93d33db2f5267756623c210e57a4f1d" } }]
+version = "26.12.0"
+sdist = { url = "https://files.pythonhosted.org/packages/a8/b7/e5e2e64a392b4f6e9f5869db3ea295ef566d6045aea4e32fc53ffb01c5c2/webcolors-26.12.0.tar.gz", upload-time = 2026-12-27T07:52:37Z, size = 50930, hashes = { sha256 = "eae3e939bd63ad0416a3e10b862fe8a925a2e02feff9ff7be29f593597c9c050" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/c7/d9/b46dcbf5e267c194ed17e37cca85a67ff6cdaf5e885a403293376e8d4ab8/webcolors-26.12.0-py3-none-any.whl", upload-time = 2026-12-27T07:52:36Z, size = 16560, hashes = { sha256 = "dfc3030135848330f096f3a126b0666aa3cb25ba7c2cbd65a49e58f5f76eb3ea" } }]
 
 [[packages]]
 name = "websocket-client"

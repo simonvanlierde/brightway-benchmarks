@@ -1,0 +1,699 @@
+{
+ "format": "bwbench-ratios/1",
+ "tier": "hosted",
+ "machine": "GitHub ubuntu26",
+ "created": "2026-12-27T09:11:22Z",
+ "source": {
+  "commit": "27c04ad67cb53576fcad6fed4a2c65840805d7e7",
+  "run": "https://github.com/simonvanlierde/brightway-benchmarks/actions/runs/52086173043"
+ },
+ "rounds": 20,
+ "repeats": 3,
+ "seed": 574835305,
+ "resamples": 10000,
+ "fingerprint": {
+  "version": 2,
+  "os": "Linux",
+  "kernel": "7.0.0-1024-azure",
+  "arch": "x86_64",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "core_type": "uniform",
+  "smt": true,
+  "governor": null,
+  "power_profile": null,
+  "python": "CPython 3.13.18",
+  "blas": null,
+  "lock": null,
+  "image": null,
+  "data": null
+ },
+ "comparisons": [
+  {
+   "id": "solvers",
+   "case": "bench_lca.SingleScore.time_first_score",
+   "params": {
+    "size": "smoke",
+    "cls": "LCA"
+   },
+   "baseline": "superlu",
+   "arms": {
+    "superlu": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc",
+      "scikit-umfpack",
+      "pypardiso"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pypardiso": "0.4.7",
+      "mkl": "2026.3.0",
+      "scikit-umfpack": "0.4.2"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Linux",
+      "kernel": "7.0.0-1024-azure",
+      "arch": "x86_64",
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "core_type": "uniform",
+      "smt": true,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.18",
+      "blas": "scipy-openblas 0.3.34.237.2",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "c9ebb9bd3e8dbc03579e4c0ab625233de7c85a517c6a3e0c0cb51599a148b59c"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.0024632100000019364,
+      0.002447140999990438,
+      0.0023652480000038167,
+      0.0024557739999977457,
+      0.0024173259999997754,
+      0.0024669400000050246,
+      0.00250258699999506,
+      0.002418039999994903,
+      0.0023790089999948805,
+      0.002576645999994298,
+      0.0030673939999985578,
+      0.0023575089999923193,
+      0.002308374999998364,
+      0.002402597999989098,
+      0.002322465000005991,
+      0.0023321599999945875,
+      0.002323319999987916,
+      0.002421067000000221,
+      0.002304131000002485,
+      0.002359003000009352
+     ],
+     "missing": null
+    },
+    "umfpack": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc",
+      "scikit-umfpack",
+      "pypardiso"
+     ],
+     "solver": "umfpack",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pypardiso": "0.4.7",
+      "mkl": "2026.3.0",
+      "scikit-umfpack": "0.4.2"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Linux",
+      "kernel": "7.0.0-1024-azure",
+      "arch": "x86_64",
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "core_type": "uniform",
+      "smt": true,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.18",
+      "blas": "scipy-openblas 0.3.34.237.2",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "c9ebb9bd3e8dbc03579e4c0ab625233de7c85a517c6a3e0c0cb51599a148b59c"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.0023799919999873964,
+      0.002622335000012299,
+      0.0026165149999997084,
+      0.002639590000001135,
+      0.00249924999999962,
+      0.002614843000003475,
+      0.0023991310000042176,
+      0.0025963289999992867,
+      0.002466820999998731,
+      0.0024746530000072653,
+      0.0026218879999930778,
+      0.0024994940000055976,
+      0.002583270000002358,
+      0.0025126609999972516,
+      0.0025054009999934124,
+      0.002424757999989424,
+      0.0024136069999940446,
+      0.002403470000004404,
+      0.0024866299999928287,
+      0.002423160000006419
+     ],
+     "missing": null
+    },
+    "pypardiso": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc",
+      "scikit-umfpack",
+      "pypardiso"
+     ],
+     "solver": "pypardiso",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pypardiso": "0.4.7",
+      "mkl": "2026.3.0",
+      "scikit-umfpack": "0.4.2"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Linux",
+      "kernel": "7.0.0-1024-azure",
+      "arch": "x86_64",
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "core_type": "uniform",
+      "smt": true,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.18",
+      "blas": "scipy-openblas 0.3.34.237.2",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "c9ebb9bd3e8dbc03579e4c0ab625233de7c85a517c6a3e0c0cb51599a148b59c"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.003497509999988324,
+      0.0034220470000008163,
+      0.0034140649999869765,
+      0.0035248020000011593,
+      0.0033197139999998626,
+      0.0035723070000130974,
+      0.0034893320000009,
+      0.003374067999999397,
+      0.0032265640000019857,
+      0.0032515609999990147,
+      0.003127935999998499,
+      0.0032612999999912518,
+      0.003135462000003031,
+      0.0031963200000006964,
+      0.003130471000005741,
+      0.0031461039999953755,
+      0.0032218430000057197,
+      0.003219139999998788,
+      0.0033836980000074846,
+      0.003238828000007743
+     ],
+     "missing": null
+    },
+    "accelerate": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc",
+      "scikit-umfpack",
+      "pypardiso"
+     ],
+     "solver": null,
+     "versions": {},
+     "fingerprint": {
+      "version": 2,
+      "os": "Linux",
+      "kernel": "7.0.0-1024-azure",
+      "arch": "x86_64",
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "core_type": "uniform",
+      "smt": true,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.18",
+      "blas": "scipy-openblas 0.3.34.237.2",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "c9ebb9bd3e8dbc03579e4c0ab625233de7c85a517c6a3e0c0cb51599a148b59c"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [],
+     "missing": "Apple Accelerate is macOS only"
+    }
+   },
+   "ratios": [
+    {
+     "candidate": "umfpack",
+     "ratio": 1.0320917561828824,
+     "ci95": [
+      1.002767648327454,
+      1.0576820011850303
+     ],
+     "seconds": {
+      "baseline": 0.0024099619999944366,
+      "candidate": 0.0024993720000026087
+     },
+     "missing": null
+    },
+    {
+     "candidate": "pypardiso",
+     "ratio": 1.36011989113737,
+     "ci95": [
+      1.310027257844085,
+      1.3969728949499884
+     ],
+     "seconds": {
+      "baseline": 0.0024099619999944366,
+      "candidate": 0.0032564304999951332
+     },
+     "missing": null
+    },
+    {
+     "candidate": "accelerate",
+     "ratio": null,
+     "ci95": null,
+     "seconds": null,
+     "missing": "candidate missing"
+    }
+   ]
+  },
+  {
+   "id": "install-path",
+   "case": "bench_lca.SingleScore.time_first_score",
+   "params": {
+    "size": "smoke",
+    "cls": "LCA"
+   },
+   "baseline": "pypi",
+   "arms": {
+    "pypi": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Linux",
+      "kernel": "7.0.0-1024-azure",
+      "arch": "x86_64",
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "core_type": "uniform",
+      "smt": true,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.18",
+      "blas": "scipy-openblas 0.3.34.237.2",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "5d9c883951b2354d60251de2d4f7a41e8bdadd1fb08eb48aab4ca05c5081502d"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.0023433390000207055,
+      0.002399651000018821,
+      0.0024186699999972916,
+      0.0024436969999896974,
+      0.0024218329999996513,
+      0.0024196700000231885,
+      0.0023661799999956656,
+      0.00235640500000045,
+      0.002322012999997014,
+      0.0023381819999883646,
+      0.002355757999993102,
+      0.002318430000002536,
+      0.002397919999992837,
+      0.0023705950000021403,
+      0.0023228250000215667,
+      0.0023356739999940146,
+      0.003206444999989344,
+      0.002356563999995842,
+      0.002301692000003186,
+      0.00239123700001187
+     ],
+     "missing": null
+    },
+    "conda-forge": {
+     "installer": "pixi",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.0.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "pypardiso": "0.4.7"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Linux",
+      "kernel": "7.0.0-1024-azure",
+      "arch": "x86_64",
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "core_type": "uniform",
+      "smt": true,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.18",
+      "blas": "libblas-3.11.0-12_h4a7cf45_openblas",
+      "lock": {
+       "name": "pixi.lock",
+       "sha256": "3eddf79de4dacfec7e9a90f1b27e191685624bde95fb473c9fe58ee7222b00c6"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.0026599029999943014,
+      0.002642236000014009,
+      0.0027388519999931304,
+      0.002585519999996677,
+      0.0025864119999994273,
+      0.0025798310000197944,
+      0.0025684239999748115,
+      0.0025972880000040277,
+      0.00259041999998999,
+      0.002715699000020777,
+      0.0026151780000134295,
+      0.0025814960000047904,
+      0.002732533999989073,
+      0.0025609129999963898,
+      0.0025672029999839197,
+      0.0025746540000000095,
+      0.0025985780000041814,
+      0.002600471000022253,
+      0.0025580479999973704,
+      0.0025536909999743784
+     ],
+     "missing": null
+    }
+   },
+   "ratios": [
+    {
+     "candidate": "conda-forge",
+     "ratio": 1.0859369233474687,
+     "ci95": [
+      1.0475255019527128,
+      1.111598380227877
+     ],
+     "seconds": {
+      "baseline": 0.002361371999995754,
+      "candidate": 0.0025884159999947087
+     },
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "python",
+   "case": "bench_lca.SingleScore.time_first_score",
+   "params": {
+    "size": "smoke",
+    "cls": "LCA"
+   },
+   "baseline": "3.13",
+   "arms": {
+    "3.13": {
+     "installer": "uv",
+     "python": "3.13",
+     "requirements": [
+      "bw2calc"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Linux",
+      "kernel": "7.0.0-1024-azure",
+      "arch": "x86_64",
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "core_type": "uniform",
+      "smt": true,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.13.18",
+      "blas": "scipy-openblas 0.3.34.237.2",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "5d9c883951b2354d60251de2d4f7a41e8bdadd1fb08eb48aab4ca05c5081502d"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.0024885230000109004,
+      0.0023474749999934375,
+      0.0024652719999949113,
+      0.002377456999994365,
+      0.0023363560000007055,
+      0.002391119000009212,
+      0.002365389000004825,
+      0.0023771769999996195,
+      0.002392520999990211,
+      0.0023332210000148734,
+      0.0023089789999914956,
+      0.002313555999990058,
+      0.002402700000004643,
+      0.002390216999998529,
+      0.0023344029999918803,
+      0.0026045099999976173,
+      0.0025335249999898224,
+      0.002400134999987813,
+      0.002332119000016064,
+      0.0023117280000519713
+     ],
+     "missing": null
+    },
+    "3.12": {
+     "installer": "uv",
+     "python": "3.12",
+     "requirements": [
+      "bw2calc"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Linux",
+      "kernel": "7.0.0-1024-azure",
+      "arch": "x86_64",
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "core_type": "uniform",
+      "smt": true,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.12.16",
+      "blas": "scipy-openblas 0.3.34.237.2",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "5d9c883951b2354d60251de2d4f7a41e8bdadd1fb08eb48aab4ca05c5081502d"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.0024223769999878186,
+      0.0024214160000042284,
+      0.0023177669999938644,
+      0.002327422000007573,
+      0.0023006319999865354,
+      0.002461925000005749,
+      0.0023272519999864016,
+      0.002464549000023908,
+      0.002432260000006181,
+      0.002348855000008143,
+      0.002298309000025256,
+      0.0023378719999982422,
+      0.002315124000006108,
+      0.00242261599998983,
+      0.002421373999993648,
+      0.0023862710000059906,
+      0.0023959259999912774,
+      0.002359452999996847,
+      0.002334902999990618,
+      0.0023697259999835296
+     ],
+     "missing": null
+    },
+    "3.14": {
+     "installer": "uv",
+     "python": "3.14",
+     "requirements": [
+      "bw2calc"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Linux",
+      "kernel": "7.0.0-1024-azure",
+      "arch": "x86_64",
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "core_type": "uniform",
+      "smt": true,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.14.4",
+      "blas": "scipy-openblas 0.3.34.237.2",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "5d9c883951b2354d60251de2d4f7a41e8bdadd1fb08eb48aab4ca05c5081502d"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.0023791289999905985,
+      0.002463930000004666,
+      0.0024058299999865085,
+      0.002429614999982732,
+      0.0024720410000043103,
+      0.0023961159999998927,
+      0.0024938239999983125,
+      0.002419801000002053,
+      0.0024954459999833034,
+      0.002421102999988989,
+      0.00242628500001274,
+      0.0024323439999989205,
+      0.0024333209999838346,
+      0.002517237999995814,
+      0.002486892999996826,
+      0.00244476899999313,
+      0.0025532850000047347,
+      0.0025483269999995173,
+      0.002548443999984329,
+      0.002488805000012917
+     ],
+     "missing": null
+    },
+    "3.15": {
+     "installer": "uv",
+     "python": "3.15",
+     "requirements": [
+      "bw2calc"
+     ],
+     "solver": "superlu",
+     "versions": {
+      "bw2calc": "4.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+     },
+     "fingerprint": {
+      "version": 2,
+      "os": "Linux",
+      "kernel": "7.0.0-1024-azure",
+      "arch": "x86_64",
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "core_type": "uniform",
+      "smt": true,
+      "governor": null,
+      "power_profile": null,
+      "python": "CPython 3.15.2",
+      "blas": "scipy-openblas 0.3.34.237.2",
+      "lock": {
+       "name": "requirements.txt",
+       "sha256": "5d9c883951b2354d60251de2d4f7a41e8bdadd1fb08eb48aab4ca05c5081502d"
+      },
+      "image": null,
+      "data": null
+     },
+     "seconds": [
+      0.0022944309999957113,
+      0.002322206000002325,
+      0.0023081029999900693,
+      0.0023076420000052167,
+      0.0023227150000195707,
+      0.002390747999982068,
+      0.0023583690000066326,
+      0.0023312189999842303,
+      0.002364858999982289,
+      0.002280602000013232,
+      0.002261647000011635,
+      0.0022331239999857644,
+      0.002282444000002215,
+      0.0022991689999969367,
+      0.0023856999999907202,
+      0.0024068710000051396,
+      0.002429108000001179,
+      0.002403800000024603,
+      0.002427621999999019,
+      0.002318709000007857
+     ],
+     "missing": null
+    }
+   },
+   "ratios": [
+    {
+     "candidate": "3.12",
+     "ratio": 0.9931301465542705,
+     "ci95": [
+      0.9778927662782265,
+      1.0073363706545935
+     ],
+     "seconds": {
+      "baseline": 0.0023773169999969923,
+      "candidate": 0.0023645894999901884
+     },
+     "missing": null
+    },
+    {
+     "candidate": "3.14",
+     "ratio": 1.0306236239164221,
+     "ci95": [
+      1.012477143488029,
+      1.0469752511690225
+     ],
+     "seconds": {
+      "baseline": 0.0023773169999969923,
+      "candidate": 0.002454349499998898
+     },
+     "missing": null
+    },
+    {
+     "candidate": "3.15",
+     "ratio": 0.9776767043337572,
+     "ci95": [
+      0.9645003796024912,
+      0.9906348696933983
+     ],
+     "seconds": {
+      "baseline": 0.0023773169999969923,
+      "candidate": 0.0023224605000109477
+     },
+     "missing": null
+    }
+   ]
+  }
+ ]
+}

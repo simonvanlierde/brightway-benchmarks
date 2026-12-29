@@ -361,11 +361,11 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/22/31/ec5f46fd4c83185
 
 [[packages]]
 name = "numpy"
-version = "2.5.5"
-sdist = { url = "https://files.pythonhosted.org/packages/4e/3a/8770c288c47f0b5c2a786d3c20e79f66fd245f2d42cd232d7cd5e00e83e5/numpy-2.5.5.tar.gz", upload-time = 2026-11-15T21:32:28Z, size = 20873892, hashes = { sha256 = "5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf" } }
+version = "2.6.0"
+sdist = { url = "https://files.pythonhosted.org/packages/fd/66/434d5e79011b6858131da5fe68ec436187e4524c5448d8b070ecfa4b7088/numpy-2.6.0.tar.gz", upload-time = 2026-12-28T19:13:55Z, size = 14162520, hashes = { sha256 = "6fcc9ec1756182441386a98badcdda90f3f4146b80732bbb8dd0f46e2e5ac42f" } }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d4/9a/01a332ebb0899ddb14d782f86ed66d080463e5387a8778029462d1902019/numpy-2.5.5-cp313-cp313-macosx_11_0_arm64.whl", upload-time = 2026-11-15T21:30:36Z, size = 10744599, hashes = { sha256 = "7e71ac4284c700afa654e2d15b1b174166710dca932f24045e5dc92001b5bda0" } },
-    { url = "https://files.pythonhosted.org/packages/03/bd/a1a721ab8da5632c811caf56b7735646a440eddbbf6e57817ae1a900c9c9/numpy-2.5.5-cp313-cp313-macosx_14_0_arm64.whl", upload-time = 2026-11-15T21:30:38Z, size = 5508218, hashes = { sha256 = "e0cf407a83118faf0463ade48a4533982f1737c7c58aac29e08855f7d9ad2977" } },
+    { url = "https://files.pythonhosted.org/packages/66/c1/80487c5b127f52879047a26c33b9a1ccfc1d157fc7f575785a8a37ebaac5/numpy-2.6.0-cp313-cp313-macosx_11_0_arm64.whl", upload-time = 2026-12-28T19:11:52Z, size = 11366469, hashes = { sha256 = "9eeeceb4fb03730bd7358406e5fcb4a8a8d9a4dd132a0aa0ba929bcdff4e4d62" } },
+    { url = "https://files.pythonhosted.org/packages/5f/b5/200486dfe1a6c53046c47140eb52df47820ec40e0e15f698d2d0cc0e16f4/numpy-2.6.0-cp313-cp313-macosx_14_0_arm64.whl", upload-time = 2026-12-28T19:11:55Z, size = 5878412, hashes = { sha256 = "fbc338f1c27a76fa66412bd5fb8673ed1e55294463dda15a49deaf59aeec2fa0" } },
 ]
 
 [[packages]]
@@ -553,9 +553,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/d8/a4/fcf237989bf55cb
 
 [[packages]]
 name = "pyxlsb"
-version = "1.0.10"
-sdist = { url = "https://files.pythonhosted.org/packages/3f/13/eebaeb7a40b062d1c6f7f91d09e73d30a69e33e4baa7cbe4b7658548b1cd/pyxlsb-1.0.10.tar.gz", upload-time = 2022-10-14T19:17:47Z, size = 22424, hashes = { sha256 = "8062d1ea8626d3f1980e8b1cfe91a4483747449242ecb61013bc2df85435f685" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/7e/92/345823838ae367c59b63e03aef9c331f485370f9df6d049256a61a28f06d/pyxlsb-1.0.10-py2.py3-none-any.whl", upload-time = 2022-10-14T19:17:46Z, size = 23849, hashes = { sha256 = "87c122a9a622e35ca5e741d2e541201d28af00fb46bec492cfa9586890b120b4" } }]
+version = "1.0.11"
+sdist = { url = "https://files.pythonhosted.org/packages/24/05/d57b9a30dd6fad95cc243eda2bc5597e0b086cb6bc5739f00fc999199514/pyxlsb-1.0.11.tar.gz", upload-time = 2026-12-29T01:54:04Z, size = 23212, hashes = { sha256 = "e4779ac7f5bb91593d5f8ba4d59a32cbaffbbb9ed550360d9b9bce41eb955583" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/5f/3c/79e137a0371feadaf8077236231e415b3c2e2de8fd07be6eaa29bc1b280a/pyxlsb-1.0.11-py2.py3-none-any.whl", upload-time = 2026-12-29T01:54:04Z, size = 24438, hashes = { sha256 = "8a1f549a37aad0e94430646617eb7d6774b9008996966e278f8666ffb6d6ddd3" } }]
 
 [[packages]]
 name = "randonneur"

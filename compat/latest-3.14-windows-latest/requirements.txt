@@ -59,7 +59,7 @@ morefs==0.2.2
 mrio-common-metadata==0.2.1
 multifunctional==1.1.2
 multivolumefile==0.2.3
-numpy==2.5.5
+numpy==2.6.0
 openpyxl==3.1.5
 orderly-set==5.5.0
 packaging==26.4
@@ -88,7 +88,7 @@ pytest==9.2.0
 pytest-codspeed==5.0.3
 python-dateutil==4.0.0
 python-dotenv==1.2.5
-pyxlsb==1.0.10
+pyxlsb==1.0.11
 randonneur==0.7.2
 randonneur-data==0.8
 rapidfuzz==4.0.1

@@ -244,13 +244,13 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf
 
 [[packages]]
 name = "intel-cmplr-lib-ur"
-version = "2026.3.0"
-wheels = [{ url = "https://files.pythonhosted.org/packages/10/19/ff68ffe779e5f9d0431e20cf016c15e2bed0b67c9adc3d76329a75d4656e/intel_cmplr_lib_ur-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl", upload-time = 2026-12-17T09:22:36Z, size = 23125131, hashes = { sha256 = "71f248e6e1636f5de140e5a2ca3ffb89d554269a3969f2f8b22d6819ac7d2cf6" } }]
+version = "2026.3.1"
+wheels = [{ url = "https://files.pythonhosted.org/packages/e9/83/91de2193707558f53b969ee6d0ca518434fc7f7ce917b5efee64db52e79d/intel_cmplr_lib_ur-2026.3.1-py2.py3-none-manylinux_2_28_x86_64.whl", upload-time = 2026-12-30T09:37:56Z, size = 23124087, hashes = { sha256 = "dc9d8973457be80b82466a57d0f2e19d479044601a02b38f35cb0091bf894c89" } }]
 
 [[packages]]
 name = "intel-openmp"
-version = "2026.3.0"
-wheels = [{ url = "https://files.pythonhosted.org/packages/ef/bd/d1e8fad6999a1f281f6034565d43a8d5e1472635ce35e53e300fc4cac86b/intel_openmp-2026.3.0-py2.py3-none-manylinux_2_28_x86_64.whl", upload-time = 2026-12-17T09:22:20Z, size = 50410238, hashes = { sha256 = "d6592dee921909ba13bae4a0a0bfd86bcd4cf96d75670a94a92e598400487e45" } }]
+version = "2026.3.1"
+wheels = [{ url = "https://files.pythonhosted.org/packages/a7/93/6c4ad4750b66c67f7ed74225e28f4beba00a91a72fc3a728c26a695a1ee3/intel_openmp-2026.3.1-py2.py3-none-manylinux_2_28_x86_64.whl", upload-time = 2026-12-30T09:37:32Z, size = 50406081, hashes = { sha256 = "f9cffbf3d5c3eef6402699df57195b4e54a5c8735dda1ab9267e1500b64409ab" } }]
 
 [[packages]]
 name = "ipython"
@@ -683,9 +683,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/84/5e/c04170b254b1a96
 
 [[packages]]
 name = "texttable"
-version = "1.7.7"
-sdist = { url = "https://files.pythonhosted.org/packages/31/a7/6947703ecb1e1d7bd859331b9bc91100f910f06c02883e2f27d1d3a9eadf/texttable-1.7.7.tar.gz", upload-time = 2026-12-28T11:52:30Z, size = 16521, hashes = { sha256 = "051b04e9f15b8c778189b035e9e204aaad234de04d41e09df9cc0102abcc85aa" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/e3/1b/56dfd449a79227d772daceecc93233a4d27e4084b4e295f77d4a70c15190/texttable-1.7.7-py2.py3-none-any.whl", upload-time = 2026-12-28T11:52:29Z, size = 11039, hashes = { sha256 = "fd8d62d12704e629ca9b8bf63d287bcad0bce9d0103c5eaa56c2c76b4c587b0e" } }]
+version = "1.7.8"
+sdist = { url = "https://files.pythonhosted.org/packages/66/48/6a3b4ca252e4efef6d907a71d04481bd5141eb1ae019386dcdce0146d0b8/texttable-1.7.8.tar.gz", upload-time = 2026-12-30T08:03:22Z, size = 16702, hashes = { sha256 = "bfd1c41b70b793c994ac987a7b2a89628f7b3f8f1bfae5f125d8303d0e73521d" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/4f/77/264499722b1794b74102cbff78fdfd575a25a396f460370661f92cfb2b44/texttable-1.7.8-py2.py3-none-any.whl", upload-time = 2026-12-30T08:03:20Z, size = 11086, hashes = { sha256 = "71ace6f758a082ca478e5cbdd7751c71269ed3332397aa5b7c4e6e4936873407" } }]
 
 [[packages]]
 name = "threadpoolctl"

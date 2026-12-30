@@ -264,13 +264,13 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf
 
 [[packages]]
 name = "intel-cmplr-lib-ur"
-version = "2026.3.0"
-wheels = [{ url = "https://files.pythonhosted.org/packages/cd/11/753eb3653061b36a3422d9a32b9387a8d65d6243fb17b8b2b6cff6279e26/intel_cmplr_lib_ur-2026.3.0-py2.py3-none-win_amd64.whl", upload-time = 2026-12-17T09:20:07Z, size = 1388435, hashes = { sha256 = "1ea9eda689b800b1cfe394da9aea5b9f0ecb4d14f3723f93d8d4e65ffe6b97c9" } }]
+version = "2026.3.1"
+wheels = [{ url = "https://files.pythonhosted.org/packages/63/6a/992710131a46b5e27457a03ba986aa20220882701413fee4369048c75221/intel_cmplr_lib_ur-2026.3.1-py2.py3-none-win_amd64.whl", upload-time = 2026-12-30T09:37:11Z, size = 1388453, hashes = { sha256 = "c06d044b92e3fb7d66c06d3921d3b1c1a1e69a0b7dbb274932901d8dd2b3aedd" } }]
 
 [[packages]]
 name = "intel-openmp"
-version = "2026.3.0"
-wheels = [{ url = "https://files.pythonhosted.org/packages/58/44/e486e8b7871eaa4b0ad325271eab0f5baaa4c964c13a190352edc3d7518a/intel_openmp-2026.3.0-py2.py3-none-win_amd64.whl", upload-time = 2026-12-17T09:19:51Z, size = 23257368, hashes = { sha256 = "8cfd19b6b5aac0f96e10ec40ed34930b0761142fb4f056e3a495d440ab559785" } }]
+version = "2026.3.1"
+wheels = [{ url = "https://files.pythonhosted.org/packages/91/14/a6ae7cc2c4ee07397f9baee652c0343f728b8836900ecbeadd0d705e34cd/intel_openmp-2026.3.1-py2.py3-none-win_amd64.whl", upload-time = 2026-12-30T09:37:21Z, size = 23258998, hashes = { sha256 = "fe3c5d6ef14a1a5877e7818582ca2de63fa68a51695fc383ba526aa25ae7a5ec" } }]
 
 [[packages]]
 name = "ipykernel"
@@ -867,9 +867,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/ad/66/0d785f0bc5e4315
 
 [[packages]]
 name = "turbohtml"
-version = "1.18.2"
-sdist = { url = "https://files.pythonhosted.org/packages/69/6a/fd13d9bf80b2243d343746974ede5116db6348bddd81522e2e9fcfbc7fc5/turbohtml-1.18.2.tar.gz", upload-time = 2026-12-27T02:34:24Z, size = 6288455, hashes = { sha256 = "2f529bcc3236d7036783d87eddb1ad7fba3e66d62f063fd46cc67a60ac3d3d89" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/d3/1a/fd134a66dfdf312524b6d01bf1183996fb41938d0788d35ee3d0780c7cc1/turbohtml-1.18.2-cp314-cp314-win_amd64.whl", upload-time = 2026-12-27T02:34:57Z, size = 2156738, hashes = { sha256 = "d7796939d137fa419d2acd0706a2ba1334bb46b9dfccb64d3baccbc1f91984b0" } }]
+version = "1.19.0"
+sdist = { url = "https://files.pythonhosted.org/packages/e8/19/9295c8f67f0d205c0b67a9853e78c8f4d9e09790405e3759151c00517226/turbohtml-1.19.0.tar.gz", upload-time = 2026-12-29T20:18:43Z, size = 6505718, hashes = { sha256 = "66eeb554479abd0c824ee2b7fea134c10f421ea4534927cd07c366198df021c6" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/8b/51/5e109da7a4babc95902dfba341e6a097783286d5b499254bbf29f63e0057/turbohtml-1.19.0-cp314-cp314-win_amd64.whl", upload-time = 2026-12-29T20:19:10Z, size = 2229087, hashes = { sha256 = "46d63d85365d37eab85f69ed4321d22de8438536685529825910762b5d35371f" } }]
 
 [[packages]]
 name = "typing-extensions"

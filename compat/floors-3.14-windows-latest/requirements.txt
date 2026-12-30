@@ -41,8 +41,8 @@ fsspec==2024.10.0
 ftfy==5.5.1
 idna==3.22
 iniconfig==2.3.1
-intel-cmplr-lib-ur==2026.3.0
-intel-openmp==2026.3.0
+intel-cmplr-lib-ur==2026.3.1
+intel-openmp==2026.3.1
 ipykernel==5.5.6
 ipython==7.6.0
 ipython-genutils==0.2.0
@@ -142,7 +142,7 @@ threadpoolctl==3.0.0
 tornado==6.6.2
 tqdm==4.21.0
 traitlets==5.16.1
-turbohtml==1.18.2
+turbohtml==1.19.0
 typing-extensions==4.14.1
 typing-inspection==0.4.2
 tzdata==2026.6

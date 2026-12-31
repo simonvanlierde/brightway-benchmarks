@@ -113,7 +113,7 @@ typing-inspection==0.4.5
 tzdata==2026.6
 urllib3==2.8.1
 voluptuous==0.16.0
-wcwidth==0.9.6
+wcwidth==0.9.7
 wheel==0.48.0
 widgetsnbextension==4.0.16
 wrapt==2.6.0.dev1

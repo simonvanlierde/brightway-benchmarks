@@ -724,11 +724,11 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/d1/00/0e0da784245c93c
 
 [[packages]]
 name = "wcwidth"
-version = "0.9.6"
-sdist = { url = "https://files.pythonhosted.org/packages/26/a7/47de4acf6d05145685a9c8ac9de666af935a1cf491197e8add76d4c4f21d/wcwidth-0.9.6.tar.gz", upload-time = 2026-12-03T15:41:31Z, size = 1029157, hashes = { sha256 = "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c" } }
+version = "0.9.7"
+sdist = { url = "https://files.pythonhosted.org/packages/43/a6/114e50f93bd51e33ab779669147a48df337a1f3e7baf03a4e20000a5ce36/wcwidth-0.9.7.tar.gz", upload-time = 2026-12-30T20:02:07Z, size = 1045063, hashes = { sha256 = "162be8bf3bde0e5400e0bac6de3ae27a2b817d9fe6c64f31586b1c6a3cf7d17a" } }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/79/81/c60d05fc0430850c8d0c775aca04aec293c021ab072f7261337a64eeff8b/wcwidth-0.9.6-cp310-abi3-win_amd64.whl", upload-time = 2026-12-03T15:41:02Z, size = 620547, hashes = { sha256 = "b5ed974aa361ba250d70d00aa03d6d5ba3badfb3c966c9243cc10c3ef7e0621d" } },
-    { url = "https://files.pythonhosted.org/packages/d0/fa/11b9b721d6e4026b4552b5f344e1c115b08684bfb42824d790c060434799/wcwidth-0.9.6-py3-none-any.whl", upload-time = 2026-12-03T15:41:29Z, size = 329650, hashes = { sha256 = "a1e564ff7fc57c735e8d798048c2be7ccad6f6e8caa5e2e44979ec56b98aa85c" } },
+    { url = "https://files.pythonhosted.org/packages/39/39/df8e82131e299ba24121090fbe23d6f26ddcf47f0b81be2ddb843211c80d/wcwidth-0.9.7-cp310-abi3-win_amd64.whl", upload-time = 2026-12-30T20:01:41Z, size = 625568, hashes = { sha256 = "e0d324a5fd743080c5c4e6790949573f40062641c51b59373b247000d1907555" } },
+    { url = "https://files.pythonhosted.org/packages/33/e5/74c041fe5fb7f3fa4bce933cafd4a952d7c13f8d64d373d3257579ac6baf/wcwidth-0.9.7-py3-none-any.whl", upload-time = 2026-12-30T20:02:05Z, size = 333927, hashes = { sha256 = "356889beb7130574ee3c3aa84a863cd9b2de1a7d166c40a9c106165ff9b661b4" } },
 ]
 
 [[packages]]

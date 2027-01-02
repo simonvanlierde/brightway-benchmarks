@@ -548,9 +548,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/9a/41/220f49aaea88bc6
 
 [[packages]]
 name = "pillow"
-version = "13.0.0"
-sdist = { url = "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz", upload-time = 2026-10-16T22:18:09Z, size = 47058631, hashes = { sha256 = "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/50/e2/7ad17747517e4c813dca78257d6bb593466f8231baf1384bc98d92745edb/pillow-13.0.0-cp314-cp314-win_amd64.whl", upload-time = 2026-10-16T22:16:47Z, size = 7281830, hashes = { sha256 = "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a" } }]
+version = "13.1.0"
+sdist = { url = "https://files.pythonhosted.org/packages/4a/ad/643c34dbd35d4a5e2b4959322b17e7d0f2764aeafc8d878a6b6fc8fc3dd2/pillow-13.1.0.tar.gz", upload-time = 2027-01-02T09:49:29Z, size = 47361803, hashes = { sha256 = "ba101764ecbd9860f944a0ef1ae0641c253d657d2a6a7dec971a155dd745192f" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/92/bc/65bf635070ee511f87248417cc29e51bb254bd7a06b4cbf5e49c47e4377b/pillow-13.1.0-cp314-cp314-win_amd64.whl", upload-time = 2027-01-02T09:48:29Z, size = 7509293, hashes = { sha256 = "b9809e4fcb909770cb0a7926c43da6b8dbd84f875d9cad8b198fa90a04a52888" } }]
 
 [[packages]]
 name = "pint"
@@ -599,9 +599,9 @@ wheels = [
 
 [[packages]]
 name = "pycparser"
-version = "3.12"
-sdist = { url = "https://files.pythonhosted.org/packages/cb/27/eeb9f307bf07060f3d9f9aa0fb8c15b01bdfded0a941e4b2719c7f94cacd/pycparser-3.12.tar.gz", upload-time = 2026-10-22T13:40:03Z, size = 158785, hashes = { sha256 = "f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl", upload-time = 2026-10-22T13:40:02Z, size = 62600, hashes = { sha256 = "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e" } }]
+version = "3.13"
+sdist = { url = "https://files.pythonhosted.org/packages/e5/45/6c67c3414e4eab7d2ddb4f426084b57526e9f9795130afedd06ee6f3a316/pycparser-3.13.tar.gz", upload-time = 2027-01-01T12:20:33Z, size = 165199, hashes = { sha256 = "6a1b2214c736bc4a3b63775f12e9294dff7ce84665c25aa1110841aeba0515c3" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/cc/88/e9432f1d81b57f103f0e83fe3885d095a3aea1ca4fc361f2411bbf0e3b58/pycparser-3.13-py3-none-any.whl", upload-time = 2027-01-01T12:20:32Z, size = 64215, hashes = { sha256 = "45f3f62c019d9db141bffdf06f487b8c9407ba655e03e2718ef4e7f9b53b71d0" } }]
 
 [[packages]]
 name = "pydantic"
@@ -867,9 +867,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/ad/66/0d785f0bc5e4315
 
 [[packages]]
 name = "turbohtml"
-version = "1.19.0"
-sdist = { url = "https://files.pythonhosted.org/packages/e8/19/9295c8f67f0d205c0b67a9853e78c8f4d9e09790405e3759151c00517226/turbohtml-1.19.0.tar.gz", upload-time = 2026-12-29T20:18:43Z, size = 6505718, hashes = { sha256 = "66eeb554479abd0c824ee2b7fea134c10f421ea4534927cd07c366198df021c6" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/8b/51/5e109da7a4babc95902dfba341e6a097783286d5b499254bbf29f63e0057/turbohtml-1.19.0-cp314-cp314-win_amd64.whl", upload-time = 2026-12-29T20:19:10Z, size = 2229087, hashes = { sha256 = "46d63d85365d37eab85f69ed4321d22de8438536685529825910762b5d35371f" } }]
+version = "1.20.0"
+sdist = { url = "https://files.pythonhosted.org/packages/36/96/9a8cb2393ce59f6501689c476e33e8585c8f5b9c7363301a117738e0fd58/turbohtml-1.20.0.tar.gz", upload-time = 2027-01-01T22:30:22Z, size = 6543203, hashes = { sha256 = "252554ed1f2040e682360156f4928d47be6c9a4bd4893eed64e10b6a56c8c5bd" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/d8/14/204d0fce07ff6cca82014c734e0e88412d5a7b632ab6f0b0c634030353f7/turbohtml-1.20.0-cp314-cp314-win_amd64.whl", upload-time = 2027-01-01T22:30:57Z, size = 2240067, hashes = { sha256 = "6a3be42784643876e609af9ddb20dd1529fa8ee33e8dca94e3ee4b88fde962a1" } }]
 
 [[packages]]
 name = "typing-extensions"

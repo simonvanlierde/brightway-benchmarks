@@ -424,9 +424,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/9e/c3/059298687310d52
 
 [[packages]]
 name = "pillow"
-version = "13.0.0"
-sdist = { url = "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz", upload-time = 2026-10-16T22:18:09Z, size = 47058631, hashes = { sha256 = "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/ef/fe/f5cdaa2d1c4086e757430f368c271a58ee29cfe7378e7ae7b9d964015c25/pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-10-16T22:16:14Z, size = 7142544, hashes = { sha256 = "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582" } }]
+version = "13.1.0"
+sdist = { url = "https://files.pythonhosted.org/packages/4a/ad/643c34dbd35d4a5e2b4959322b17e7d0f2764aeafc8d878a6b6fc8fc3dd2/pillow-13.1.0.tar.gz", upload-time = 2027-01-02T09:49:29Z, size = 47361803, hashes = { sha256 = "ba101764ecbd9860f944a0ef1ae0641c253d657d2a6a7dec971a155dd745192f" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/36/58/2c4255cc23760a45f76ab61c8b32f44017e14a30ec2ba61f8d8db475a6d4/pillow-13.1.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2027-01-02T09:48:01Z, size = 7669414, hashes = { sha256 = "1c15209a9b4597e39a83f3a125ffc84cb093b616e34ecd219cd42a37b250e626" } }]
 
 [[packages]]
 name = "pint"
@@ -502,9 +502,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/13/c2/62015187d0e986d
 
 [[packages]]
 name = "pydantic-settings"
-version = "2.16.4"
-sdist = { url = "https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz", upload-time = 2026-12-03T10:49:00Z, size = 318325, hashes = { sha256 = "673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/d3/35/b4540541f66c9bd9508e44e1147af2032a43bed1f279a696c22dfa4e0e4e/pydantic_settings-2.16.4-py3-none-any.whl", upload-time = 2026-12-03T10:48:59Z, size = 85055, hashes = { sha256 = "4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75" } }]
+version = "2.17.0"
+sdist = { url = "https://files.pythonhosted.org/packages/fc/c8/fa4e2265932ffd0d303b662052583d22ef09c27cddb17bbd522e189700e1/pydantic_settings-2.17.0.tar.gz", upload-time = 2027-01-01T17:09:39Z, size = 345896, hashes = { sha256 = "dacbf915aaeb94155d9956269ccb9fce3b755905a67101f90aa4f56904d167c9" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/6a/0b/68db489df72df2c69d5b47aa295578b5892b1aa23384d1266b30ff96498c/pydantic_settings-2.17.0-py3-none-any.whl", upload-time = 2027-01-01T17:09:37Z, size = 92872, hashes = { sha256 = "442b2ec7795f85901d70c3fcea47a9a0abb3627995723af9372010cbc2fa4499" } }]
 
 [[packages]]
 name = "pyecospold"
@@ -583,9 +583,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/01/c6/ca0ffa56004caa0
 
 [[packages]]
 name = "rapidfuzz"
-version = "4.0.1"
-sdist = { url = "https://files.pythonhosted.org/packages/6a/17/033148c9d1e6564ddd13b942ede94ce389ec21c6034bfcdcc4589e6d3b81/rapidfuzz-4.0.1.tar.gz", upload-time = 2026-12-18T05:27:15Z, size = 1981827, hashes = { sha256 = "e8605966c19d216f498e28e8f52ff9f9446dfb2df75666869bf5a8140d50216a" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/d1/e9/fafc61788202008badc50e92b6266e1d7e1032be262aa2222ce2be55f152/rapidfuzz-4.0.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2026-12-18T05:25:20Z, size = 3121714, hashes = { sha256 = "37e52a5857cbc03e8f39eee95abaf8bb90a35d14b1dcbead11d40192de5c9331" } }]
+version = "4.1.0"
+sdist = { url = "https://files.pythonhosted.org/packages/f3/73/a06ad5169538a621d7e3544606ed6c4b3c97698d52720311108476de8ff0/rapidfuzz-4.1.0.tar.gz", upload-time = 2027-01-02T08:14:41Z, size = 2053983, hashes = { sha256 = "9dd5ae558538129b8808865af86d4d1d36d6e0882f55337ef30a7df8f9ad7f30" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/66/bf/5fb796e550076ec18bc4d3fb8e31c572d22b2884652354d738216e129774/rapidfuzz-4.1.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", upload-time = 2027-01-02T08:12:15Z, size = 3369648, hashes = { sha256 = "bc403cafff1254160d98f6789462dc39e9372c2b1a56c6f720018f8a39c2f0ad" } }]
 
 [[packages]]
 name = "rdflib"

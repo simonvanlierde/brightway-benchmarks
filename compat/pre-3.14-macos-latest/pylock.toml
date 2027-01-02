@@ -406,9 +406,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/9e/c3/059298687310d52
 
 [[packages]]
 name = "pillow"
-version = "13.0.0"
-sdist = { url = "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz", upload-time = 2026-10-16T22:18:09Z, size = 47058631, hashes = { sha256 = "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/b5/f4/0bf6f1ac9ba7ee2ffe9914aeb410a1035a0c1a3c42f122388d7fc950bc4b/pillow-13.0.0-cp314-cp314-macosx_11_0_arm64.whl", upload-time = 2026-10-16T22:16:35Z, size = 4852269, hashes = { sha256 = "d9b0a2bee3f3e03e9f29057aedb807dbf1e1d96ee1b9d0f422d9db6c8583271d" } }]
+version = "13.1.0"
+sdist = { url = "https://files.pythonhosted.org/packages/4a/ad/643c34dbd35d4a5e2b4959322b17e7d0f2764aeafc8d878a6b6fc8fc3dd2/pillow-13.1.0.tar.gz", upload-time = 2027-01-02T09:49:29Z, size = 47361803, hashes = { sha256 = "ba101764ecbd9860f944a0ef1ae0641c253d657d2a6a7dec971a155dd745192f" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/2d/79/596fcfb0a8f4c419095e07c5d9eb31e1fa1ec8f5a50ccf39560eb764952a/pillow-13.1.0-cp314-cp314-macosx_11_0_arm64.whl", upload-time = 2027-01-02T09:48:20Z, size = 5049841, hashes = { sha256 = "a1cae3605d1a8df102ec1485962e4779c4f940aec297f5687239729bef7d8d4d" } }]
 
 [[packages]]
 name = "pint"
@@ -487,9 +487,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/5b/a6/5bc38ad74a5705b
 
 [[packages]]
 name = "pydantic-settings"
-version = "2.16.4"
-sdist = { url = "https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz", upload-time = 2026-12-03T10:49:00Z, size = 318325, hashes = { sha256 = "673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/d3/35/b4540541f66c9bd9508e44e1147af2032a43bed1f279a696c22dfa4e0e4e/pydantic_settings-2.16.4-py3-none-any.whl", upload-time = 2026-12-03T10:48:59Z, size = 85055, hashes = { sha256 = "4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75" } }]
+version = "2.17.0"
+sdist = { url = "https://files.pythonhosted.org/packages/fc/c8/fa4e2265932ffd0d303b662052583d22ef09c27cddb17bbd522e189700e1/pydantic_settings-2.17.0.tar.gz", upload-time = 2027-01-01T17:09:39Z, size = 345896, hashes = { sha256 = "dacbf915aaeb94155d9956269ccb9fce3b755905a67101f90aa4f56904d167c9" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/6a/0b/68db489df72df2c69d5b47aa295578b5892b1aa23384d1266b30ff96498c/pydantic_settings-2.17.0-py3-none-any.whl", upload-time = 2027-01-01T17:09:37Z, size = 92872, hashes = { sha256 = "442b2ec7795f85901d70c3fcea47a9a0abb3627995723af9372010cbc2fa4499" } }]
 
 [[packages]]
 name = "pyecospold"
@@ -565,9 +565,9 @@ wheels = [{ url = "https://files.pythonhosted.org/packages/01/c6/ca0ffa56004caa0
 
 [[packages]]
 name = "rapidfuzz"
-version = "4.0.1"
-sdist = { url = "https://files.pythonhosted.org/packages/6a/17/033148c9d1e6564ddd13b942ede94ce389ec21c6034bfcdcc4589e6d3b81/rapidfuzz-4.0.1.tar.gz", upload-time = 2026-12-18T05:27:15Z, size = 1981827, hashes = { sha256 = "e8605966c19d216f498e28e8f52ff9f9446dfb2df75666869bf5a8140d50216a" } }
-wheels = [{ url = "https://files.pythonhosted.org/packages/2d/e0/d504ac1cb389ed985ef3556528000026eb8f1defbdde2e5255209e8fca85/rapidfuzz-4.0.1-cp314-cp314-macosx_11_0_arm64.whl", upload-time = 2026-12-18T05:25:36Z, size = 1323773, hashes = { sha256 = "f38dc76d194d88d7dba53919d0ae80d398b99ba14a9596b3fd734ed2651e58bd" } }]
+version = "4.1.0"
+sdist = { url = "https://files.pythonhosted.org/packages/f3/73/a06ad5169538a621d7e3544606ed6c4b3c97698d52720311108476de8ff0/rapidfuzz-4.1.0.tar.gz", upload-time = 2027-01-02T08:14:41Z, size = 2053983, hashes = { sha256 = "9dd5ae558538129b8808865af86d4d1d36d6e0882f55337ef30a7df8f9ad7f30" } }
+wheels = [{ url = "https://files.pythonhosted.org/packages/15/38/120c615b7ebd31e4b6989c1e6f1b325e416f5edbcde6fcdf510fef66d40b/rapidfuzz-4.1.0-cp314-cp314-macosx_11_0_arm64.whl", upload-time = 2027-01-02T08:12:38Z, size = 1436896, hashes = { sha256 = "3fe7b31c6f2779b4beedd00cf7d072afeae06a93537e26c22cc08a195119fd1f" } }]
 
 [[packages]]
 name = "rdflib"
